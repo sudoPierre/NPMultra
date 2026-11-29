@@ -1,0 +1,66 @@
+{
+	"operationId": "createApiToken",
+	"summary": "Create an API token",
+	"description": "The response contains the full token. It is shown only once and cannot be retrieved again.",
+	"tags": ["api-tokens"],
+	"security": [
+		{
+			"bearerAuth": []
+		}
+	],
+	"requestBody": {
+		"description": "API Token Payload",
+		"required": true,
+		"content": {
+			"application/json": {
+				"schema": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["name", "scopes"],
+					"properties": {
+						"name": {
+							"$ref": "../../components/api-token-object.json#/properties/name"
+						},
+						"scopes": {
+							"$ref": "../../components/api-token-object.json#/properties/scopes"
+						},
+						"expires_in_days": {
+							"type": "integer",
+							"enum": [7, 30, 90, 180, 365],
+							"default": 90
+						}
+					}
+				}
+			}
+		}
+	},
+	"responses": {
+		"201": {
+			"description": "201 response",
+			"content": {
+				"application/json": {
+					"examples": {
+						"default": {
+							"value": {
+								"id": 1,
+								"created_on": "2026-11-29T10:00:00.000Z",
+								"user_id": 1,
+								"name": "Claude Code (read only)",
+								"prefix": "npmat_3f2a9c1d0b7e",
+								"scopes": ["read", "mcp"],
+								"expires_on": "2027-02-27T10:00:00.000Z",
+								"last_used_on": null,
+								"revoked_on": null,
+								"state": "active",
+								"token": "npmat_3f2a9c1d0b7e_cAhqpCixT2e6Y7Q1vJ7X0bS9m0yJ4kQ2nH8dW5uR3tE"
+							}
+						}
+					},
+					"schema": {
+						"$ref": "../../components/api-token-object.json"
+					}
+				}
+			}
+		}
+	}
+}

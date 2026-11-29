@@ -143,6 +143,78 @@
 	"action.view-details": {
 		"defaultMessage": "View Details"
 	},
+	"api-token": {
+		"defaultMessage": "API Token"
+	},
+	"api-token.all-users": {
+		"defaultMessage": "All users"
+	},
+	"api-token.copied": {
+		"defaultMessage": "Copied"
+	},
+	"api-token.copy": {
+		"defaultMessage": "Copy"
+	},
+	"api-token.create": {
+		"defaultMessage": "Create API Token"
+	},
+	"api-token.created": {
+		"defaultMessage": "API Token created"
+	},
+	"api-token.days": {
+		"defaultMessage": "{days} days"
+	},
+	"api-token.last-used": {
+		"defaultMessage": "Last used"
+	},
+	"api-token.level.none": {
+		"defaultMessage": "No access"
+	},
+	"api-token.level.read": {
+		"defaultMessage": "Read"
+	},
+	"api-token.level.write": {
+		"defaultMessage": "Read and write"
+	},
+	"api-token.never": {
+		"defaultMessage": "Never"
+	},
+	"api-token.none": {
+		"defaultMessage": "There are no API Tokens"
+	},
+	"api-token.revoke": {
+		"defaultMessage": "Revoke"
+	},
+	"api-token.revoke-confirm": {
+		"defaultMessage": "Revoke the token \"{name}\"? Anything using it stops working immediately."
+	},
+	"api-token.scope.mcp": {
+		"defaultMessage": "Allow use with the MCP server (AI agents)"
+	},
+	"api-token.scope.read": {
+		"defaultMessage": "Read everything I can see"
+	},
+	"api-token.scopes": {
+		"defaultMessage": "Scopes"
+	},
+	"api-token.scopes-help": {
+		"defaultMessage": "A token never has more rights than you, and never the admin role. Give it only what it needs."
+	},
+	"api-token.shown-once": {
+		"defaultMessage": "Copy this token now: it will not be shown again. Anyone who has it can act with its scopes."
+	},
+	"api-token.state.active": {
+		"defaultMessage": "Active"
+	},
+	"api-token.state.expired": {
+		"defaultMessage": "Expired"
+	},
+	"api-token.state.revoked": {
+		"defaultMessage": "Revoked"
+	},
+	"api-tokens": {
+		"defaultMessage": "API Tokens"
+	},
 	"auditlogs": {
 		"defaultMessage": "Audit Logs"
 	},
@@ -619,6 +691,9 @@
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Renewed {object}"
+	},
+	"object.event.revoked": {
+		"defaultMessage": "Revoked {object}"
 	},
 	"object.event.updated": {
 		"defaultMessage": "Updated {object}"

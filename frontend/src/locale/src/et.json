@@ -143,6 +143,78 @@
 	"action.view-details": {
 		"defaultMessage": "Vaata üksikasju"
 	},
+	"api-token": {
+		"defaultMessage": "API-võti"
+	},
+	"api-token.all-users": {
+		"defaultMessage": "Kõik kasutajad"
+	},
+	"api-token.copied": {
+		"defaultMessage": "Kopeeritud"
+	},
+	"api-token.copy": {
+		"defaultMessage": "Kopeeri"
+	},
+	"api-token.create": {
+		"defaultMessage": "Loo API-võti"
+	},
+	"api-token.created": {
+		"defaultMessage": "API-võti loodud"
+	},
+	"api-token.days": {
+		"defaultMessage": "{days} päeva"
+	},
+	"api-token.last-used": {
+		"defaultMessage": "Viimati kasutatud"
+	},
+	"api-token.level.none": {
+		"defaultMessage": "Juurdepääs puudub"
+	},
+	"api-token.level.read": {
+		"defaultMessage": "Lugemine"
+	},
+	"api-token.level.write": {
+		"defaultMessage": "Lugemine ja kirjutamine"
+	},
+	"api-token.never": {
+		"defaultMessage": "Mitte kunagi"
+	},
+	"api-token.none": {
+		"defaultMessage": "API-võtmeid pole"
+	},
+	"api-token.revoke": {
+		"defaultMessage": "Tühista"
+	},
+	"api-token.revoke-confirm": {
+		"defaultMessage": "Kas tühistada võti \"{name}\"? Kõik, mis seda kasutab, lakkab kohe töötamast."
+	},
+	"api-token.scope.mcp": {
+		"defaultMessage": "Luba kasutada MCP-serveriga (tehisintellekti agendid)"
+	},
+	"api-token.scope.read": {
+		"defaultMessage": "Loe kõike, mida ma näen"
+	},
+	"api-token.scopes": {
+		"defaultMessage": "Õigused"
+	},
+	"api-token.scopes-help": {
+		"defaultMessage": "Võtmel pole kunagi rohkem õigusi kui sinul ega administraatori rolli. Anna sellele ainult see, mida see vajab."
+	},
+	"api-token.shown-once": {
+		"defaultMessage": "Kopeeri see võti kohe: seda ei näidata enam. Igaüks, kellel see on, saab tegutseda selle õigustega."
+	},
+	"api-token.state.active": {
+		"defaultMessage": "Aktiivne"
+	},
+	"api-token.state.expired": {
+		"defaultMessage": "Aegunud"
+	},
+	"api-token.state.revoked": {
+		"defaultMessage": "Tühistatud"
+	},
+	"api-tokens": {
+		"defaultMessage": "API-võtmed"
+	},
 	"auditlogs": {
 		"defaultMessage": "Auditilogid"
 	},
@@ -619,6 +691,9 @@
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Uuendatud: {object}"
+	},
+	"object.event.revoked": {
+		"defaultMessage": "Tühistatud: {object}"
 	},
 	"object.event.updated": {
 		"defaultMessage": "Muudetud: {object}"

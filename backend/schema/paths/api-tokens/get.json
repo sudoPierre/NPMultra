@@ -1,0 +1,54 @@
+{
+	"operationId": "getApiTokens",
+	"summary": "List your API tokens",
+	"tags": ["api-tokens"],
+	"security": [
+		{
+			"bearerAuth": []
+		}
+	],
+	"parameters": [
+		{
+			"in": "query",
+			"name": "all",
+			"schema": {
+				"type": "string",
+				"enum": ["1"]
+			},
+			"description": "Admins only: list the tokens of every user"
+		}
+	],
+	"responses": {
+		"200": {
+			"description": "200 response",
+			"content": {
+				"application/json": {
+					"examples": {
+						"default": {
+							"value": [
+								{
+									"id": 1,
+									"created_on": "2026-11-29T10:00:00.000Z",
+									"user_id": 1,
+									"name": "Claude Code (read only)",
+									"prefix": "npmat_3f2a9c1d0b7e",
+									"scopes": ["read", "mcp"],
+									"expires_on": "2027-02-27T10:00:00.000Z",
+									"last_used_on": null,
+									"revoked_on": null,
+									"state": "active"
+								}
+							]
+						}
+					},
+					"schema": {
+						"type": "array",
+						"items": {
+							"$ref": "../../components/api-token-object.json"
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -12,13 +12,18 @@ import { fileURLToPath } from "node:url";
 import Ajv from "ajv/dist/2020.js";
 import _ from "lodash";
 import { access as logger } from "../logger.js";
+import apiTokenModel from "../models/api_token.js";
 import authModel from "../models/auth.js";
 import proxyHostModel, { scopeToOwnerOrAllowed } from "../models/proxy_host.js";
 import TokenModel from "../models/token.js";
 import userModel from "../models/user.js";
 import permsSchema from "./access/permissions.json" with { type: "json" };
 import roleSchema from "./access/roles.json" with { type: "json" };
+import { effectivePermissions, looksLikeApiToken, parseApiToken, secretMatches } from "./api-token.js";
 import errs from "./error.js";
+
+// last_used_at is written at most this often per token, not on every request
+const LAST_USED_RESOLUTION_SEC = 60;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -44,6 +49,11 @@ export default function (tokenString) {
 
 		if (!tokenString) {
 			throw new errs.PermissionError("Permission Denied");
+		}
+
+		if (looksLikeApiToken(tokenString)) {
+			await this.initApiToken();
+			return;
 		}
 
 		tokenData = await Token.load(tokenString);
@@ -105,6 +115,81 @@ export default function (tokenString) {
 			}
 		}
 		initialised = true;
+	};
+
+	/**
+	 * Loads an API token. Afterwards the token looks like a user JWT to everything else, with the
+	 * "user" role only and the user's permissions capped by the token's scopes.
+	 *
+	 * @returns {Promise}
+	 */
+	this.initApiToken = async () => {
+		// One message for every way a presented token can fail before its secret is proven, so
+		// the response doesn't tell which prefixes exist
+		const invalid = () => new errs.AuthError("Invalid API token");
+
+		const parsed = parseApiToken(tokenString);
+		if (!parsed) {
+			throw invalid();
+		}
+
+		const row = await apiTokenModel.query().where("prefix", parsed.prefix).first();
+		if (!row || !secretMatches(parsed.secret, row.secret_hash)) {
+			throw invalid();
+		}
+
+		const nowSec = Math.floor(Date.now() / 1000);
+		if (row.revoked_at) {
+			throw new errs.TokenRevokedError("API token has been revoked");
+		}
+		if (!row.expires_at || row.expires_at <= nowSec) {
+			throw new errs.AuthError("API token has expired");
+		}
+
+		const user = await userModel
+			.query()
+			.where("id", row.user_id)
+			.andWhere("is_deleted", 0)
+			.andWhere("is_disabled", 0)
+			.allowGraph("[permissions]")
+			.withGraphFetched("[permissions]")
+			.first();
+
+		if (!user) {
+			throw new errs.AuthError("User cannot be loaded for Token");
+		}
+
+		// Same rule as for sessions: taking an account back by changing its password ends the
+		// access every older credential gave
+		const auth = await authModel.query().where("user_id", "=", user.id).where("type", "=", "password").first();
+		const changedAt = auth?.meta?.password_changed_at;
+		const issuedAt = row.meta?.issued_at;
+		if (changedAt && (typeof issuedAt !== "number" || issuedAt < changedAt)) {
+			throw new errs.TokenRevokedError("API token was issued before the password was changed");
+		}
+
+		tokenData = {
+			attrs: { id: user.id },
+			scope: ["user"],
+			api_token: { id: row.id, name: row.name, prefix: row.prefix, scopes: row.scopes },
+		};
+		Token.set("attrs", tokenData.attrs);
+		Token.set("scope", tokenData.scope);
+		Token.set("api_token", tokenData.api_token);
+
+		userRoles = ["user"];
+		permissions = effectivePermissions(user.permissions, user.roles.includes("admin"), row.scopes);
+		initialised = true;
+
+		if (!row.last_used_at || nowSec - row.last_used_at >= LAST_USED_RESOLUTION_SEC) {
+			apiTokenModel
+				.query()
+				.patch({ last_used_at: nowSec })
+				.where("id", row.id)
+				.catch((err) => {
+					logger.warn(`Could not record API token use: ${err.message}`);
+				});
+		}
 	};
 
 	/**
@@ -217,6 +302,9 @@ export default function (tokenString) {
 		getRoles: () => userRoles,
 		hasRole: (role) => userRoles.includes(role),
 		isAdmin: () => userRoles.includes("admin") || Token.hasScope("admin"),
+		isApiToken: () => !!Token.get("api_token"),
+		getApiToken: () => Token.get("api_token"),
+		hasApiScope: (scope) => (Token.get("api_token")?.scopes || []).includes(scope),
 
 		/**
 		 *

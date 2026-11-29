@@ -110,6 +110,11 @@ export default {
 
 		thisData.expiry = thisData.expiry || "1d";
 
+		// A scoped API token must not be exchanged for a session token with the user's full rights
+		if (access?.isApiToken?.()) {
+			throw new errs.PermissionError("API tokens cannot be refreshed");
+		}
+
 		if (access?.token.getUserId(0)) {
 			// Create a moment of the expiry expression
 			const expiry = parseDatePeriod(thisData.expiry);

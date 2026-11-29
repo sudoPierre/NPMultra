@@ -143,6 +143,78 @@
 	"action.view-details": {
 		"defaultMessage": "Voir les détails"
 	},
+	"api-token": {
+		"defaultMessage": "Jeton API"
+	},
+	"api-token.all-users": {
+		"defaultMessage": "Tous les utilisateurs"
+	},
+	"api-token.copied": {
+		"defaultMessage": "Copié"
+	},
+	"api-token.copy": {
+		"defaultMessage": "Copier"
+	},
+	"api-token.create": {
+		"defaultMessage": "Créer un jeton API"
+	},
+	"api-token.created": {
+		"defaultMessage": "Jeton API créé"
+	},
+	"api-token.days": {
+		"defaultMessage": "{days} jours"
+	},
+	"api-token.last-used": {
+		"defaultMessage": "Dernière utilisation"
+	},
+	"api-token.level.none": {
+		"defaultMessage": "Aucun accès"
+	},
+	"api-token.level.read": {
+		"defaultMessage": "Lecture"
+	},
+	"api-token.level.write": {
+		"defaultMessage": "Lecture et écriture"
+	},
+	"api-token.never": {
+		"defaultMessage": "Jamais"
+	},
+	"api-token.none": {
+		"defaultMessage": "Aucun jeton API"
+	},
+	"api-token.revoke": {
+		"defaultMessage": "Révoquer"
+	},
+	"api-token.revoke-confirm": {
+		"defaultMessage": "Révoquer le jeton « {name} » ? Tout ce qui l'utilise cessera immédiatement de fonctionner."
+	},
+	"api-token.scope.mcp": {
+		"defaultMessage": "Autoriser l'usage avec le serveur MCP (agents IA)"
+	},
+	"api-token.scope.read": {
+		"defaultMessage": "Lire tout ce que je peux voir"
+	},
+	"api-token.scopes": {
+		"defaultMessage": "Scopes"
+	},
+	"api-token.scopes-help": {
+		"defaultMessage": "Un jeton n'a jamais plus de droits que vous, ni le rôle administrateur. Ne lui donnez que ce dont il a besoin."
+	},
+	"api-token.shown-once": {
+		"defaultMessage": "Copiez ce jeton maintenant : il ne sera plus affiché. Quiconque le possède peut agir avec ses scopes."
+	},
+	"api-token.state.active": {
+		"defaultMessage": "Actif"
+	},
+	"api-token.state.expired": {
+		"defaultMessage": "Expiré"
+	},
+	"api-token.state.revoked": {
+		"defaultMessage": "Révoqué"
+	},
+	"api-tokens": {
+		"defaultMessage": "Jetons API"
+	},
 	"auditlogs": {
 		"defaultMessage": "Journaux d'audit"
 	},
@@ -616,6 +688,9 @@
 	},
 	"object.event.renewed": {
 		"defaultMessage": "{object} renouvelé"
+	},
+	"object.event.revoked": {
+		"defaultMessage": "{object} révoqué"
 	},
 	"object.event.updated": {
 		"defaultMessage": "{object} mis à jour"

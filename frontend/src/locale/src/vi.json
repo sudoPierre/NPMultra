@@ -143,6 +143,78 @@
 	"action.view-details": {
 		"defaultMessage": "Xem chi tiết"
 	},
+	"api-token": {
+		"defaultMessage": "Mã API"
+	},
+	"api-token.all-users": {
+		"defaultMessage": "Tất cả người dùng"
+	},
+	"api-token.copied": {
+		"defaultMessage": "Đã sao chép"
+	},
+	"api-token.copy": {
+		"defaultMessage": "Sao chép"
+	},
+	"api-token.create": {
+		"defaultMessage": "Tạo mã API"
+	},
+	"api-token.created": {
+		"defaultMessage": "Đã tạo mã API"
+	},
+	"api-token.days": {
+		"defaultMessage": "{days} ngày"
+	},
+	"api-token.last-used": {
+		"defaultMessage": "Lần dùng gần nhất"
+	},
+	"api-token.level.none": {
+		"defaultMessage": "Không có quyền"
+	},
+	"api-token.level.read": {
+		"defaultMessage": "Đọc"
+	},
+	"api-token.level.write": {
+		"defaultMessage": "Đọc và ghi"
+	},
+	"api-token.never": {
+		"defaultMessage": "Chưa bao giờ"
+	},
+	"api-token.none": {
+		"defaultMessage": "Chưa có mã API nào"
+	},
+	"api-token.revoke": {
+		"defaultMessage": "Thu hồi"
+	},
+	"api-token.revoke-confirm": {
+		"defaultMessage": "Thu hồi mã \"{name}\"? Mọi thứ đang dùng mã này sẽ ngừng hoạt động ngay lập tức."
+	},
+	"api-token.scope.mcp": {
+		"defaultMessage": "Cho phép dùng với máy chủ MCP (tác tử AI)"
+	},
+	"api-token.scope.read": {
+		"defaultMessage": "Đọc mọi thứ tôi có thể xem"
+	},
+	"api-token.scopes": {
+		"defaultMessage": "Phạm vi"
+	},
+	"api-token.scopes-help": {
+		"defaultMessage": "Một mã không bao giờ có nhiều quyền hơn bạn, cũng không có vai trò quản trị. Chỉ cấp cho nó những gì cần thiết."
+	},
+	"api-token.shown-once": {
+		"defaultMessage": "Hãy sao chép mã này ngay: nó sẽ không được hiển thị lại. Bất kỳ ai có mã đều có thể hành động trong phạm vi của nó."
+	},
+	"api-token.state.active": {
+		"defaultMessage": "Đang hoạt động"
+	},
+	"api-token.state.expired": {
+		"defaultMessage": "Đã hết hạn"
+	},
+	"api-token.state.revoked": {
+		"defaultMessage": "Đã thu hồi"
+	},
+	"api-tokens": {
+		"defaultMessage": "Mã API"
+	},
 	"auditlogs": {
 		"defaultMessage": "Nhật ký hoạt động"
 	},
@@ -619,6 +691,9 @@
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Đã gia hạn {object}"
+	},
+	"object.event.revoked": {
+		"defaultMessage": "Đã thu hồi {object}"
 	},
 	"object.event.updated": {
 		"defaultMessage": "Đã cập nhật {object}"
