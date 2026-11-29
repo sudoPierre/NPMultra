@@ -3,6 +3,7 @@ import {
 	IconBolt,
 	IconBoltOff,
 	IconDisc,
+	IconFileImport,
 	IconKey,
 	IconLock,
 	IconShield,
@@ -27,6 +28,8 @@ const getEventValue = (event: AuditLog) => {
 			return event.meta?.incomingPort || "N/A";
 		case "certificate":
 			return event.meta?.domainNames?.join(", ") || event.meta?.niceName || "N/A";
+		case "npmplus-import":
+			return `${event.meta?.imported ?? 0} / ${(event.meta?.imported ?? 0) + (event.meta?.skipped ?? 0)}`;
 		default:
 			return `UNKNOWN EVENT TYPE: ${event.objectType}`;
 	}
@@ -35,6 +38,7 @@ const getEventValue = (event: AuditLog) => {
 const getColorForAction = (action: string) => {
 	switch (action) {
 		case "created":
+		case "imported":
 			return "text-lime";
 		case "deleted":
 		case "revoked":
@@ -71,6 +75,9 @@ const getIcon = (row: AuditLog) => {
 			break;
 		case "api-token":
 			ico = <IconKey size={16} className={c} />;
+			break;
+		case "npmplus-import":
+			ico = <IconFileImport size={16} className={c} />;
 			break;
 	}
 

@@ -25,6 +25,10 @@
 			"description": "Endpoints for managing API tokens (scoped, long lived bearer tokens)"
 		},
 		{
+			"name": "import",
+			"description": "Endpoints for importing configuration from NPMplus (admin only)"
+		},
+		{
 			"name": "audit-log",
 			"description": "Endpoints related to Audit Logs"
 		},
@@ -314,6 +318,26 @@
 		"/api-tokens/{tokenID}": {
 			"delete": {
 				"$ref": "./paths/api-tokens/tokenID/delete.json"
+			}
+		},
+		"/import/npmplus": {
+			"post": {
+				"$ref": "./paths/import/npmplus/post.json"
+			}
+		},
+		"/import/npmplus/{importID}": {
+			"delete": {
+				"$ref": "./paths/import/npmplus/importID/delete.json"
+			}
+		},
+		"/import/npmplus/{importID}/simulate": {
+			"post": {
+				"$ref": "./paths/import/npmplus/importID/simulate.json"
+			}
+		},
+		"/import/npmplus/{importID}/apply": {
+			"post": {
+				"$ref": "./paths/import/npmplus/importID/apply.json"
 			}
 		},
 		"/tokens": {

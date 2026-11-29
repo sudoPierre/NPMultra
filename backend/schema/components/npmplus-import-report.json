@@ -1,0 +1,96 @@
+{
+	"type": "object",
+	"description": "NPMplus import report. It never contains keys, hashes or credentials.",
+	"additionalProperties": false,
+	"required": ["id", "strategy", "applied", "counters", "items"],
+	"properties": {
+		"id": {
+			"type": "string",
+			"description": "Import id, valid for one hour"
+		},
+		"strategy": {
+			"$ref": "#/$defs/strategy"
+		},
+		"applied": {
+			"type": "boolean"
+		},
+		"backup": {
+			"type": "string",
+			"description": "Folder of the backup made before applying"
+		},
+		"counters": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": {
+					"type": "integer"
+				}
+			}
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["type", "source_id", "label", "action"],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": ["user", "access_list", "certificate", "proxy_host", "redirection_host", "dead_host", "stream"]
+					},
+					"source_id": {
+						"type": "integer"
+					},
+					"label": {
+						"type": "string"
+					},
+					"action": {
+						"type": "string",
+						"enum": ["create", "rename", "replace", "skip"]
+					},
+					"target_id": {
+						"type": ["integer", "null"]
+					},
+					"reason": {
+						"type": ["string", "null"]
+					},
+					"disabled": {
+						"type": ["string", "null"],
+						"description": "Why the object is imported disabled"
+					},
+					"degradations": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"option": {
+									"type": "string"
+								},
+								"value": {
+									"type": ["string", "null"]
+								},
+								"effect": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"notes": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		}
+	},
+	"$defs": {
+		"strategy": {
+			"type": "string",
+			"enum": ["skip", "replace", "rename"],
+			"description": "What to do with objects that already exist: keep them (skip), update them (replace) or import alongside (rename, access lists and certificates only)"
+		}
+	}
+}

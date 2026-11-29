@@ -659,6 +659,102 @@
 	"notification.success": {
 		"defaultMessage": "Success"
 	},
+	"npmplus-import": {
+		"defaultMessage": "NPMplus import"
+	},
+	"npmplus-import.action.create": {
+		"defaultMessage": "Create"
+	},
+	"npmplus-import.action.rename": {
+		"defaultMessage": "Rename"
+	},
+	"npmplus-import.action.replace": {
+		"defaultMessage": "Replace"
+	},
+	"npmplus-import.action.skip": {
+		"defaultMessage": "Skip"
+	},
+	"npmplus-import.applied": {
+		"defaultMessage": "Import done. Backup: {backup}"
+	},
+	"npmplus-import.apply": {
+		"defaultMessage": "Import"
+	},
+	"npmplus-import.archive": {
+		"defaultMessage": "Export archive (.tar.gz)"
+	},
+	"npmplus-import.column.action": {
+		"defaultMessage": "Action"
+	},
+	"npmplus-import.column.details": {
+		"defaultMessage": "Details"
+	},
+	"npmplus-import.column.name": {
+		"defaultMessage": "Name"
+	},
+	"npmplus-import.column.type": {
+		"defaultMessage": "Type"
+	},
+	"npmplus-import.confirm": {
+		"defaultMessage": "I have read this report"
+	},
+	"npmplus-import.degraded": {
+		"defaultMessage": "Changed"
+	},
+	"npmplus-import.description": {
+		"defaultMessage": "Import proxy hosts, redirections, streams, 404 hosts, access lists, certificates and users from an export made with scripts/export-npmplus.sh. Start with a simulation: nothing changes until you confirm. A backup is made first, and the import is rolled back entirely if anything fails."
+	},
+	"npmplus-import.disabled": {
+		"defaultMessage": "Disabled"
+	},
+	"npmplus-import.discard": {
+		"defaultMessage": "Discard"
+	},
+	"npmplus-import.imported-disabled": {
+		"defaultMessage": "Imported disabled: {reason}"
+	},
+	"npmplus-import.simulate": {
+		"defaultMessage": "Simulate"
+	},
+	"npmplus-import.simulated": {
+		"defaultMessage": "Simulation only: nothing has been changed yet."
+	},
+	"npmplus-import.strategy": {
+		"defaultMessage": "When it already exists"
+	},
+	"npmplus-import.strategy.rename": {
+		"defaultMessage": "Import alongside (access lists, certificates)"
+	},
+	"npmplus-import.strategy.replace": {
+		"defaultMessage": "Replace it"
+	},
+	"npmplus-import.strategy.skip": {
+		"defaultMessage": "Keep the existing one"
+	},
+	"npmplus-import.title": {
+		"defaultMessage": "Import from NPMplus"
+	},
+	"npmplus-import.type.access_list": {
+		"defaultMessage": "Access list"
+	},
+	"npmplus-import.type.certificate": {
+		"defaultMessage": "Certificate"
+	},
+	"npmplus-import.type.dead_host": {
+		"defaultMessage": "404 host"
+	},
+	"npmplus-import.type.proxy_host": {
+		"defaultMessage": "Proxy host"
+	},
+	"npmplus-import.type.redirection_host": {
+		"defaultMessage": "Redirection host"
+	},
+	"npmplus-import.type.stream": {
+		"defaultMessage": "Stream"
+	},
+	"npmplus-import.type.user": {
+		"defaultMessage": "User"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},
@@ -688,6 +784,9 @@
 	},
 	"object.event.enabled": {
 		"defaultMessage": "Enabled {object}"
+	},
+	"object.event.imported": {
+		"defaultMessage": "Imported {object}"
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Renewed {object}"

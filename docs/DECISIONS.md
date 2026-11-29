@@ -74,3 +74,40 @@ la justification.
   configuration nginx brute (et l'`advanced_config` est de toute façon refusée aux jetons).
 - **D24. SDK et zod en versions exactes** (`@modelcontextprotocol/sdk` 1.32.2, `zod` 4.6.7), publiées
   depuis plus d'un mois.
+
+## Import NPMplus
+
+- **D25. Fichier de renouvellement certbot régénéré, jamais recopié.** Un `renewal/*.conf` peut contenir
+  des `pre_hook`/`post_hook`/`deploy_hook` que certbot exécute en root : le fichier du fork est écrit à
+  partir d'une liste fermée de valeurs validées (compte, serveur Let's Encrypt, type de clé, défi),
+  les hooks sont retirés et signalés.
+- **D26. Profil `shortlived` retiré** à l'import, sinon le timer du fork (renouvellement sous 30 jours)
+  renouvellerait ces certificats toutes les heures. Le prochain renouvellement donne un certificat de
+  90 jours, ECDSA secp384r1 gardé.
+- **D27. Hôte importé désactivé plutôt que moins protégé :** plusieurs access lists, `auth_request`,
+  mTLS, configuration de location brute, ou access list non importable. Le fork ne sait pas les
+  reproduire ; un hôte ouvert à tous serait pire qu'un hôte arrêté.
+- **D28. Hash d'access list gardés tels quels** (`meta.hashed = true`), écrits sans transformation dans
+  le htpasswd par l'import et par les reconstructions ultérieures, après validation du format (bcrypt,
+  apr1, SHA-crypt). Un mot de passe changé ensuite dans l'interface redevient un mot de passe classique.
+- **D29. Hash des utilisateurs insérés directement en base** : le modèle `auth` hacherait le hash une
+  seconde fois. Les rôles importés se limitent à `admin` ; l'import est réservé aux admins.
+- **D30. Ids jamais forcés.** Les lignées `npm-<id>` sont renommées d'après l'id attribué par le fork :
+  pas de séquence à réajuster sous Postgres, pas de collision avec l'existant.
+- **D31. Configs nginx rendues dans la transaction** à partir de lignes relues dans la transaction, et
+  relations préchargées (y compris l'access list d'une location : petit ajout dans `renderLocations`).
+  Sans cela, SQLite (une seule connexion) bloquerait, et MySQL/Postgres ne verraient pas les lignes
+  non validées.
+- **D32. `tar` 7.5.23** (et non la 8.0, publiée la veille) pour lire l'archive en flux ; l'extraction
+  est faite par l'import lui-même, sans jamais créer ni suivre de lien.
+- **D33. Script d'export par flux SSH** : la base et l'archive des fichiers sont lues sur la sortie
+  standard (`pct exec`/`docker exec`), sans copie intermédiaire sur l'hôte. La seule écriture sur le
+  serveur est `/tmp/npm-export-<date>` (700) dans le conteneur, pour la sauvegarde SQLite, supprimée
+  aussitôt (et par `trap` en cas d'erreur). Sommes SHA-256 vérifiées des deux côtés.
+- **D34. Rapport filtré deux fois :** construit champ par champ, puis refusé s'il contient un motif de
+  secret (`-----BEGIN`, `$2y$`, `$apr1$`, `dns_provider_credentials`, `totp_secret`…).
+- **D35. Sessions d'import en mémoire, une heure,** dans `/data/tmp/npmplus-import` (700) ; les
+  dossiers laissés par un redémarrage sont supprimés au premier usage suivant.
+- **D36. `express-fileupload` sans limite** (comportement upstream existant) : l'import refuse au-delà
+  de 100 Mo, mais le corps est déjà en mémoire. Non modifié ici pour ne pas changer les autres envois ;
+  signalé comme point ouvert.

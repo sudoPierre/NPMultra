@@ -1,0 +1,49 @@
+{
+	"operationId": "uploadNpmplusImport",
+	"summary": "Upload an NPMplus export and simulate its import",
+	"description": "Admin only. The archive is the .tar.gz made by scripts/export-npmplus.sh. Nothing is changed: the response is the simulation report.",
+	"tags": [
+		"import"
+	],
+	"security": [
+		{
+			"bearerAuth": [
+				"admin"
+			]
+		}
+	],
+	"requestBody": {
+		"required": true,
+		"content": {
+			"multipart/form-data": {
+				"schema": {
+					"type": "object",
+					"required": [
+						"archive"
+					],
+					"properties": {
+						"archive": {
+							"type": "string",
+							"format": "binary"
+						},
+						"strategy": {
+							"$ref": "../../../components/npmplus-import-report.json#/$defs/strategy"
+						}
+					}
+				}
+			}
+		}
+	},
+	"responses": {
+		"201": {
+			"description": "Report",
+			"content": {
+				"application/json": {
+					"schema": {
+						"$ref": "../../../components/npmplus-import-report.json"
+					}
+				}
+			}
+		}
+	}
+}

@@ -4,7 +4,12 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import _ from "lodash";
 import errs from "../lib/error.js";
-import { assertAccessListRenderable, assertHostRenderable, isTokenSafe, unsafeValueError } from "../lib/nginx-values.js";
+import {
+	assertAccessListRenderable,
+	assertHostRenderable,
+	isTokenSafe,
+	unsafeValueError,
+} from "../lib/nginx-values.js";
 import utils from "../lib/utils.js";
 import { debug, nginx as logger } from "../logger.js";
 import accessListModel from "../models/access_list.js";
@@ -195,7 +200,19 @@ const internalNginx = {
 					// A location with its own access list overrides the host's,
 					// otherwise it inherits the host's access list
 					let locationAccessList = null;
-					if (locationCopy.access_list_id > 0 && locationCopy.access_list_id !== host.access_list?.id) {
+					const preloaded = host.locations[i].access_list;
+					if (
+						locationCopy.access_list_id > 0 &&
+						preloaded?.id === locationCopy.access_list_id &&
+						Array.isArray(preloaded.clients) &&
+						Array.isArray(preloaded.items)
+					) {
+						// Loaded by the caller, which may be inside a transaction this query couldn't see
+						locationAccessList = preloaded;
+					} else if (
+						locationCopy.access_list_id > 0 &&
+						locationCopy.access_list_id !== host.access_list?.id
+					) {
 						locationAccessList = await accessListModel
 							.query()
 							.where("is_deleted", 0)
