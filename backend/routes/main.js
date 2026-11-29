@@ -4,6 +4,7 @@ import errs from "../lib/error.js";
 import logRequest from "../lib/express/log-request.js";
 import pjson from "../package.json" with { type: "json" };
 import { isSetup } from "../setup.js";
+import apiTokensRoutes from "./api-tokens.js";
 import auditLogRoutes from "./audit-log.js";
 import ciRoutes from "./ci.js";
 import logsRoutes from "./logs.js";
@@ -49,6 +50,7 @@ router.get("/", async (_, res /*, next*/) => {
 
 router.use("/schema", schemaRoutes);
 router.use("/tokens", tokensRoutes);
+router.use("/api-tokens", apiTokensRoutes);
 router.use("/users", usersRoutes);
 router.use("/audit-log", auditLogRoutes);
 router.use("/logs", logsRoutes);

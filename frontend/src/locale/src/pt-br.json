@@ -143,6 +143,78 @@
 	"action.view-details": {
 		"defaultMessage": "Ver Detalhes"
 	},
+	"api-token": {
+		"defaultMessage": "Token de API"
+	},
+	"api-token.all-users": {
+		"defaultMessage": "Todos os usuários"
+	},
+	"api-token.copied": {
+		"defaultMessage": "Copiado"
+	},
+	"api-token.copy": {
+		"defaultMessage": "Copiar"
+	},
+	"api-token.create": {
+		"defaultMessage": "Criar token de API"
+	},
+	"api-token.created": {
+		"defaultMessage": "Token de API criado"
+	},
+	"api-token.days": {
+		"defaultMessage": "{days} dias"
+	},
+	"api-token.last-used": {
+		"defaultMessage": "Último uso"
+	},
+	"api-token.level.none": {
+		"defaultMessage": "Sem acesso"
+	},
+	"api-token.level.read": {
+		"defaultMessage": "Leitura"
+	},
+	"api-token.level.write": {
+		"defaultMessage": "Leitura e escrita"
+	},
+	"api-token.never": {
+		"defaultMessage": "Nunca"
+	},
+	"api-token.none": {
+		"defaultMessage": "Não há tokens de API"
+	},
+	"api-token.revoke": {
+		"defaultMessage": "Revogar"
+	},
+	"api-token.revoke-confirm": {
+		"defaultMessage": "Revogar o token \"{name}\"? Tudo o que o usa para de funcionar imediatamente."
+	},
+	"api-token.scope.mcp": {
+		"defaultMessage": "Permitir o uso com o servidor MCP (agentes de IA)"
+	},
+	"api-token.scope.read": {
+		"defaultMessage": "Ler tudo o que eu posso ver"
+	},
+	"api-token.scopes": {
+		"defaultMessage": "Escopos"
+	},
+	"api-token.scopes-help": {
+		"defaultMessage": "Um token nunca tem mais direitos do que você, nem a função de administrador. Dê a ele apenas o necessário."
+	},
+	"api-token.shown-once": {
+		"defaultMessage": "Copie este token agora: ele não será exibido novamente. Quem o tiver pode agir com os escopos dele."
+	},
+	"api-token.state.active": {
+		"defaultMessage": "Ativo"
+	},
+	"api-token.state.expired": {
+		"defaultMessage": "Expirado"
+	},
+	"api-token.state.revoked": {
+		"defaultMessage": "Revogado"
+	},
+	"api-tokens": {
+		"defaultMessage": "Tokens de API"
+	},
 	"auditlogs": {
 		"defaultMessage": "Logs de Auditoria"
 	},
@@ -619,6 +691,9 @@
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Renovação de {object}"
+	},
+	"object.event.revoked": {
+		"defaultMessage": "Revogação de {object}"
 	},
 	"object.event.updated": {
 		"defaultMessage": "Atualização de {object}"

@@ -1,0 +1,93 @@
+{
+	"type": "object",
+	"description": "API Token object. The secret is never returned, except as `token` in the response that creates it.",
+	"required": ["id", "created_on", "user_id", "name", "prefix", "scopes", "expires_on", "last_used_on", "revoked_on", "state"],
+	"additionalProperties": false,
+	"properties": {
+		"id": {
+			"$ref": "../common.json#/properties/id"
+		},
+		"created_on": {
+			"$ref": "../common.json#/properties/created_on"
+		},
+		"user_id": {
+			"$ref": "../common.json#/properties/user_id"
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 100,
+			"example": "Claude Code (read only)"
+		},
+		"prefix": {
+			"description": "Visible start of the token, to recognise it",
+			"type": "string",
+			"example": "npmat_3f2a9c1d0b7e"
+		},
+		"scopes": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"enum": [
+					"read",
+					"mcp",
+					"proxy_hosts:read",
+					"proxy_hosts:write",
+					"redirection_hosts:read",
+					"redirection_hosts:write",
+					"dead_hosts:read",
+					"dead_hosts:write",
+					"streams:read",
+					"streams:write",
+					"access_lists:read",
+					"access_lists:write",
+					"certificates:read",
+					"certificates:write"
+				]
+			},
+			"example": ["read", "mcp"]
+		},
+		"expires_on": {
+			"type": "string",
+			"format": "date-time",
+			"example": "2027-02-27T10:00:00.000Z"
+		},
+		"last_used_on": {
+			"type": ["string", "null"],
+			"format": "date-time",
+			"example": null
+		},
+		"revoked_on": {
+			"type": ["string", "null"],
+			"format": "date-time",
+			"example": null
+		},
+		"state": {
+			"type": "string",
+			"enum": ["active", "expired", "revoked"],
+			"example": "active"
+		},
+		"user": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"id": {
+					"type": "integer"
+				},
+				"name": {
+					"type": "string"
+				},
+				"email": {
+					"type": "string"
+				}
+			}
+		},
+		"token": {
+			"description": "The full token. Only present in the response that creates it",
+			"type": "string",
+			"example": "npmat_3f2a9c1d0b7e_cAhqpCixT2e6Y7Q1vJ7X0bS9m0yJ4kQ2nH8dW5uR3tE"
+		}
+	}
+}

@@ -36,6 +36,22 @@ export interface User {
 	permissions?: UserPermissions;
 }
 
+export interface ApiToken {
+	id: number;
+	createdOn: string;
+	userId: number;
+	name: string;
+	prefix: string;
+	scopes: string[];
+	expiresOn: string;
+	lastUsedOn: string | null;
+	revokedOn: string | null;
+	state: "active" | "expired" | "revoked";
+	user?: { id: number; name: string; email: string };
+	// Only in the response that creates the token
+	token?: string;
+}
+
 export interface AuditLog {
 	id: number;
 	createdOn: string;

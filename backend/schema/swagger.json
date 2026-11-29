@@ -3,7 +3,7 @@
 	"info": {
 		"title": "Nginx Proxy Manager API",
 		"version": "2.x.x",
-		"description": "This is the official API documentation for Nginx Proxy Manager.\n\nMost endpoints require authentication via Bearer Token (JWT). You can generate a token by logging in via the `POST /tokens` endpoint.\n\nFor more information, visit the [Nginx Proxy Manager Documentation](https://nginxproxymanager.com)."
+		"description": "This is the official API documentation for Nginx Proxy Manager.\n\nMost endpoints require authentication via Bearer Token (JWT). You can generate a token by logging in via the `POST /tokens` endpoint.\n\nScripts can use an API token instead (`npmat_...`, created with `POST /api-tokens` from a logged in session). An API token acts with the permissions of its user, capped by its scopes, never with the admin role, and only on the proxy, redirection, 404 host, stream, access list and certificate endpoints.\n\nFor more information, visit the [Nginx Proxy Manager Documentation](https://nginxproxymanager.com)."
 	},
 	"servers": [
 		{
@@ -19,6 +19,10 @@
 		{
 			"name": "public",
 			"description": "Endpoints that do not require authentication"
+		},
+		{
+			"name": "api-tokens",
+			"description": "Endpoints for managing API tokens (scoped, long lived bearer tokens)"
 		},
 		{
 			"name": "audit-log",
@@ -297,6 +301,19 @@
 			},
 			"put": {
 				"$ref": "./paths/settings/settingID/put.json"
+			}
+		},
+		"/api-tokens": {
+			"get": {
+				"$ref": "./paths/api-tokens/get.json"
+			},
+			"post": {
+				"$ref": "./paths/api-tokens/post.json"
+			}
+		},
+		"/api-tokens/{tokenID}": {
+			"delete": {
+				"$ref": "./paths/api-tokens/tokenID/delete.json"
 			}
 		},
 		"/tokens": {

@@ -83,13 +83,24 @@ const internalAuditLog = {
 			throw new errs.InternalValidationError("Audit log entry must contain an Action");
 		}
 
+		let meta = data.meta || {};
+		// Changes made with an API token (REST or MCP) record which token made them
+		const apiToken = access.getApiToken?.();
+		if (apiToken) {
+			meta = { ...meta, api_token: { id: apiToken.id, name: apiToken.name, prefix: apiToken.prefix } };
+			const mcpTool = access.token.get("mcp_tool");
+			if (mcpTool) {
+				meta.mcp_tool = mcpTool;
+			}
+		}
+
 		// Make sure at least 1 of the IDs are set and action
 		return await auditLogModel.query().insert({
 			user_id: data.user_id,
 			action: data.action,
 			object_type: data.object_type || "",
 			object_id: data.object_id || 0,
-			meta: data.meta || {},
+			meta,
 		});
 	},
 };
