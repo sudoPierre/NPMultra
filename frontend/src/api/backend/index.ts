@@ -45,6 +45,7 @@ export * from "./getUsers";
 export * from "./helpers";
 export * from "./loginAsUser";
 export * from "./models";
+export * from "./npmplusImport";
 export * from "./refreshToken";
 export * from "./renewCertificate";
 export * from "./responseTypes";

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import batchflow from "batchflow";
 import _ from "lodash";
 import errs from "../lib/error.js";
-import { isValid, unsafeValueError } from "../lib/nginx-values.js";
+import { isHtpasswdHash, isValid, unsafeValueError } from "../lib/nginx-values.js";
 import { isMysql, isPostgres } from "../lib/config.js";
 import utils from "../lib/utils.js";
 import db from "../db.js";
@@ -450,7 +450,9 @@ const internalAccessList = {
 				let repeatFor = 8;
 				let firstChar = "*";
 
-				if (typeof val.password !== "undefined" && val.password) {
+				if (val.meta?.hashed) {
+					// Only a hash is stored: its first character says nothing about the password
+				} else if (typeof val.password !== "undefined" && val.password) {
 					repeatFor = val.password.length - 1;
 					firstChar = val.password.charAt(0);
 				}
@@ -507,6 +509,24 @@ const internalAccessList = {
 								return;
 							}
 							logger.info(`Adding: ${item.username}`);
+
+							// Imported from NPMplus, which only kept a hash: written as is
+							if (item.meta?.hashed) {
+								if (!isHtpasswdHash(item.password)) {
+									reject(unsafeValueError(`Access List #${list.id}: stored hash is not allowed`));
+									return;
+								}
+								try {
+									fs.appendFileSync(htpasswdFile, `${item.username}:${item.password}\n`, {
+										encoding: "utf8",
+									});
+								} catch (err) {
+									reject(err);
+									return;
+								}
+								next();
+								return;
+							}
 
 							utils
 								.execFile("openssl", ["passwd", "-apr1", item.password])

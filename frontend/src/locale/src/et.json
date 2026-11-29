@@ -659,6 +659,102 @@
 	"notification.success": {
 		"defaultMessage": "Korras"
 	},
+	"npmplus-import": {
+		"defaultMessage": "NPMplusi import"
+	},
+	"npmplus-import.action.create": {
+		"defaultMessage": "Loo"
+	},
+	"npmplus-import.action.rename": {
+		"defaultMessage": "Nimeta ümber"
+	},
+	"npmplus-import.action.replace": {
+		"defaultMessage": "Asenda"
+	},
+	"npmplus-import.action.skip": {
+		"defaultMessage": "Jäta vahele"
+	},
+	"npmplus-import.applied": {
+		"defaultMessage": "Import on tehtud. Varukoopia: {backup}"
+	},
+	"npmplus-import.apply": {
+		"defaultMessage": "Impordi"
+	},
+	"npmplus-import.archive": {
+		"defaultMessage": "Ekspordiarhiiv (.tar.gz)"
+	},
+	"npmplus-import.column.action": {
+		"defaultMessage": "Toiming"
+	},
+	"npmplus-import.column.details": {
+		"defaultMessage": "Üksikasjad"
+	},
+	"npmplus-import.column.name": {
+		"defaultMessage": "Nimi"
+	},
+	"npmplus-import.column.type": {
+		"defaultMessage": "Tüüp"
+	},
+	"npmplus-import.confirm": {
+		"defaultMessage": "Olen selle aruande läbi lugenud"
+	},
+	"npmplus-import.degraded": {
+		"defaultMessage": "Muudetud"
+	},
+	"npmplus-import.description": {
+		"defaultMessage": "Impordib puhverserveri hostid, ümbersuunamised, voogud, 404-hostid, juurdepääsuloendid, sertifikaadid ja kasutajad ekspordist, mis on tehtud skriptiga scripts/export-npmplus.sh. Alusta simulatsiooniga: midagi ei muutu enne sinu kinnitust. Kõigepealt tehakse varukoopia ja vea korral tühistatakse import täielikult."
+	},
+	"npmplus-import.disabled": {
+		"defaultMessage": "Keelatud"
+	},
+	"npmplus-import.discard": {
+		"defaultMessage": "Loobu"
+	},
+	"npmplus-import.imported-disabled": {
+		"defaultMessage": "Imporditud keelatuna: {reason}"
+	},
+	"npmplus-import.simulate": {
+		"defaultMessage": "Simuleeri"
+	},
+	"npmplus-import.simulated": {
+		"defaultMessage": "Ainult simulatsioon: midagi pole veel muudetud."
+	},
+	"npmplus-import.strategy": {
+		"defaultMessage": "Kui see on juba olemas"
+	},
+	"npmplus-import.strategy.rename": {
+		"defaultMessage": "Impordi kõrvale (juurdepääsuloendid, sertifikaadid)"
+	},
+	"npmplus-import.strategy.replace": {
+		"defaultMessage": "Asenda see"
+	},
+	"npmplus-import.strategy.skip": {
+		"defaultMessage": "Jäta olemasolev alles"
+	},
+	"npmplus-import.title": {
+		"defaultMessage": "Impordi NPMplusist"
+	},
+	"npmplus-import.type.access_list": {
+		"defaultMessage": "Juurdepääsuloend"
+	},
+	"npmplus-import.type.certificate": {
+		"defaultMessage": "Sertifikaat"
+	},
+	"npmplus-import.type.dead_host": {
+		"defaultMessage": "404-host"
+	},
+	"npmplus-import.type.proxy_host": {
+		"defaultMessage": "Puhverserveri host"
+	},
+	"npmplus-import.type.redirection_host": {
+		"defaultMessage": "Ümbersuunamise host"
+	},
+	"npmplus-import.type.stream": {
+		"defaultMessage": "Voog"
+	},
+	"npmplus-import.type.user": {
+		"defaultMessage": "Kasutaja"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},
@@ -688,6 +784,9 @@
 	},
 	"object.event.enabled": {
 		"defaultMessage": "Sisse lülitatud: {object}"
+	},
+	"object.event.imported": {
+		"defaultMessage": "Imporditud: {object}"
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Uuendatud: {object}"

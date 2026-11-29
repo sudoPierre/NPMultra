@@ -659,6 +659,102 @@
 	"notification.success": {
 		"defaultMessage": "Sucesso"
 	},
+	"npmplus-import": {
+		"defaultMessage": "importação do NPMplus"
+	},
+	"npmplus-import.action.create": {
+		"defaultMessage": "Criar"
+	},
+	"npmplus-import.action.rename": {
+		"defaultMessage": "Renomear"
+	},
+	"npmplus-import.action.replace": {
+		"defaultMessage": "Substituir"
+	},
+	"npmplus-import.action.skip": {
+		"defaultMessage": "Ignorar"
+	},
+	"npmplus-import.applied": {
+		"defaultMessage": "Importação concluída. Backup: {backup}"
+	},
+	"npmplus-import.apply": {
+		"defaultMessage": "Importar"
+	},
+	"npmplus-import.archive": {
+		"defaultMessage": "Arquivo de exportação (.tar.gz)"
+	},
+	"npmplus-import.column.action": {
+		"defaultMessage": "Ação"
+	},
+	"npmplus-import.column.details": {
+		"defaultMessage": "Detalhes"
+	},
+	"npmplus-import.column.name": {
+		"defaultMessage": "Nome"
+	},
+	"npmplus-import.column.type": {
+		"defaultMessage": "Tipo"
+	},
+	"npmplus-import.confirm": {
+		"defaultMessage": "Li este relatório"
+	},
+	"npmplus-import.degraded": {
+		"defaultMessage": "Alterados"
+	},
+	"npmplus-import.description": {
+		"defaultMessage": "Importa proxy hosts, redirecionamentos, streams, hosts 404, listas de acesso, certificados e usuários de uma exportação feita com scripts/export-npmplus.sh. Comece com uma simulação: nada muda antes da sua confirmação. Um backup é feito primeiro, e a importação é totalmente desfeita se algo falhar."
+	},
+	"npmplus-import.disabled": {
+		"defaultMessage": "Desativados"
+	},
+	"npmplus-import.discard": {
+		"defaultMessage": "Descartar"
+	},
+	"npmplus-import.imported-disabled": {
+		"defaultMessage": "Importado desativado: {reason}"
+	},
+	"npmplus-import.simulate": {
+		"defaultMessage": "Simular"
+	},
+	"npmplus-import.simulated": {
+		"defaultMessage": "Somente simulação: nada foi alterado ainda."
+	},
+	"npmplus-import.strategy": {
+		"defaultMessage": "Se já existir"
+	},
+	"npmplus-import.strategy.rename": {
+		"defaultMessage": "Importar ao lado (listas de acesso, certificados)"
+	},
+	"npmplus-import.strategy.replace": {
+		"defaultMessage": "Substituir"
+	},
+	"npmplus-import.strategy.skip": {
+		"defaultMessage": "Manter o existente"
+	},
+	"npmplus-import.title": {
+		"defaultMessage": "Importar do NPMplus"
+	},
+	"npmplus-import.type.access_list": {
+		"defaultMessage": "Lista de acesso"
+	},
+	"npmplus-import.type.certificate": {
+		"defaultMessage": "Certificado"
+	},
+	"npmplus-import.type.dead_host": {
+		"defaultMessage": "Host 404"
+	},
+	"npmplus-import.type.proxy_host": {
+		"defaultMessage": "Proxy host"
+	},
+	"npmplus-import.type.redirection_host": {
+		"defaultMessage": "Redirecionamento"
+	},
+	"npmplus-import.type.stream": {
+		"defaultMessage": "Stream"
+	},
+	"npmplus-import.type.user": {
+		"defaultMessage": "Usuário"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},
@@ -688,6 +784,9 @@
 	},
 	"object.event.enabled": {
 		"defaultMessage": "Ativação de {object}"
+	},
+	"object.event.imported": {
+		"defaultMessage": "{object} importado"
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Renovação de {object}"

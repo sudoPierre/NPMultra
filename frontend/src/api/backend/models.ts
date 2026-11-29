@@ -255,3 +255,38 @@ export interface DNSProvider {
 	name: string;
 	credentials: string;
 }
+
+export type NpmplusImportStrategy = "skip" | "replace" | "rename";
+
+export type NpmplusImportType =
+	| "user"
+	| "access_list"
+	| "certificate"
+	| "proxy_host"
+	| "redirection_host"
+	| "dead_host"
+	| "stream";
+
+export interface NpmplusImportItem {
+	type: NpmplusImportType;
+	source_id: number;
+	label: string;
+	action: "create" | "rename" | "replace" | "skip";
+	target_id: number | null;
+	reason: string | null;
+	disabled: string | null;
+	degradations: { option: string; value: string | null; effect: string }[];
+	notes: string[];
+}
+
+export interface NpmplusImportReport {
+	id: string;
+	strategy: NpmplusImportStrategy;
+	applied: boolean;
+	backup?: string;
+	counters: Record<
+		NpmplusImportType,
+		Record<"total" | "create" | "rename" | "replace" | "skip" | "disabled" | "degraded", number>
+	>;
+	items: NpmplusImportItem[];
+}

@@ -29,13 +29,14 @@ npmplus-export/
 | `planner.js` | Simulation : compare avec l'existant, décide créer / remplacer / ignorer / renommer |
 | `apply.js` | Import réel, transactionnel |
 | `report.js` | Rapport JSON et Markdown, sans secret (avec un contrôle final qui refuse tout motif de secret) |
+| `files.js` | Chemins d'écriture et journal des fichiers (restauration à l'identique) |
 | `index.js` | API interne utilisée par la route web et la ligne de commande |
 
 Entrées : `POST /api/import/npmplus` (envoi + simulation), `POST /api/import/npmplus/:id/simulate`
 (changer de stratégie), `POST /api/import/npmplus/:id/apply` (`{"confirm": true, "strategy": …}`),
 `DELETE /api/import/npmplus/:id`. Tout est réservé aux administrateurs (session web uniquement : les
 jetons API sont refusés par la liste blanche). Ligne de commande :
-`node /app/scripts/npmplus-import.js --source <dossier|archive> [--strategy skip|replace|rename] [--apply]`.
+`/app/scripts/npmplus-import --source <dossier|archive> [--strategy skip|replace|rename] [--apply]`.
 
 ## Correspondance des objets
 

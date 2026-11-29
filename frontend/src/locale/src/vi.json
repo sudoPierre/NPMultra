@@ -659,6 +659,102 @@
 	"notification.success": {
 		"defaultMessage": "Thành công"
 	},
+	"npmplus-import": {
+		"defaultMessage": "nhập từ NPMplus"
+	},
+	"npmplus-import.action.create": {
+		"defaultMessage": "Tạo"
+	},
+	"npmplus-import.action.rename": {
+		"defaultMessage": "Đổi tên"
+	},
+	"npmplus-import.action.replace": {
+		"defaultMessage": "Thay thế"
+	},
+	"npmplus-import.action.skip": {
+		"defaultMessage": "Bỏ qua"
+	},
+	"npmplus-import.applied": {
+		"defaultMessage": "Đã nhập xong. Bản sao lưu: {backup}"
+	},
+	"npmplus-import.apply": {
+		"defaultMessage": "Nhập"
+	},
+	"npmplus-import.archive": {
+		"defaultMessage": "Tệp xuất (.tar.gz)"
+	},
+	"npmplus-import.column.action": {
+		"defaultMessage": "Thao tác"
+	},
+	"npmplus-import.column.details": {
+		"defaultMessage": "Chi tiết"
+	},
+	"npmplus-import.column.name": {
+		"defaultMessage": "Tên"
+	},
+	"npmplus-import.column.type": {
+		"defaultMessage": "Loại"
+	},
+	"npmplus-import.confirm": {
+		"defaultMessage": "Tôi đã đọc báo cáo này"
+	},
+	"npmplus-import.degraded": {
+		"defaultMessage": "Có thay đổi"
+	},
+	"npmplus-import.description": {
+		"defaultMessage": "Nhập proxy host, chuyển hướng, stream, host 404, danh sách truy cập, chứng chỉ và người dùng từ bản xuất tạo bằng scripts/export-npmplus.sh. Hãy bắt đầu bằng mô phỏng: không có gì thay đổi cho đến khi bạn xác nhận. Một bản sao lưu được tạo trước, và việc nhập sẽ được hoàn tác toàn bộ nếu có lỗi."
+	},
+	"npmplus-import.disabled": {
+		"defaultMessage": "Bị tắt"
+	},
+	"npmplus-import.discard": {
+		"defaultMessage": "Hủy bỏ"
+	},
+	"npmplus-import.imported-disabled": {
+		"defaultMessage": "Đã nhập ở trạng thái tắt: {reason}"
+	},
+	"npmplus-import.simulate": {
+		"defaultMessage": "Mô phỏng"
+	},
+	"npmplus-import.simulated": {
+		"defaultMessage": "Chỉ là mô phỏng: chưa có gì bị thay đổi."
+	},
+	"npmplus-import.strategy": {
+		"defaultMessage": "Khi đối tượng đã tồn tại"
+	},
+	"npmplus-import.strategy.rename": {
+		"defaultMessage": "Nhập song song (danh sách truy cập, chứng chỉ)"
+	},
+	"npmplus-import.strategy.replace": {
+		"defaultMessage": "Thay thế"
+	},
+	"npmplus-import.strategy.skip": {
+		"defaultMessage": "Giữ đối tượng hiện có"
+	},
+	"npmplus-import.title": {
+		"defaultMessage": "Nhập từ NPMplus"
+	},
+	"npmplus-import.type.access_list": {
+		"defaultMessage": "Danh sách truy cập"
+	},
+	"npmplus-import.type.certificate": {
+		"defaultMessage": "Chứng chỉ"
+	},
+	"npmplus-import.type.dead_host": {
+		"defaultMessage": "Host 404"
+	},
+	"npmplus-import.type.proxy_host": {
+		"defaultMessage": "Máy chủ proxy"
+	},
+	"npmplus-import.type.redirection_host": {
+		"defaultMessage": "Host chuyển hướng"
+	},
+	"npmplus-import.type.stream": {
+		"defaultMessage": "Luồng"
+	},
+	"npmplus-import.type.user": {
+		"defaultMessage": "Người dùng"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},
@@ -688,6 +784,9 @@
 	},
 	"object.event.enabled": {
 		"defaultMessage": "Đã bật {object}"
+	},
+	"object.event.imported": {
+		"defaultMessage": "Đã nhập {object}"
 	},
 	"object.event.renewed": {
 		"defaultMessage": "Đã gia hạn {object}"

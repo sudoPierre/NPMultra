@@ -53,6 +53,12 @@ const ipv4WithPrefix = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?:\/(?:[0-9]|[1-2][0-9]|3
 
 export const isValid = (name, value) => typeof value === "string" && re[name].test(value);
 
+// Hashes htpasswd understands; never plain text, never a ":" or line break
+const htpasswdHash =
+	/^(\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}|\$apr1\$[./A-Za-z0-9]{1,8}\$[./A-Za-z0-9]{22}|\$[56]\$(rounds=\d+\$)?[./A-Za-z0-9]{1,16}\$[./A-Za-z0-9]{43,86})$/;
+
+export const isHtpasswdHash = (value) => typeof value === "string" && htpasswdHash.test(value);
+
 export const isValidClientAddress = (value) =>
 	typeof value === "string" && (value === "all" || ipv4WithPrefix.test(value) || re.clientIpv6.test(value));
 

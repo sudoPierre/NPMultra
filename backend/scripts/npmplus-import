@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+
+import fs from "node:fs";
+import * as process from "node:process";
+import { parseArgs } from "node:util";
+import db from "../db.js";
+import internalNpmplusImport from "../internal/npmplus-import/index.js";
+import { reportToMarkdown } from "../internal/npmplus-import/report.js";
+import { getCompiledSchema } from "../schema/index.js";
+
+const usage = `
+Imports an NPMplus export (made by scripts/export-npmplus.sh) into this instance.
+
+Without --apply, only prints the simulation report: nothing is changed.
+
+Usage: ./npmplus-import --source <folder|archive.tar.gz> [--strategy skip|replace|rename] [--as admin@example.com] [--apply] [--json] [--report <file>]
+
+  --strategy  what to do with objects that already exist here (default: skip)
+  --as        admin who runs the import and owns objects without an imported owner (default: the first admin)
+  --apply     really import: backup, one transaction, nginx -t, rollback on any failure
+  --json      print the report as JSON instead of Markdown
+  --report    also write the report to this file (JSON if it ends in .json, Markdown otherwise)
+`;
+
+let args;
+try {
+	({ values: args } = parseArgs({
+		options: {
+			source: { type: "string" },
+			strategy: { type: "string", default: "skip" },
+			as: { type: "string" },
+			apply: { type: "boolean", default: false },
+			json: { type: "boolean", default: false },
+			report: { type: "string" },
+			help: { type: "boolean", short: "h", default: false },
+		},
+	}));
+} catch (err) {
+	console.error(err.message);
+	console.log(usage);
+	process.exit(2);
+}
+
+if (args.help || !args.source) {
+	console.log(usage);
+	process.exit(args.help ? 0 : 2);
+}
+
+const print = (report) => {
+	console.log(args.json ? JSON.stringify(report, null, 2) : reportToMarkdown(report));
+	if (args.report) {
+		const text = args.report.endsWith(".json") ? JSON.stringify(report, null, 2) : reportToMarkdown(report);
+		fs.writeFileSync(args.report, text, { mode: 0o600 });
+	}
+};
+
+try {
+	if (!fs.existsSync(args.source)) {
+		throw new Error(`${args.source} does not exist`);
+	}
+	await getCompiledSchema();
+
+	const admins = await db()("user").select(["id", "email", "roles"]).where({ is_deleted: 0, is_disabled: 0 }).orderBy("id");
+	const admin = admins.find(
+		(u) =>
+			(typeof u.roles === "string" ? JSON.parse(u.roles || "[]") : u.roles || []).includes("admin") &&
+			(!args.as || u.email.toLowerCase() === args.as.toLowerCase()),
+	);
+	if (!admin) {
+		throw new Error(args.as ? `${args.as} is not an enabled admin` : "No enabled admin user found");
+	}
+
+	const id = await internalNpmplusImport.openPath(args.source);
+	try {
+		if (args.apply) {
+			print(await internalNpmplusImport.apply(id, args.strategy, admin.id));
+		} else {
+			print(await internalNpmplusImport.simulate(id, args.strategy));
+			console.error("Simulation only: nothing was changed. Add --apply to import.");
+		}
+	} finally {
+		try {
+			internalNpmplusImport.discard(id);
+		} catch {
+			// already discarded after apply
+		}
+	}
+	process.exit(0);
+} catch (err) {
+	console.error(`Import failed: ${err.message}`);
+	process.exit(1);
+}
