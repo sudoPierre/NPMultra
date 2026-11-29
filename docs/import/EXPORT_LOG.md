@@ -40,3 +40,36 @@ Les commandes sont reproduites telles qu'elles ont été lancées (les boucles d
 
 Remarque : cet export n°1 n'incluait pas `tls/certbot/accounts` ; le script `scripts/export-npmplus.sh`
 l'ajoute, car le renouvellement Let's Encrypt en a besoin (voir `docs/import/DESIGN.md`).
+
+## 2026-11-29 — État de référence avant l'export n°2
+
+| # | Commande | Résultat |
+|---|---|---|
+| 20 | `pct status 100; ps -o lstart= -p $(lxc-info -n 100 -p -H); pct exec 100 -- docker inspect -f "{{.State.Status}} started={{.State.StartedAt}} restarts={{.RestartCount}}" npmplus; ls -d /tmp/npm-export-* \| wc -l` | LXC `running`, démarré le 4 novembre à 14:58:26 ; conteneur `running`, démarré le 2026-11-04 à 13:58:32 UTC, 0 redémarrage ; aucun dossier `/tmp/npm-export-*`. |
+
+## 2026-11-29 — Export n°2 (`scripts/export-npmplus.sh --host root@192.168.1.172 --lxc 100`)
+
+Commandes affichées par le script, dans l'ordre. Aucune ne contient de secret.
+
+| # | Commande | Résultat |
+|---|---|---|
+| 21 | `true` | Connexion par clé (`BatchMode`). |
+| 22 | `pct exec 100 -- docker exec npmplus sh -c 'if [ -f /data/npmplus/database.sqlite ] …'` | Base trouvée : `/data/npmplus/database.sqlite`. |
+| 23 | `pct exec 100 -- docker exec npmplus mkdir -m 700 /tmp/npm-export-20261129-175527` | Dossier temporaire du conteneur (700). |
+| 24 | `pct exec 100 -- docker exec -i npmplus node -` (sur l'entrée standard : `new Database(…, {readonly: true, fileMustExist: true}).backup("/tmp/npm-export-20261129-175527/database.sqlite")`) | Sauvegarde en ligne, base en lecture seule. |
+| 25 | `pct exec 100 -- docker exec npmplus cat /tmp/npm-export-20261129-175527/database.sqlite` | Copie en flux vers le poste local. |
+| 26 | `pct exec 100 -- docker exec npmplus sha256sum /tmp/npm-export-20261129-175527/database.sqlite` | Somme identique à celle de la copie locale. |
+| 27 | `pct exec 100 -- docker exec npmplus rm -rf /tmp/npm-export-20261129-175527` | Dossier temporaire supprimé. |
+| 28 | `pct exec 100 -- docker exec npmplus test ! -e /tmp/npm-export-20261129-175527` | Suppression vérifiée. |
+| 29 | `for p in tls/certbot/live … access; do pct exec 100 -- test -e /opt/npmplus/$p && echo $p; done` | Les six dossiers existent. |
+| 30 | `pct exec 100 -- tar -C /opt/npmplus -cf - tls/certbot/live tls/certbot/archive tls/certbot/renewal tls/certbot/accounts tls/custom access` | Archive en flux, lecture seule. |
+| 31 | La même commande, envoyée dans `sha256sum` | Somme identique à celle de l'archive locale. |
+
+Résultat local : `~/npm-exports/20261129-e2e/` (700, hors dépôt) avec `npmplus-export.tar.gz` (600) et
+`SHA256SUMS` (vérifié). 299 fichiers, 64 liens. Aucune écriture sur l'hôte Proxmox ni dans le LXC.
+
+## 2026-11-29 — Vérification après l'export n°2 et les tests
+
+| # | Commande | Résultat |
+|---|---|---|
+| 32 | Mêmes commandes que le n°20, plus `pct exec 100 -- docker exec npmplus sh -c "ls -d /tmp/npm-export-* \| wc -l"` | Inchangé : LXC `running`, démarré le 4 novembre à 14:58:26 ; conteneur `running`, démarré le 2026-11-04 à 13:58:32 UTC, 0 redémarrage. Aucun dossier `/tmp/npm-export-*`, ni sur l'hôte ni dans le conteneur. |
