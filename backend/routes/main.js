@@ -8,6 +8,7 @@ import apiTokensRoutes from "./api-tokens.js";
 import auditLogRoutes from "./audit-log.js";
 import ciRoutes from "./ci.js";
 import logsRoutes from "./logs.js";
+import mcpRoutes from "./mcp.js";
 import accessListsRoutes from "./nginx/access_lists.js";
 import certificatesHostsRoutes from "./nginx/certificates.js";
 import deadHostsRoutes from "./nginx/dead_hosts.js";
@@ -63,6 +64,8 @@ router.use("/nginx/dead-hosts", deadHostsRoutes);
 router.use("/nginx/streams", streamsRoutes);
 router.use("/nginx/access-lists", accessListsRoutes);
 router.use("/nginx/certificates", certificatesHostsRoutes);
+// Answers only when MCP_ENABLED=true, otherwise falls through to the 404 below
+router.use("/mcp", mcpRoutes);
 
 // Only include CI routes if we're in a CI environment
 if (isCI()) {
