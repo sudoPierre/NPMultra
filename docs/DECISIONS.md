@@ -55,3 +55,22 @@ la justification.
 - **D17. Traductions :** `en` et `fr`, plus `pt`, `pt-br`, `et` et `vi`, que les tests Vitest exigent
   complets. Les autres langues retombent sur l'anglais, comme pour les autres ajouts récents upstream
   (`check-locales.cjs` signalait déjà des clés manquantes en `fa` avant ce travail).
+
+## Serveur MCP
+
+- **D18. Mode sans état** (`sessionIdGenerator: undefined`, réponses JSON) : un serveur et un
+  transport par requête, aucun état partagé entre jetons, rien à expirer, et `GET`/`DELETE` → `405`.
+- **D19. `MCP_ENABLED` lu à chaque requête,** et route désactivée = repli vers le 404 générique : on ne
+  peut pas distinguer une route MCP désactivée d'une route inexistante.
+- **D20. `MCP_FORWARD_ALLOWLIST` vide = aucune écriture MCP qui fixe une cible.** C'est la seule parade
+  structurelle contre une injection de prompt qui ferait publier un service interne. Loopback,
+  link-local, non spécifié et multicast restent interdits même s'ils sont listés, et `enable_proxy_host`
+  revérifie la cible de l'hôte et de ses locations.
+- **D21. Seuls les outils autorisés sont enregistrés** pour un client donné (permission effective et
+  `MCP_READ_ONLY`). La logique métier revérifie de toute façon chaque appel avec `Access`.
+- **D22. Défi DNS exclu de MCP en V1 :** il ferait transiter des identifiants DNS par l'agent.
+  `request_letsencrypt_certificate` n'accepte que le défi HTTP, une demande à la fois par jeton.
+- **D23. Locations personnalisées et `advanced_config` non exposées :** elles portent de la
+  configuration nginx brute (et l'`advanced_config` est de toute façon refusée aux jetons).
+- **D24. SDK et zod en versions exactes** (`@modelcontextprotocol/sdk` 1.32.2, `zod` 4.6.7), publiées
+  depuis plus d'un mois.
