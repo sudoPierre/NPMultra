@@ -773,6 +773,9 @@
 	"npmultra.column.value": {
 		"defaultMessage": "Valeur"
 	},
+	"npmultra.copy-failed": {
+		"defaultMessage": "Échec de la copie : sélectionnez le texte"
+	},
 	"npmultra.count-active": {
 		"defaultMessage": "{count} actif(s)"
 	},

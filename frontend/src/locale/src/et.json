@@ -776,6 +776,9 @@
 	"npmultra.column.value": {
 		"defaultMessage": "Väärtus"
 	},
+	"npmultra.copy-failed": {
+		"defaultMessage": "Kopeerimine ebaõnnestus: valige tekst"
+	},
 	"npmultra.count-active": {
 		"defaultMessage": "{count} aktiivset"
 	},

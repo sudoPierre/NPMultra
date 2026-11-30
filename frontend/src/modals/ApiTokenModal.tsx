@@ -6,6 +6,7 @@ import Modal from "react-bootstrap/Modal";
 import { type ApiToken, createApiToken } from "src/api/backend";
 import { Button } from "src/components";
 import { intl, T } from "src/locale";
+import { copyText } from "src/npmultra/clipboard";
 
 export const API_TOKEN_SECTIONS = [
 	"proxy_hosts",
@@ -69,8 +70,7 @@ const ApiTokenModal = EasyModal.create(({ visible, remove }: InnerModalProps) =>
 
 	const onCopy = async () => {
 		if (created?.token) {
-			await navigator.clipboard.writeText(created.token);
-			setCopied(true);
+			setCopied(await copyText(created.token));
 		}
 	};
 

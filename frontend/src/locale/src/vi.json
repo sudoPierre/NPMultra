@@ -776,6 +776,9 @@
 	"npmultra.column.value": {
 		"defaultMessage": "Giá trị"
 	},
+	"npmultra.copy-failed": {
+		"defaultMessage": "Không sao chép được: hãy chọn văn bản"
+	},
 	"npmultra.count-active": {
 		"defaultMessage": "{count} đang hoạt động"
 	},
