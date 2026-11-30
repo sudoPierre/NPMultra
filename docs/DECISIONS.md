@@ -126,3 +126,19 @@ la justification.
 - **D39. « Connecter un client » crée un jeton du compte courant**, limité aux portées `read` et
   `mcp`, plus l'écriture sur les proxy hosts, redirections et certificats si on la demande. Le jeton
   n'est affiché qu'une fois, dans la commande et la configuration à copier, jamais enregistré ailleurs.
+
+## Nom NPMultra et suivi de l'amont
+
+- **D40. « NPMultra » est le nom du dépôt, pas celui du code.** Le dépôt GitHub, sa description et sa
+  page d'accueil portent le nom ; l'interface, l'image Docker, les `package.json` et le `README.md` de
+  l'amont gardent les leurs. Renommer dans le code ferait entrer chaque mise à jour de NPM en conflit,
+  alors que suivre l'amont est une exigence. La page d'accueil est `.github/README.md`, que GitHub
+  affiche avant le `README.md` racine et que l'amont n'a pas.
+- **D41. Mises à jour par fusion de versions publiées**, sur une branche `upstream-sync/<version>`
+  vérifiée par `scripts/update-from-upstream`, puis PR vers `develop` avec un tag de retour arrière.
+  Pas de rebase : l'historique de `develop` est publié, et une fusion garde la trace de chaque version.
+- **D42. Nettoyage du dépôt :** les branches copiées de l'amont lors du fork (`master`, `v3`,
+  `openidc`, branches dependabot…) sont supprimées du fork ; elles restent chez l'amont, et la mise à
+  jour lit l'amont directement. Les tags des versions de NPM sont gardés (ils servent de références de
+  mise à jour), ainsi que `pre-mcp-20261129`. Le workflow `stale` hérité de l'amont est désactivé sur
+  le fork depuis GitHub, sans modifier le fichier, pour ne pas créer de conflit.
