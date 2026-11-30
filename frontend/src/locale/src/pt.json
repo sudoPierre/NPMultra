@@ -596,6 +596,183 @@
 	"npmplus-import.type.user": {
 		"defaultMessage": "Utilizador"
 	},
+	"npmultra.column.actions": {
+		"defaultMessage": "Ações"
+	},
+	"npmultra.column.created": {
+		"defaultMessage": "Criado em"
+	},
+	"npmultra.column.date": {
+		"defaultMessage": "Data"
+	},
+	"npmultra.column.host": {
+		"defaultMessage": "Host"
+	},
+	"npmultra.column.object": {
+		"defaultMessage": "Objeto"
+	},
+	"npmultra.column.source": {
+		"defaultMessage": "Origem"
+	},
+	"npmultra.column.value": {
+		"defaultMessage": "Valor"
+	},
+	"npmultra.count-active": {
+		"defaultMessage": "{count} ativo(s)"
+	},
+	"npmultra.done": {
+		"defaultMessage": "Concluído"
+	},
+	"npmultra.enabled": {
+		"defaultMessage": "Ativado"
+	},
+	"npmultra.expires-in": {
+		"defaultMessage": "Expira em {days} d"
+	},
+	"npmultra.filter-hosts": {
+		"defaultMessage": "Filtrar hosts…"
+	},
+	"npmultra.import": {
+		"defaultMessage": "Importar"
+	},
+	"npmultra.in-days": {
+		"defaultMessage": "em {days} d"
+	},
+	"npmultra.login.subtitle": {
+		"defaultMessage": "Inicie sessão para gerir os seus proxy hosts"
+	},
+	"npmultra.logs.lines": {
+		"defaultMessage": "Linhas"
+	},
+	"npmultra.logs.source": {
+		"defaultMessage": "Ficheiro de registo"
+	},
+	"npmultra.mcp-server": {
+		"defaultMessage": "Servidor MCP"
+	},
+	"npmultra.mcp.access-tokens": {
+		"defaultMessage": "Tokens de acesso"
+	},
+	"npmultra.mcp.add-to-client": {
+		"defaultMessage": "Adicionar ao seu cliente"
+	},
+	"npmultra.mcp.addresses": {
+		"defaultMessage": "{count, plural, one {# endereço} other {# endereços}}"
+	},
+	"npmultra.mcp.auth": {
+		"defaultMessage": "Autenticação"
+	},
+	"npmultra.mcp.bearer": {
+		"defaultMessage": "Token Bearer"
+	},
+	"npmultra.mcp.clients": {
+		"defaultMessage": "Clientes"
+	},
+	"npmultra.mcp.connected-clients": {
+		"defaultMessage": "Clientes ligados"
+	},
+	"npmultra.mcp.connection": {
+		"defaultMessage": "Ligação"
+	},
+	"npmultra.mcp.create-token": {
+		"defaultMessage": "Criar token"
+	},
+	"npmultra.mcp.exposed": {
+		"defaultMessage": "{count} expostos"
+	},
+	"npmultra.mcp.exposure": {
+		"defaultMessage": "Exposição"
+	},
+	"npmultra.mcp.last-call": {
+		"defaultMessage": "Última chamada"
+	},
+	"npmultra.mcp.local-only": {
+		"defaultMessage": "Apenas esta máquina"
+	},
+	"npmultra.mcp.manage-tokens": {
+		"defaultMessage": "Gerir tokens"
+	},
+	"npmultra.mcp.read": {
+		"defaultMessage": "Leitura"
+	},
+	"npmultra.mcp.read-only": {
+		"defaultMessage": "Só leitura"
+	},
+	"npmultra.mcp.read-write": {
+		"defaultMessage": "Leitura e escrita"
+	},
+	"npmultra.mcp.running": {
+		"defaultMessage": "Em execução"
+	},
+	"npmultra.mcp.security": {
+		"defaultMessage": "Acesso e limites"
+	},
+	"npmultra.mcp.snippet-help": {
+		"defaultMessage": "Substitua {token} por um token de acesso criado aqui. Execute o comando no terminal e depois /mcp no Claude Code para verificar a ligação."
+	},
+	"npmultra.mcp.stopped": {
+		"defaultMessage": "Parado"
+	},
+	"npmultra.mcp.token": {
+		"defaultMessage": "Token"
+	},
+	"npmultra.mcp.token-created": {
+		"defaultMessage": "Token criado"
+	},
+	"npmultra.mcp.token-of": {
+		"defaultMessage": "Token · {name}"
+	},
+	"npmultra.mcp.tool": {
+		"defaultMessage": "Ferramenta"
+	},
+	"npmultra.mcp.tools": {
+		"defaultMessage": "Ferramentas"
+	},
+	"npmultra.mcp.tools-help": {
+		"defaultMessage": "As ferramentas de escrita só são expostas a tokens com permissão de escrita, e nunca em modo só leitura. Um cliente só vê as ferramentas que o seu token permite."
+	},
+	"npmultra.mcp.transport": {
+		"defaultMessage": "Transporte"
+	},
+	"npmultra.mcp.view-tools": {
+		"defaultMessage": "Ver ferramentas"
+	},
+	"npmultra.mcp.write": {
+		"defaultMessage": "Escrita"
+	},
+	"npmultra.nav.manage": {
+		"defaultMessage": "Gestão"
+	},
+	"npmultra.nav.security": {
+		"defaultMessage": "Segurança"
+	},
+	"npmultra.new": {
+		"defaultMessage": "Novo"
+	},
+	"npmultra.no-events": {
+		"defaultMessage": "Ainda sem eventos"
+	},
+	"npmultra.no-hosts": {
+		"defaultMessage": "Nenhum proxy host"
+	},
+	"npmultra.none": {
+		"defaultMessage": "Nenhum"
+	},
+	"npmultra.overview": {
+		"defaultMessage": "Visão geral"
+	},
+	"npmultra.search": {
+		"defaultMessage": "Pesquisar {objects}…"
+	},
+	"npmultra.search-events": {
+		"defaultMessage": "Pesquisar eventos…"
+	},
+	"npmultra.settings.import-description": {
+		"defaultMessage": "Importar anfitriões proxy, redirecionamentos, streams, anfitriões 404, listas de acesso, certificados e utilizadores do NPMplus"
+	},
+	"npmultra.source.web": {
+		"defaultMessage": "Interface web"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},
@@ -764,17 +941,11 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirecionar"
 	},
-	"settings.mcp": {
-		"defaultMessage": "Servidor MCP"
-	},
 	"settings.mcp.allowed-hosts": {
 		"defaultMessage": "Endereços em que o servidor responde"
 	},
 	"settings.mcp.allowed-hosts.help": {
 		"defaultMessage": "Um por linha: o nome do host ou o endereço IP que os clientes usam para aceder a esta página, sem porta. Vazio: apenas localhost."
-	},
-	"settings.mcp.connect": {
-		"defaultMessage": "Ligar um cliente"
 	},
 	"settings.mcp.connect.access": {
 		"defaultMessage": "Acesso"
@@ -787,24 +958,6 @@
 	},
 	"settings.mcp.connect.claude-code": {
 		"defaultMessage": "Comando para o Claude Code"
-	},
-	"settings.mcp.connect.create": {
-		"defaultMessage": "Criar token"
-	},
-	"settings.mcp.connect.description": {
-		"defaultMessage": "Cria um token de API com o âmbito mcp para a sua conta e mostra a configuração a colar. Um cliente nunca tem mais direitos do que você."
-	},
-	"settings.mcp.connect.disabled": {
-		"defaultMessage": "Ative o servidor MCP e guarde para ligar um cliente."
-	},
-	"settings.mcp.connect.json": {
-		"defaultMessage": "Configuração para outros clientes (JSON)"
-	},
-	"settings.mcp.description": {
-		"defaultMessage": "Permite que agentes de IA (Claude Code e outros) giram os seus hosts através do Model Context Protocol, com um token de API. Desativado por omissão."
-	},
-	"settings.mcp.enabled": {
-		"defaultMessage": "Ativar o servidor MCP"
 	},
 	"settings.mcp.environment": {
 		"defaultMessage": "Definido pela variável de ambiente {name}"
@@ -820,9 +973,6 @@
 	},
 	"settings.mcp.read-only": {
 		"defaultMessage": "Só de leitura: nenhuma ferramenta pode criar ou alterar nada"
-	},
-	"settings.mcp.url": {
-		"defaultMessage": "URL do servidor"
 	},
 	"setup.preamble": {
 		"defaultMessage": "Comece por criar a sua conta de administrador."

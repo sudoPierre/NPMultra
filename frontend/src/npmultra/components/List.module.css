@@ -1,0 +1,110 @@
+.header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-size: 22px;
+	font-weight: 600;
+}
+
+.count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 20px;
+	padding: 0 7px;
+	border-radius: 999px;
+	background: var(--npmu-tile);
+	color: var(--npmu-text-2);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-left: auto;
+}
+
+.search {
+	width: 240px;
+}
+
+.table {
+	margin: 0;
+}
+
+.table td {
+	padding-top: 9px;
+	padding-bottom: 9px;
+}
+
+.name :global(.npmu-tile-icon) {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	font-size: 12px;
+}
+
+.table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.name {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.nameText {
+	min-width: 0;
+}
+
+.primary {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.secondary {
+	color: var(--npmu-muted);
+	font-size: 12px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.empty {
+	padding: 40px 16px;
+	text-align: center;
+}
+
+.actionsCell {
+	width: 1%;
+	text-align: end;
+}
+
+@media (max-width: 767.98px) {
+	.search {
+		width: 100%;
+	}
+
+	.tools {
+		width: 100%;
+		margin-left: 0;
+	}
+}

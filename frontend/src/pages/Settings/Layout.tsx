@@ -2,19 +2,21 @@ import cn from "classnames";
 import { useState } from "react";
 import { T } from "src/locale";
 import DefaultSite from "./DefaultSite";
-import Mcp from "./Mcp";
 import NpmplusImport from "./NpmplusImport";
 
 const tabs = [
 	{ id: "default-site", label: "settings.default-site", Component: DefaultSite },
-	{ id: "mcp", label: "settings.mcp", Component: Mcp },
 	{ id: "npmplus-import", label: "npmplus-import.title", Component: NpmplusImport },
 ];
 
 export default function Layout() {
 	// Taken from https://preview.tabler.io/settings.html
 	// Refer to that when updating this content
-	const [tab, setTab] = useState(tabs[0].id);
+	// "/settings#npmplus-import" opens a given tab
+	const [tab, setTab] = useState(() => {
+		const hash = window.location.hash.slice(1);
+		return tabs.some((t) => t.id === hash) ? hash : tabs[0].id;
+	});
 	const Current = (tabs.find((t) => t.id === tab) || tabs[0]).Component;
 
 	return (

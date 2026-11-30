@@ -755,6 +755,183 @@
 	"npmplus-import.type.user": {
 		"defaultMessage": "Kasutaja"
 	},
+	"npmultra.column.actions": {
+		"defaultMessage": "Toimingud"
+	},
+	"npmultra.column.created": {
+		"defaultMessage": "Loodud"
+	},
+	"npmultra.column.date": {
+		"defaultMessage": "Kuupäev"
+	},
+	"npmultra.column.host": {
+		"defaultMessage": "Domeen"
+	},
+	"npmultra.column.object": {
+		"defaultMessage": "Objekt"
+	},
+	"npmultra.column.source": {
+		"defaultMessage": "Allikas"
+	},
+	"npmultra.column.value": {
+		"defaultMessage": "Väärtus"
+	},
+	"npmultra.count-active": {
+		"defaultMessage": "{count} aktiivset"
+	},
+	"npmultra.done": {
+		"defaultMessage": "Valmis"
+	},
+	"npmultra.enabled": {
+		"defaultMessage": "Lubatud"
+	},
+	"npmultra.expires-in": {
+		"defaultMessage": "Aegub {days} p pärast"
+	},
+	"npmultra.filter-hosts": {
+		"defaultMessage": "Filtreeri hoste…"
+	},
+	"npmultra.import": {
+		"defaultMessage": "Impordi"
+	},
+	"npmultra.in-days": {
+		"defaultMessage": "{days} p pärast"
+	},
+	"npmultra.login.subtitle": {
+		"defaultMessage": "Logi sisse, et hallata oma proksihoste"
+	},
+	"npmultra.logs.lines": {
+		"defaultMessage": "Ridu"
+	},
+	"npmultra.logs.source": {
+		"defaultMessage": "Logifail"
+	},
+	"npmultra.mcp-server": {
+		"defaultMessage": "MCP-server"
+	},
+	"npmultra.mcp.access-tokens": {
+		"defaultMessage": "Juurdepääsulubad"
+	},
+	"npmultra.mcp.add-to-client": {
+		"defaultMessage": "Lisa oma klienti"
+	},
+	"npmultra.mcp.addresses": {
+		"defaultMessage": "{count, plural, one {# aadress} other {# aadressi}}"
+	},
+	"npmultra.mcp.auth": {
+		"defaultMessage": "Autentimine"
+	},
+	"npmultra.mcp.bearer": {
+		"defaultMessage": "Bearer-luba"
+	},
+	"npmultra.mcp.clients": {
+		"defaultMessage": "Kliendid"
+	},
+	"npmultra.mcp.connected-clients": {
+		"defaultMessage": "Ühendatud kliendid"
+	},
+	"npmultra.mcp.connection": {
+		"defaultMessage": "Ühendus"
+	},
+	"npmultra.mcp.create-token": {
+		"defaultMessage": "Loo luba"
+	},
+	"npmultra.mcp.exposed": {
+		"defaultMessage": "{count} avatud"
+	},
+	"npmultra.mcp.exposure": {
+		"defaultMessage": "Nähtavus"
+	},
+	"npmultra.mcp.last-call": {
+		"defaultMessage": "Viimane päring"
+	},
+	"npmultra.mcp.local-only": {
+		"defaultMessage": "Ainult see masin"
+	},
+	"npmultra.mcp.manage-tokens": {
+		"defaultMessage": "Halda lubasid"
+	},
+	"npmultra.mcp.read": {
+		"defaultMessage": "Lugemine"
+	},
+	"npmultra.mcp.read-only": {
+		"defaultMessage": "Ainult lugemine"
+	},
+	"npmultra.mcp.read-write": {
+		"defaultMessage": "Lugemine ja kirjutamine"
+	},
+	"npmultra.mcp.running": {
+		"defaultMessage": "Töötab"
+	},
+	"npmultra.mcp.security": {
+		"defaultMessage": "Juurdepääs ja piirangud"
+	},
+	"npmultra.mcp.snippet-help": {
+		"defaultMessage": "Asenda {token} siin loodud juurdepääsuloaga. Käivita käsk terminalis ja seejärel /mcp Claude Code'is, et ühendust kontrollida."
+	},
+	"npmultra.mcp.stopped": {
+		"defaultMessage": "Peatatud"
+	},
+	"npmultra.mcp.token": {
+		"defaultMessage": "Luba"
+	},
+	"npmultra.mcp.token-created": {
+		"defaultMessage": "Luba loodud"
+	},
+	"npmultra.mcp.token-of": {
+		"defaultMessage": "Luba · {name}"
+	},
+	"npmultra.mcp.tool": {
+		"defaultMessage": "Tööriist"
+	},
+	"npmultra.mcp.tools": {
+		"defaultMessage": "Tööriistad"
+	},
+	"npmultra.mcp.tools-help": {
+		"defaultMessage": "Kirjutustööriistad on nähtavad ainult kirjutusõigusega lubadele ja mitte kunagi kirjutuskaitstud režiimis. Klient näeb ainult oma loa lubatud tööriistu."
+	},
+	"npmultra.mcp.transport": {
+		"defaultMessage": "Ühendusviis"
+	},
+	"npmultra.mcp.view-tools": {
+		"defaultMessage": "Vaata tööriistu"
+	},
+	"npmultra.mcp.write": {
+		"defaultMessage": "Kirjutamine"
+	},
+	"npmultra.nav.manage": {
+		"defaultMessage": "Haldus"
+	},
+	"npmultra.nav.security": {
+		"defaultMessage": "Turvalisus"
+	},
+	"npmultra.new": {
+		"defaultMessage": "Uus"
+	},
+	"npmultra.no-events": {
+		"defaultMessage": "Sündmusi veel pole"
+	},
+	"npmultra.no-hosts": {
+		"defaultMessage": "Proksihoste pole"
+	},
+	"npmultra.none": {
+		"defaultMessage": "Puudub"
+	},
+	"npmultra.overview": {
+		"defaultMessage": "Ülevaade"
+	},
+	"npmultra.search": {
+		"defaultMessage": "Otsi: {objects}…"
+	},
+	"npmultra.search-events": {
+		"defaultMessage": "Otsi sündmusi…"
+	},
+	"npmultra.settings.import-description": {
+		"defaultMessage": "Impordi NPMplusist puhverhostid, ümbersuunamised, vood, 404-hostid, juurdepääsuloendid, sertifikaadid ja kasutajad"
+	},
+	"npmultra.source.web": {
+		"defaultMessage": "Veebiliides"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},
@@ -932,17 +1109,11 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Ümbersuunamine"
 	},
-	"settings.mcp": {
-		"defaultMessage": "MCP-server"
-	},
 	"settings.mcp.allowed-hosts": {
 		"defaultMessage": "Aadressid, millel server vastab"
 	},
 	"settings.mcp.allowed-hosts.help": {
 		"defaultMessage": "Üks rea kohta: hostinimi või IP-aadress, millega kliendid selle lehe poole pöörduvad, ilma pordita. Tühi: ainult localhost."
-	},
-	"settings.mcp.connect": {
-		"defaultMessage": "Ühenda klient"
 	},
 	"settings.mcp.connect.access": {
 		"defaultMessage": "Juurdepääs"
@@ -955,24 +1126,6 @@
 	},
 	"settings.mcp.connect.claude-code": {
 		"defaultMessage": "Käsk Claude Code'i jaoks"
-	},
-	"settings.mcp.connect.create": {
-		"defaultMessage": "Loo token"
-	},
-	"settings.mcp.connect.description": {
-		"defaultMessage": "Loob teie kontole mcp-ulatusega API-tokeni ja näitab kleebitavat seadistust. Kliendil pole kunagi rohkem õigusi kui teil."
-	},
-	"settings.mcp.connect.disabled": {
-		"defaultMessage": "Kliendi ühendamiseks lülitage MCP-server sisse ja salvestage."
-	},
-	"settings.mcp.connect.json": {
-		"defaultMessage": "Seadistus teistele klientidele (JSON)"
-	},
-	"settings.mcp.description": {
-		"defaultMessage": "Lubab tehisintellekti agentidel (Claude Code jt) hallata teie hoste Model Context Protocoli kaudu API-tokeniga. Vaikimisi välja lülitatud."
-	},
-	"settings.mcp.enabled": {
-		"defaultMessage": "Lülita MCP-server sisse"
 	},
 	"settings.mcp.environment": {
 		"defaultMessage": "Määratud keskkonnamuutujaga {name}"
@@ -988,9 +1141,6 @@
 	},
 	"settings.mcp.read-only": {
 		"defaultMessage": "Ainult lugemiseks: ükski tööriist ei saa midagi luua ega muuta"
-	},
-	"settings.mcp.url": {
-		"defaultMessage": "Serveri URL"
 	},
 	"setup.preamble": {
 		"defaultMessage": "Alustuseks loo endale administraatori konto."

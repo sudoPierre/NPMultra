@@ -61,10 +61,10 @@ as targets, even when listed.
 
 ## 3. Connect Claude Code
 
-The simplest way: Settings → MCP Server → **Connect a client**. Pick a name, an access level (read
-only, or read and manage proxy hosts, redirections and certificates) and a duration. The UI creates
-the token and shows, once, the `claude mcp add` command and the JSON config for other clients. It also
-warns when the page's address is not one of the allowed addresses.
+The simplest way: **MCP Server** page → **Create token**. Pick a name, an access level (read only,
+or read and manage proxy hosts, redirections and certificates) and a duration. The UI creates the
+token and shows it once, with the `claude mcp add` command; the page also gives the Claude Desktop and
+JSON configs. It warns when the page's address is not one of the allowed addresses.
 
 By hand: create a token with at least `mcp`, plus `read` and, if needed, `proxy_hosts:write`, then:
 
@@ -104,7 +104,7 @@ advanced config, logs or the import.
 
 | Code | Cause |
 |---|---|
-| 404 | MCP server off (Settings → MCP Server, or `MCP_ENABLED`) |
+| 404 | MCP server off (MCP Server page, or `MCP_ENABLED`) |
 | 401 | no API token, or a token that is invalid, expired, revoked or older than the last password change (a session JWT is refused) |
 | 403 | token without the `mcp` scope, `Host` not among the allowed addresses, `Origin` not in `MCP_ALLOWED_ORIGINS` |
 | 405 | `GET` or `DELETE` (stateless server, `POST` only) |
