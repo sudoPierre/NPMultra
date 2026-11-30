@@ -1,108 +1,107 @@
-# Analyse du backend (fork sudoPierre/nginx-proxy-manager)
+# Backend analysis (NPMultra fork)
 
-Base analysée : `develop` synchronisée avec la release upstream **v2.17.1** (fusion `66c055cc`).
-`develop` contient en plus 7 commits upstream postérieurs à la release (traductions et une entrée de plugin DNS).
+Analysed base: `develop` synced with the upstream release **v2.17.1** (merge `66c055cc`).
+`develop` also holds 7 upstream commits made after the release (translations and one DNS plugin entry).
 
-## Point d'entrée et routes
+## Entry point and routes
 
-- `backend/index.js` : migrations (`migrate.js`), `setup.js` (clés JWT, utilisateur initial), compilation
-  du schéma OpenAPI, timers (renouvellement des certificats toutes les heures, plages IP), puis
-  `app.listen(3000)`. nginx (port 81) fait le proxy vers `/api`.
-- `backend/app.js` : Express 5. Ordre des middlewares : `express-fileupload`, `body-parser` (JSON et
-  urlencoded), compression, CORS, en-têtes de sécurité, **`lib/express/jwt.js`** (extrait le Bearer dans
-  `res.locals.token`), puis `routes/main.js`. Le gestionnaire d'erreurs ne renvoie le message que si
-  `err.public` est vrai.
-- `backend/routes/main.js` : `/schema`, `/tokens`, `/users`, `/audit-log`, `/logs`, `/reports`,
+- `backend/index.js`: migrations (`migrate.js`), `setup.js` (JWT keys, initial user), OpenAPI schema
+  compilation, timers (hourly certificate renewal, IP ranges), then `app.listen(3000)`. nginx
+  (port 81) proxies `/api` to it.
+- `backend/app.js`: Express 5. Middleware order: `express-fileupload`, `body-parser` (JSON and
+  urlencoded), compression, CORS, security headers, **`lib/express/jwt.js`** (puts the Bearer token in
+  `res.locals.token`), then `routes/main.js`. The error handler only returns the message when
+  `err.public` is true.
+- `backend/routes/main.js`: `/schema`, `/tokens`, `/users`, `/audit-log`, `/logs`, `/reports`,
   `/settings`, `/version`, `/nginx/{proxy-hosts,redirection-hosts,dead-hosts,streams,access-lists,certificates}`.
-  Chaque route appelle `jwtdecode()` (`lib/express/jwt-decode.js`), qui crée `res.locals.access = new Access(token)`.
-- Validation : `lib/validator/api.js` valide les corps contre `schema/paths/**` (OpenAPI 3.1, ajv) ;
-  `lib/validator/index.js` valide les paramètres.
+  Each route calls `jwtdecode()` (`lib/express/jwt-decode.js`), which creates
+  `res.locals.access = new Access(token)`.
+- Validation: `lib/validator/api.js` validates bodies against `schema/paths/**` (OpenAPI 3.1, ajv);
+  `lib/validator/index.js` validates parameters.
 
-## Authentification
+## Authentication
 
-- `models/token.js` : JWT RS256 signé avec la clé de `setup.js`, `scope: ["user"]`, `attrs.id` = id
-  utilisateur, durée par défaut 1 jour.
-- `internal/token.js` : `getTokenFromEmail` (login + 2FA), **`getFreshToken`** (`GET /api/tokens`
-  renvoie un nouveau JWT pour le porteur du jeton courant), `verify2FA`, `getTokenFromUser` (login-as).
-- `lib/access.js` : charge le JWT, vérifie que l'utilisateur existe, n'est ni supprimé ni désactivé,
-  et que le jeton a été émis **après** le dernier changement de mot de passe (`auth.meta.password_changed_at`).
-- Limitation de débit : `lib/express/rate-limit.js` (fenêtre fixe en mémoire, bornée, clé = IP de
-  l'admin nginx via `X-NPM-Peer-Addr` + secret de démarrage), utilisée sur le login.
+- `models/token.js`: RS256 JWT signed with the key from `setup.js`, `scope: ["user"]`, `attrs.id` =
+  user id, 1 day by default.
+- `internal/token.js`: `getTokenFromEmail` (login + 2FA), **`getFreshToken`** (`GET /api/tokens`
+  returns a new JWT for the bearer of the current token), `verify2FA`, `getTokenFromUser` (login-as).
+- `lib/access.js`: loads the JWT, checks that the user exists, is neither deleted nor disabled, and
+  that the token was issued **after** the last password change (`auth.meta.password_changed_at`).
+- Rate limiting: `lib/express/rate-limit.js` (fixed in-memory window, bounded, key = the nginx admin
+  IP from `X-NPM-Peer-Addr` + a startup secret), used on login.
 
 ## Permissions
 
-- Rôles : `admin` ou rien (le rôle `user` est ajouté en mémoire par `Access`).
-- `user_permission` (une ligne par utilisateur) : `visibility` (`all` ou `user` = « éléments créés
-  uniquement »), et pour chaque section `proxy_hosts`, `redirection_hosts`, `dead_hosts`, `streams`,
-  `access_lists`, `certificates` une valeur `hidden` / `view` / `manage`. `meta.proxy_host_ids` (ajout
-  2.17) donne à un utilisateur `user` l'accès à des proxy hosts précis qu'il n'a pas créés.
-- `lib/access/*.json` : une règle JSON Schema par action (`proxy_hosts:list`, `:get`, `:create`, …).
-  L'admin passe toujours (`roles#/definitions/admin`) ; sinon `view` est requis en lecture et `manage`
-  en écriture, et pour `get`/`update` l'id doit faire partie des objets visibles (`loadObjects`).
-- Filtrage par propriétaire : dans chaque module `internal/*`, `getAll` ajoute
-  `owner_user_id = <utilisateur>` (ou `scopeToOwnerOrAllowed` pour les proxy hosts) quand
-  `permission_visibility !== "all"`.
-- `internal/host.js#assertAdvancedConfigAllowed` : seul un admin peut écrire une `advanced_config`
-  (hôte ou location). Point d'appui important : un accès qui n'a pas le rôle admin ne peut pas injecter
-  de configuration nginx brute.
+- Roles: `admin` or nothing (`Access` adds the `user` role in memory).
+- `user_permission` (one row per user): `visibility` (`all`, or `user` = "created items only"), and
+  for each section `proxy_hosts`, `redirection_hosts`, `dead_hosts`, `streams`, `access_lists`,
+  `certificates` a value of `hidden` / `view` / `manage`. `meta.proxy_host_ids` (added in 2.17) gives a
+  `user` access to specific proxy hosts they did not create.
+- `lib/access/*.json`: one JSON Schema rule per action (`proxy_hosts:list`, `:get`, `:create`, …).
+  An admin always passes (`roles#/definitions/admin`); otherwise `view` is needed to read and `manage`
+  to write, and for `get`/`update` the id must be among the visible objects (`loadObjects`).
+- Owner filtering: in each `internal/*` module, `getAll` adds `owner_user_id = <user>` (or
+  `scopeToOwnerOrAllowed` for proxy hosts) when `permission_visibility !== "all"`.
+- `internal/host.js#assertAdvancedConfigAllowed`: only an admin can write an `advanced_config` (host
+  or location). An important anchor: an access without the admin role cannot inject raw nginx
+  configuration.
 
-## Modules de logique métier (`backend/internal/`)
+## Business logic modules (`backend/internal/`)
 
 `proxy-host`, `redirection-host`, `dead-host`, `stream`, `access-list`, `certificate`, `user`,
-`setting`, `audit-log`, `nginx` (génération des fichiers via les templates Liquid, `nginx -t`,
-`nginx -s reload`, `.err` en cas d'échec), `host` (unicité des domaines, nettoyage SSL/HSTS),
-`report`, `log-viewer`, `2fa`, `token`, `ip_ranges`, `remote-version`.
-Chaque `create`/`update`/`enable`/`disable` d'hôte : `access.can()`, vérification des domaines,
-écriture en base, `internalNginx.configure()` (test, écriture, test, reload), entrée d'audit.
+`setting`, `audit-log`, `nginx` (writes files from the Liquid templates, `nginx -t`,
+`nginx -s reload`, `.err` on failure), `host` (domain uniqueness, SSL/HSTS cleanup), `report`,
+`log-viewer`, `2fa`, `token`, `ip_ranges`, `remote-version`.
+Each host `create`/`update`/`enable`/`disable`: `access.can()`, domain checks, database write,
+`internalNginx.configure()` (test, write, test, reload), audit entry.
 
-## Journal d'audit
+## Audit log
 
-`internal/audit-log.js#add(access, {action, object_type, object_id, meta})` → table `audit_log`
-(`user_id`, `object_type`, `object_id`, `action`, `meta` JSON). `user_id` par défaut = porteur du jeton.
-Lecture réservée aux admins (`auditlog:list`). Le frontend affiche les événements via
-`EventFormatter` (type d'objet + action).
+`internal/audit-log.js#add(access, {action, object_type, object_id, meta})` → `audit_log` table
+(`user_id`, `object_type`, `object_id`, `action`, JSON `meta`). `user_id` defaults to the token's
+bearer. Admins only can read it (`auditlog:list`). The frontend shows events through
+`EventFormatter` (object type + action).
 
-## Données sensibles exposées par l'API
+## Sensitive data exposed by the API
 
-- Certificats : `meta.certificate_key` et `meta.dns_provider_credentials` sont retirés des réponses ;
-  **mais** `GET /api/nginx/certificates/:id/download` renvoie une archive contenant la clé privée.
-- Access lists : les mots de passe sont remplacés par un indice (`hint`), mais ils sont **stockés en
-  clair** dans `access_list_auth.password` ; le fichier htpasswd est généré par `openssl passwd -apr1`.
-- Utilisateurs : `auth.secret` (bcrypt) n'est jamais renvoyé.
+- Certificates: `meta.certificate_key` and `meta.dns_provider_credentials` are removed from
+  responses; **but** `GET /api/nginx/certificates/:id/download` returns an archive that contains the
+  private key.
+- Access lists: passwords are replaced by a `hint`, but they are **stored in clear** in
+  `access_list_auth.password`; the htpasswd file is generated with `openssl passwd -apr1`.
+- Users: `auth.secret` (bcrypt) is never returned.
 
 ## Migrations
 
-Knex, `backend/migrations/YYYYMMDDHHMMSS_nom.js`, `up`/`down`, la dernière est
-`20260906220000_user_permission_meta.js`. Elles doivent fonctionner sur SQLite, MySQL/MariaDB et
-Postgres (types simples, `json`, `integer`, `dateTime`).
+Knex, `backend/migrations/YYYYMMDDHHMMSS_name.js`, `up`/`down`; the latest is
+`20260906220000_user_permission_meta.js`. They must work on SQLite, MySQL/MariaDB and Postgres
+(simple types, `json`, `integer`, `dateTime`).
 
 ## Tests
 
-- Backend : `node --test test/` (Node intégré). Un seul fichier aujourd'hui
-  (`test/nginx-values.test.js`, 75 tests, sans base). Avec Node 22 en local, `node --test test/`
-  échoue (« Cannot find module … backend/test ») : il faut le motif `test/*.test.js`. L'image Docker
-  utilise une version de Node plus récente qui accepte le dossier.
-- Frontend : Vitest (60 tests).
-- Cypress (`test/`) : nécessite la stack Docker de développement.
-- Lint : Biome dans `backend/` et `frontend/`.
+- Backend: `node --test test/` (built-in runner). A single file today (`test/nginx-values.test.js`,
+  75 tests, no database). With Node 22 locally, `node --test test/` fails ("Cannot find module …
+  backend/test"): the `test/*.test.js` glob is needed. The Docker image uses a newer Node that accepts
+  the folder.
+- Frontend: Vitest (60 tests).
+- Cypress (`test/`): needs the Docker development stack.
+- Lint: Biome in `backend/` and `frontend/`.
 
-## Build Docker
+## Docker build
 
-`docker/Dockerfile`, sur l'image `nginxproxymanager/nginx-full:certbot-node`. Il copie `backend/` et
-`frontend/dist` (le frontend doit être construit avant), puis lance `yarn install` dans `/app`.
-s6-overlay lance `prepare`, `nginx`, `backend`. Il n'y a pas de `.dockerignore` : il faut construire
-depuis un arbre propre (sans `node_modules` compilés pour macOS).
+`docker/Dockerfile`, on the `nginxproxymanager/nginx-full:certbot-node` image. It copies `backend/`
+and `frontend/dist` (the frontend must be built first), then runs `yarn install` in `/app`.
+s6-overlay starts `prepare`, `nginx`, `backend`. There is no `.dockerignore`: build from a clean tree
+(without `node_modules` compiled for macOS).
 
-## Conséquences pour les jetons API et le serveur MCP
+## Consequences for API tokens and the MCP server
 
-1. Le plus sûr est d'intégrer les jetons API **dans `lib/access.js`** : tout le contrôle d'accès existant
-   (règles JSON, filtrage par propriétaire, `assertAdvancedConfigAllowed`) s'applique alors sans
-   duplication.
-2. Un jeton API ne doit jamais porter le rôle `admin`. Les permissions par section deviennent
-   `min(permission de l'utilisateur, scope du jeton)`, et la visibilité reste celle de l'utilisateur.
-   Effets : pas d'accès aux routes réservées aux admins (utilisateurs, réglages, audit), pas
-   d'`advanced_config`.
-3. Points d'escalade à fermer explicitement : `GET /api/tokens` (fabriquerait un JWT complet à partir
-   d'un jeton API), routes `/users/*` (changement de mot de passe, 2FA), téléchargement de certificat
-   (clé privée). Une liste blanche de routes pour les jetons API s'en charge.
-4. Les outils MCP peuvent appeler `internal/*` avec l'objet `Access` du jeton : mêmes contrôles que l'API REST.
+1. The safest place for API tokens is **inside `lib/access.js`**: all the existing access control
+   (JSON rules, owner filtering, `assertAdvancedConfigAllowed`) then applies without duplication.
+2. An API token must never carry the `admin` role. Per-section permissions become
+   `min(user's permission, token's scope)`, and visibility stays the user's. Effects: no access to
+   admin-only routes (users, settings, audit) and no `advanced_config`.
+3. Escalation paths to close explicitly: `GET /api/tokens` (would mint a full JWT from an API token),
+   `/users/*` routes (password change, 2FA), certificate download (private key). A route allowlist for
+   API tokens handles them.
+4. MCP tools can call `internal/*` with the token's `Access` object: the same checks as the REST API.

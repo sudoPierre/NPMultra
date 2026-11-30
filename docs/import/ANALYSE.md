@@ -1,109 +1,109 @@
-# Analyse de NPMplus et différences avec le fork
+# NPMplus analysis and differences with the fork
 
-Sources : export n°1 du 2026-11-29 (voir `EXPORT_LOG.md`) et code de NPMplus au commit exact en
-production. Seuls des noms de colonnes, des compteurs et des noms de domaine figurent ici : aucun
-contenu de certificat, de clé, d'identifiant ni de hash.
+Sources: export no. 1 of 2026-11-29 (see `EXPORT_LOG.md`) and NPMplus's code at the exact commit in
+production. Only column names, counters and domain names appear here: no certificate, key,
+credential or hash content.
 
-Le code de NPMplus (AGPL-3.0) a seulement été lu, pour comprendre son schéma ; aucune ligne n'en a été
-reprise dans le fork (MIT).
+NPMplus's code (AGPL-3.0) was only read, to understand its schema; none of it was copied into the fork
+(MIT).
 
-## Instance en production
+## Production instance
 
-| Élément | Valeur |
+| Item | Value |
 |---|---|
-| Hôte | Proxmox VE `pve-hydra` (192.168.1.172), pas de Docker sur l'hôte |
-| Conteneur | LXC `100` « npmplus » (Alpine, non privilégié, `nesting=1`), démarré le 2026-11-04 14:58:26 |
-| Exécution | Docker dans le LXC, `compose.yaml` dans `/opt`, conteneur `npmplus`, `network_mode: host` |
+| Host | Proxmox VE `pve-hydra` (192.168.1.172), no Docker on the host |
+| Container | LXC `100` "npmplus" (Alpine, unprivileged, `nesting=1`), started 2026-11-04 14:58:26 |
+| Runtime | Docker inside the LXC, `compose.yaml` in `/opt`, container `npmplus`, `network_mode: host` |
 | Image | `docker.io/zoeyvid/npmplus:latest` |
-| Version | `2026-10-22-r1-8409b1a-2.15.1`, soit le commit **`8409b1a`** de NPMplus (basé sur NPM 2.15.1) |
-| Volume | `/opt/npmplus` (LXC) → `/data` (conteneur) |
-| Base | **SQLite**, `/data/npmplus/database.sqlite`, mode **WAL** (aucune variable `DB_*`) |
-| Outils | `sqlite3` présent sur l'hôte Proxmox, absent du LXC et de l'image ; `better-sqlite3` 12.11.1 dans l'image |
+| Version | `2026-10-22-r1-8409b1a-2.15.1`, i.e. NPMplus commit **`8409b1a`** (based on NPM 2.15.1) |
+| Volume | `/opt/npmplus` (LXC) → `/data` (container) |
+| Database | **SQLite**, `/data/npmplus/database.sqlite`, **WAL** mode (no `DB_*` variable) |
+| Tools | `sqlite3` on the Proxmox host, missing from the LXC and the image; `better-sqlite3` 12.11.1 in the image |
 
-## Emplacement des données
+## Where the data lives
 
-| Donnée | NPMplus | Fork NPM |
+| Data | NPMplus | NPM fork |
 |---|---|---|
-| Base SQLite | `/data/npmplus/database.sqlite` | `/data/database.sqlite` |
-| Clés JWT | `/data/npmplus/keys.json` | `/data/keys.json` (non importées : propres à chaque instance) |
+| SQLite database | `/data/npmplus/database.sqlite` | `/data/database.sqlite` |
+| JWT keys | `/data/npmplus/keys.json` | `/data/keys.json` (not imported: specific to each instance) |
 | Let's Encrypt | `/data/tls/certbot/{live,archive,renewal,accounts}` | `/etc/letsencrypt/{live,archive,renewal,accounts}` |
-| Défi HTTP-01 | `/data/tls/certbot/acme-challenge` | `/data/letsencrypt-acme-challenge` |
-| Certificats personnalisés | `/data/tls/custom/npm-<id>/{fullchain,privkey}.pem` + `certificate.meta` | `/data/custom_ssl/npm-<id>/…` + `certificate.meta` |
-| htpasswd des access lists | `/data/access/<id>` | `/data/access/<id>` |
-| Config nginx générée | `/data/nginx/{proxy_host,…}/<id>.conf` | identique (régénérée, jamais importée) |
-| Snippets personnalisés | `/data/custom_nginx/*.conf` | `/data/nginx/custom/*.conf` |
-| mTLS, ECH | `/data/tls/mtls`, `/data/tls/ech` | pas d'équivalent |
+| HTTP-01 challenge | `/data/tls/certbot/acme-challenge` | `/data/letsencrypt-acme-challenge` |
+| Custom certificates | `/data/tls/custom/npm-<id>/{fullchain,privkey}.pem` + `certificate.meta` | `/data/custom_ssl/npm-<id>/…` + `certificate.meta` |
+| Access list htpasswd | `/data/access/<id>` | `/data/access/<id>` |
+| Generated nginx config | `/data/nginx/{proxy_host,…}/<id>.conf` | same (regenerated, never imported) |
+| Custom snippets | `/data/custom_nginx/*.conf` | `/data/nginx/custom/*.conf` |
+| mTLS, ECH | `/data/tls/mtls`, `/data/tls/ech` | no equivalent |
 
-## Différences de schéma (tables communes)
+## Schema differences (shared tables)
 
-Colonnes présentes dans NPMplus mais absentes du fork :
+Columns NPMplus has and the fork does not:
 
-| Table | Colonnes propres à NPMplus |
+| Table | NPMplus-only columns |
 |---|---|
 | `proxy_host` | `npmplus_proxy_request_buffering`, `npmplus_proxy_response_buffering`, `npmplus_noindex`, `npmplus_x_frame_options`, `npmplus_auth_request`, `npmplus_auth_request_upstream`, `npmplus_http3_support`, `npmplus_crowdsec_appsec`, `npmplus_upstream_compression`, `npmplus_fancyindex`, `npmplus_location_config`, `npmplus_access_list_ids`, `npmplus_access_list_type`, `npmplus_disable_uri_sanitisation`, `npmplus_spoof_host_header` |
 | `redirection_host`, `dead_host` | `npmplus_http3_support` |
-| `stream` | `npmplus_proxy_protocol_forwarding`, `npmplus_proxy_tls`, `npmplus_description`, `npmplus_advanced_config` ; `incoming_port` et `forwarding_port` sont des **chaînes** (entiers dans le fork) |
-| `user_permission` | pas de colonne `meta` (le fork en a une, pour `proxy_host_ids`) |
-| tables en plus | `npmplus_proxy_host_access_list` (plusieurs access lists par hôte) |
+| `stream` | `npmplus_proxy_protocol_forwarding`, `npmplus_proxy_tls`, `npmplus_description`, `npmplus_advanced_config`; `incoming_port` and `forwarding_port` are **strings** (integers in the fork) |
+| `user_permission` | no `meta` column (the fork has one, for `proxy_host_ids`) |
+| extra tables | `npmplus_proxy_host_access_list` (several access lists per host) |
 
-Différences de valeurs et de sens :
+Differences in values and meaning:
 
-- **Mots de passe des access lists** : NPMplus stocke un **hash bcrypt** dans `access_list_auth.password`
-  et l'écrit tel quel dans le htpasswd. Le fork stocke le mot de passe **en clair** et génère un hash
-  `apr1` à chaque reconstruction. Importer tel quel produirait un hash de hash : il faut donc un mode
-  « hash déjà calculé », écrit sans transformation.
-- **Utilisateurs** : `auth.secret` est un hash bcrypt dans les deux cas : compatible tel quel.
-- **Locations** (`proxy_host.locations`, JSON) : NPMplus y ajoute `npmplus_enabled` et des clés
-  `npmplus_*` par location ; les schémas d'API du fork n'acceptent pas de clés supplémentaires.
-- `forward_scheme` : NPMplus accepte aussi `path` (serveur de fichiers), `grpc` et `grpcs` ;
-  `forward_host` peut contenir un chemin ; `forward_port` peut être vide.
-- **Boutons ignorés par NPMplus** (lu dans ses templates et son README) : WebSockets *toujours* actifs
-  (`allow_websocket_upgrade` n'a aucun effet), HTTP/2 activé globalement (`http2_support` sans effet),
-  `block_exploits`, `caching_enabled` et `trust_forwarded_proto` non utilisés par ses templates.
-- **URI** : le fork envoie toujours `$request_uri` brut (`conf.d/include/proxy.conf`), ce qui équivaut à
-  `npmplus_disable_uri_sanitisation = 1`. Avec la valeur `0`, NPMplus envoie l'URI normalisée.
-- **X-Frame-Options** : NPMplus ajoute `SAMEORIGIN` par défaut sur chaque hôte ; le fork n'ajoute rien.
-- **Certificats Let's Encrypt** : NPMplus utilise par défaut le profil **`shortlived`** (environ
-  6 jours) et des clés ECDSA secp384r1. Le fork renouvelle tout certificat qui expire dans moins de
-  30 jours, avec `--force-renewal`, à chaque passage horaire du timer. Garder le profil `shortlived`
-  provoquerait un renouvellement par heure et la limite de débit de Let's Encrypt. Les fichiers
-  `renewal/*.conf` contiennent des chemins absolus `/data/tls/certbot/...` à réécrire, et
-  `[renewalparams] account` désigne un compte ACME de `accounts/` à importer.
+- **Access list passwords**: NPMplus stores a **bcrypt hash** in `access_list_auth.password` and
+  writes it as is to htpasswd. The fork stores the password **in clear** and generates an `apr1` hash
+  on every rebuild. Importing as is would produce a hash of a hash, so a "pre-hashed" mode, written
+  unchanged, is needed.
+- **Users**: `auth.secret` is a bcrypt hash in both: compatible as is.
+- **Locations** (`proxy_host.locations`, JSON): NPMplus adds `npmplus_enabled` and per-location
+  `npmplus_*` keys; the fork's API schemas do not accept extra keys.
+- `forward_scheme`: NPMplus also accepts `path` (file server), `grpc` and `grpcs`; `forward_host` can
+  contain a path; `forward_port` can be empty.
+- **Toggles NPMplus ignores** (read in its templates and README): WebSockets *always* on
+  (`allow_websocket_upgrade` has no effect), HTTP/2 on globally (`http2_support` has no effect),
+  `block_exploits`, `caching_enabled` and `trust_forwarded_proto` unused by its templates.
+- **URI**: the fork always sends the raw `$request_uri` (`conf.d/include/proxy.conf`), which equals
+  `npmplus_disable_uri_sanitisation = 1`. With `0`, NPMplus sends the normalised URI.
+- **X-Frame-Options**: NPMplus adds `SAMEORIGIN` by default on every host; the fork adds nothing.
+- **Let's Encrypt certificates**: NPMplus uses the **`shortlived`** profile by default (about
+  6 days) and ECDSA secp384r1 keys. The fork renews any certificate expiring within 30 days, with
+  `--force-renewal`, on every hourly timer run. Keeping the `shortlived` profile would cause one renewal
+  per hour and hit Let's Encrypt's rate limit. The `renewal/*.conf` files hold absolute
+  `/data/tls/certbot/...` paths to rewrite, and `[renewalparams] account` names an ACME account in
+  `accounts/` that must be imported.
 
-## Fonctions de NPMplus sans équivalent dans le fork, et usage réel
+## NPMplus features without an equivalent in the fork, and actual use
 
-| Fonction | Équivalent dans le fork | Utilisée chez vous |
+| Feature | Fork equivalent | Used in this instance |
 |---|---|---|
-| HTTP/3 / QUIC (`npmplus_http3_support`) | non | non (0 sur 19 hôtes) |
-| CrowdSec (bouncer, AppSec `npmplus_crowdsec_appsec`) | non | non : `crowdsec.conf` présent mais `ENABLED=false`, AppSec 0/19 |
-| ModSecurity / CRS | non | non : seuls les fichiers par défaut, `modsecurity-extra.conf` vide |
-| openappsec, Anubis | non | non (services commentés dans `compose.yaml`) |
-| Serveur de fichiers (`forward_scheme = path`), PHP intégré (PHP83/84/85) | non | non (schémas `http` ×18, `https` ×1) |
-| fancyindex | non | non (0/19) |
-| `auth_request` (Authelia/Authentik…) | non | non (`none` ×19) |
-| Plusieurs access lists par hôte, `npmplus_access_list_type` | une seule access list par hôte | non : la table de liaison ne référence que des hôtes supprimés ; `public` ×19 |
-| mTLS (`npmplus_mtls_certificate_id`) | non | non (0 certificat, 0 hôte) |
-| `npmplus_location_config` (config brute par location) | `advanced_config` de location | non (vide ×19) |
-| noindex, buffering, compression amont, Host usurpé | non | non (0/19 partout) |
-| X-Frame-Options par hôte | non | **oui, implicite** : `SAMEORIGIN` ×19 (valeur par défaut) |
-| Désactiver la normalisation d'URI | comportement natif du fork | **oui** : 7 hôtes à `1` (identique dans le fork), 12 à `0` (moins strict dans le fork) |
-| `reuse_key` (meta) | non (option d'émission) | 1 hôte ; la valeur est conservée par `renewal/*.conf` |
-| ECH, GoAccess, logrotate, GeoIP, LDAP/NTLM/VTS | non | non configurés (`compose.yaml`) |
-| Snippets `custom_nginx/*.conf` | `/data/nginx/custom/*.conf` | non (tous vides) |
+| HTTP/3 / QUIC (`npmplus_http3_support`) | no | no (0 of 19 hosts) |
+| CrowdSec (bouncer, AppSec `npmplus_crowdsec_appsec`) | no | no: `crowdsec.conf` present but `ENABLED=false`, AppSec 0/19 |
+| ModSecurity / CRS | no | no: default files only, `modsecurity-extra.conf` empty |
+| openappsec, Anubis | no | no (services commented out in `compose.yaml`) |
+| File server (`forward_scheme = path`), built-in PHP (PHP83/84/85) | no | no (schemes `http` ×18, `https` ×1) |
+| fancyindex | no | no (0/19) |
+| `auth_request` (Authelia/Authentik…) | no | no (`none` ×19) |
+| Several access lists per host, `npmplus_access_list_type` | one access list per host | no: the link table only references deleted hosts; `public` ×19 |
+| mTLS (`npmplus_mtls_certificate_id`) | no | no (0 certificates, 0 hosts) |
+| `npmplus_location_config` (raw config per location) | location `advanced_config` | no (empty ×19) |
+| noindex, buffering, upstream compression, spoofed Host | no | no (0/19 everywhere) |
+| X-Frame-Options per host | no | **yes, implicitly**: `SAMEORIGIN` ×19 (the default) |
+| Disable URI normalisation | the fork's native behaviour | **yes**: 7 hosts at `1` (same in the fork), 12 at `0` (less strict in the fork) |
+| `reuse_key` (meta) | no (issuance option) | 1 host; the value is kept by `renewal/*.conf` |
+| ECH, GoAccess, logrotate, GeoIP, LDAP/NTLM/VTS | no | not configured (`compose.yaml`) |
+| `custom_nginx/*.conf` snippets | `/data/nginx/custom/*.conf` | no (all empty) |
 
-## Contenu de votre configuration (compteurs, hors éléments supprimés)
+## What the configuration contains (counters, deleted items excluded)
 
-| Objet | Nombre | Détail |
+| Object | Count | Detail |
 |---|---|---|
-| Proxy hosts | 19 actifs (13 supprimés en douceur) | SSL forcé ×17, HSTS ×16, HTTP/2 ×12, WebSocket ×12 ; `advanced_config` non vide ×5 (`set_real_ip_from` ×4, `proxy_set_header` ×1) ; 1 hôte avec 2 locations |
+| Proxy hosts | 19 active (13 soft-deleted) | SSL forced ×17, HSTS ×16, HTTP/2 ×12, WebSocket ×12; non-empty `advanced_config` ×5 (`set_real_ip_from` ×4, `proxy_set_header` ×1); 1 host with 2 locations |
 | Redirections, dead hosts, streams | 0 | — |
-| Access lists | 2 (5 règles clients, 1 utilisateur) | attachées seulement à des hôtes supprimés |
-| Certificats | 17 (7 supprimés) | Let's Encrypt ×15 (HTTP-01, aucun défi DNS, donc aucun identifiant DNS), personnalisés ×2 ; 12 utilisés par des hôtes |
-| Fichiers Let's Encrypt | 16 lignées `live/`, 16 `renewal/*.conf` | toutes en webroot, ECDSA secp384r1, profil `shortlived` |
-| Utilisateurs | 1 (admin), permissions `all`/`manage` | — |
-| Réglages | `default-site` | hors périmètre de l'import |
+| Access lists | 2 (5 client rules, 1 user) | attached only to deleted hosts |
+| Certificates | 17 (7 deleted) | Let's Encrypt ×15 (HTTP-01, no DNS challenge, so no DNS credentials), custom ×2; 12 used by hosts |
+| Let's Encrypt files | 16 `live/` lineages, 16 `renewal/*.conf` | all webroot, ECDSA secp384r1, `shortlived` profile |
+| Users | 1 (admin), `all`/`manage` permissions | — |
+| Settings | `default-site` | outside the import's scope |
 
-Domaines des proxy hosts actifs : devmates.fr, oukile.pierre-qui-roule.fr, pierre-qui-roule.fr,
+Domains of the active proxy hosts: devmates.fr, oukile.pierre-qui-roule.fr, pierre-qui-roule.fr,
 glpi.devmates.fr, sms.pierre-qui-roule.fr, coolify.pierre-qui-roule.fr, app.devmates.fr, api.devmates.fr,
 api.myval.pierre-qui-roule.fr, vault.myval.fr, jelly.pierre-qui-roule.fr, pierroflix.stream,
 seer.pierroflix.stream, movomatic.pierroflix.stream, api-grossesse.pierre-qui-roule.fr, stage.myval.fr,
@@ -111,14 +111,14 @@ stage.api.myval.fr, stage.admin.myval.fr, stage.pro.myval.fr.
 
 ## Conclusion
 
-Votre configuration n'utilise presque aucune fonction propre à NPMplus. Points à traiter à l'import :
+The configuration uses almost none of NPMplus's own features. Points the import must handle:
 
-1. Préserver le comportement effectif : WebSockets activés partout et HTTP/2 activé dès qu'il y a un
-   certificat (c'est ce que faisait NPMplus).
-2. Signaler les dégradations : `X-Frame-Options: SAMEORIGIN` n'est plus ajouté (19 hôtes) ; l'URI
-   n'est plus normalisée pour 12 hôtes ; HTTP/3 n'est pas disponible.
-3. Certificats : réécrire les chemins des `renewal/*.conf`, importer le compte ACME, quitter le profil
-   `shortlived` pour éviter un renouvellement par heure, garder ECDSA.
-4. Access lists : importer les hash bcrypt sans les transformer.
-5. Les 5 `advanced_config` sont des directives nginx standard : elles peuvent être importées telles
-   quelles (validées par `nginx -t`), et le rapport les signale.
+1. Keep the effective behaviour: WebSockets on everywhere and HTTP/2 on whenever there is a
+   certificate (what NPMplus did).
+2. Report the degradations: `X-Frame-Options: SAMEORIGIN` is no longer added (19 hosts); the URI is
+   no longer normalised for 12 hosts; HTTP/3 is not available.
+3. Certificates: rewrite the `renewal/*.conf` paths, import the ACME account, leave the `shortlived`
+   profile to avoid hourly renewals, keep ECDSA.
+4. Access lists: import the bcrypt hashes unchanged.
+5. The 5 `advanced_config` values are standard nginx directives: they can be imported as is (checked
+   by `nginx -t`), and the report flags them.

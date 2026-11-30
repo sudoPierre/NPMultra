@@ -1,95 +1,91 @@
-# Import depuis NPMplus : utilisation
+# Import from NPMplus: usage
 
-## 1. Exporter NPMplus (sans rien modifier sur le serveur)
+## 1. Export NPMplus (without changing anything on the server)
 
-Depuis votre poste, avec une clé SSH déjà autorisée sur le serveur :
+From your workstation, with an SSH key the server already accepts:
 
 ```bash
-# NPMplus dans Docker, dans le LXC 100 d'un hôte Proxmox
+# NPMplus in Docker, inside LXC 100 on a Proxmox host
 scripts/export-npmplus.sh --host root@192.168.1.172 --lxc 100
 
-# NPMplus dans Docker directement sur l'hôte
-scripts/export-npmplus.sh --host root@serveur --data /opt/npmplus
+# NPMplus in Docker directly on the host
+scripts/export-npmplus.sh --host root@server --data /opt/npmplus
 ```
 
-Le script :
+The script:
 
-- se connecte en `BatchMode` (jamais de mot de passe) et affiche chaque commande lancée, sans secret ;
-- sauvegarde la base SQLite par l'API de sauvegarde en ligne de SQLite, en lecture seule, avec le
-  `better-sqlite3` de l'image NPMplus. La copie passe par `/tmp/npm-export-<date>` dans le conteneur
-  (droits 700), qui est supprimé à la fin, même en cas d'erreur ;
-- lit en flux, en lecture seule, `tls/certbot/{live,archive,renewal,accounts}`, `tls/custom` et
-  `access` ;
-- vérifie les sommes SHA-256 des deux côtés ;
-- écrit `~/npm-exports/<date>/` (700, hors de tout dépôt git) : `npmplus-export.tar.gz`, le même
-  contenu dans `export/`, et `SHA256SUMS`.
+- connects in `BatchMode` (never a password) and prints every command it runs, without secrets;
+- backs the SQLite database up with SQLite's online backup API, read only, using the NPMplus image's
+  `better-sqlite3`. The copy goes through `/tmp/npm-export-<date>` inside the container (mode 700),
+  which is deleted at the end, even on error;
+- streams `tls/certbot/{live,archive,renewal,accounts}`, `tls/custom` and `access`, read only;
+- checks SHA-256 sums on both ends;
+- writes `~/npm-exports/<date>/` (700, outside any git repository): `npmplus-export.tar.gz`, the same
+  content in `export/`, and `SHA256SUMS`.
 
-L'export contient des clés privées, les clés de compte ACME et des hash de mots de passe. Ne le
-committez pas, ne l'envoyez nulle part, et supprimez-le après l'import.
+The export holds private keys, ACME account keys and password hashes. Do not commit it, do not send it
+anywhere, and delete it after the import.
 
-## 2. Simuler
+## 2. Simulate
 
-**Interface web** (administrateurs) : Réglages → **Importer depuis NPMplus** → choisir
-`npmplus-export.tar.gz` → **Simuler**. Le rapport liste chaque objet avec l'action prévue et sa raison.
-Rien n'est modifié.
+**Web UI** (administrators): Settings → **Import from NPMplus** → pick `npmplus-export.tar.gz` →
+**Simulate**. The report lists each object with the planned action and its reason. Nothing is changed.
 
-**Ligne de commande**, dans le conteneur du fork :
+**Command line**, inside the fork's container:
 
 ```bash
 docker cp ~/npm-exports/<date>/npmplus-export.tar.gz npm:/tmp/
 docker exec npm /app/scripts/npmplus-import --source /tmp/npmplus-export.tar.gz
 ```
 
-`--source` accepte aussi un dossier. `--json` donne le rapport en JSON.
+`--source` also accepts a folder. `--json` prints the report as JSON, and `--report <file>` also
+writes it to a file.
 
-## 3. Choisir la stratégie
+## 3. Pick the strategy
 
-| Stratégie | Objet déjà présent (même domaine, même nom, mêmes domaines de certificat, même port) |
+| Strategy | Object already present (same domain, same name, same certificate domains, same port) |
 |---|---|
-| `skip` (défaut) | gardé tel quel ; ce qui en dépend utilise l'existant |
-| `replace` | mis à jour avec les données importées (son id est conservé) |
-| `rename` | access lists et certificats importés à côté avec « (NPMplus) » ; impossible pour les hôtes et les streams |
+| `skip` (default) | kept as is; what depends on it uses the existing one |
+| `replace` | updated with the imported data (its id is kept) |
+| `rename` | access lists and certificates imported alongside with " (NPMplus)"; impossible for hosts and streams |
 
-Un utilisateur existant (même e-mail) n'est **jamais** modifié.
+An existing user (same e-mail) is **never** modified.
 
-## 4. Importer
+## 4. Import
 
-**Web** : cocher « J'ai lu ce rapport », puis **Importer**. **CLI** : ajouter `--apply`.
+**Web**: tick "I have read this report", then **Import**. **CLI**: add `--apply`.
 
-Ce qui se passe :
+What happens:
 
-1. sauvegarde dans `/data/backups/npmplus-import-<date>/` (700) : la base, et une archive de
-   `/etc/letsencrypt`, `/data/custom_ssl`, `/data/access` et `/data/nginx` ;
-2. toutes les écritures en base dans une seule transaction, et chaque fichier écrit via un journal ;
-3. `nginx -t` ; au moindre échec, la transaction est annulée et chaque fichier est remis en l'état ;
-4. sinon, commit puis rechargement de nginx.
+1. backup in `/data/backups/npmplus-import-<date>/` (700): the database, and an archive of
+   `/etc/letsencrypt`, `/data/custom_ssl`, `/data/access` and `/data/nginx`;
+2. every database write in a single transaction, and every file written through a journal;
+3. `nginx -t`; on any failure the transaction is rolled back and every file is put back;
+4. otherwise, commit then nginx reload.
 
-Relancer le même import ne crée aucun doublon : les objets déjà importés sont reconnus.
+Running the same import again creates no duplicate: objects already imported are recognised.
 
-## 5. Ce qui change par rapport à NPMplus
+## 5. What changes compared to NPMplus
 
-Le rapport le détaille objet par objet. En résumé :
+The report details it object by object. In short:
 
-- les options propres à NPMplus (HTTP/3, CrowdSec, fancyindex, `X-Frame-Options` automatique,
-  normalisation d'URI, buffering, compression amont…) sont **ignorées et listées**, jamais converties en
-  `advanced_config` ;
-- un hôte qui perdrait une protection (plusieurs access lists, `auth_request`, mTLS, configuration de
-  location brute, access list ou certificat non importable avec HTTPS forcé) est importé **désactivé** ;
-- les WebSockets sont activés et HTTP/2 dès qu'il y a un certificat, comme NPMplus le faisait ;
-- `block_exploits`, `caching_enabled` et `trust_forwarded_proto` restent désactivés (NPMplus les
-  ignorait) ;
-- les `advanced_config` existantes sont importées telles quelles et signalées ;
-- certificats Let's Encrypt : fichiers, liens `live/` et compte ACME copiés ; fichier de
-  renouvellement **réécrit** pour ce fork. Le profil `shortlived` et les éventuels hooks sont retirés :
-  le prochain renouvellement (dans l'heure, puisque ces certificats expirent sous 30 jours) donne un
-  certificat de 90 jours ;
-- access lists : les hash bcrypt sont gardés tels quels (jamais déchiffrés) et écrits sans
-  transformation dans le htpasswd ;
-- streams avec plage de ports, schémas `grpc`/`path` : ignorés, avec la raison.
+- NPMplus-only options (HTTP/3, CrowdSec, fancyindex, automatic `X-Frame-Options`, URI normalisation,
+  buffering, upstream compression…) are **dropped and listed**, never turned into `advanced_config`;
+- a host that would lose a protection (several access lists, `auth_request`, mTLS, raw location
+  configuration, an access list or certificate that cannot be imported with HTTPS forced) is imported
+  **disabled**;
+- WebSockets are on, and HTTP/2 whenever there is a certificate, as NPMplus did;
+- `block_exploits`, `caching_enabled` and `trust_forwarded_proto` stay off (NPMplus ignored them);
+- existing `advanced_config` values are imported as is and flagged;
+- Let's Encrypt certificates: files, `live/` links and ACME account copied; renewal file **rebuilt**
+  for this fork. The `shortlived` profile and any hooks are dropped: the next renewal (within the
+  hour, since these certificates expire within 30 days) gives a 90-day certificate;
+- access lists: bcrypt hashes are kept as is (never decrypted) and written unchanged to htpasswd;
+- streams with a port range, `grpc`/`path` schemes: skipped, with the reason.
 
-## 6. Revenir en arrière
+## 6. Roll back
 
-Arrêter le conteneur, puis restaurer depuis le dossier de sauvegarde indiqué dans le rapport :
+Stop the container, then restore from the backup folder named in the report:
 
 ```bash
 B=/data/backups/npmplus-import-<date>

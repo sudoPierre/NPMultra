@@ -1,84 +1,80 @@
-# Mettre NPMultra à jour avec Nginx Proxy Manager
+# Updating NPMultra from Nginx Proxy Manager
 
-NPMultra est un fork de [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
-(NPM). Il suit l'amont : chaque version publiée de NPM peut être fusionnée dans `develop`.
+NPMultra is a fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
+(NPM). It follows upstream: every published NPM release can be merged into `develop`.
 
-## Pourquoi ça reste possible
+## Why this stays possible
 
-- **Le code NPMultra est surtout dans des fichiers à lui**. Sur 85 fichiers modifiés par rapport à
-  l'amont, 56 n'existent pas chez NPM : jetons d'API, serveur MCP, import NPMplus, leurs tests et leur
-  documentation. L'amont ne peut pas entrer en conflit avec ces fichiers.
-- **Les fichiers de l'amont ne sont touchés qu'à quelques endroits**, par petites insertions :
-  déclaration de routes, contrôle des jetons dans `lib/access.js`, quelques lignes dans `nginx.js`
-  et `access-list.js`.
-- **Le nom « NPMultra » n'est pas dans le code.** Interface, image Docker, `package.json` et README
-  de l'amont gardent leurs noms ; la page d'accueil GitHub du fork est `.github/README.md`, un fichier
-  que l'amont n'a pas. Un renommage dans le code ferait entrer chaque mise à jour en conflit.
-- **Les migrations sont datées après celles de l'amont** et sont seulement ajoutées (jamais modifiées),
-  donc celles de l'amont s'appliquent dans l'ordre.
+- **NPMultra's code lives mostly in its own files**. Of the 85 files changed compared to upstream, 56
+  do not exist in NPM: API tokens, MCP server, NPMplus import, their tests and their documentation.
+  Upstream cannot conflict with those files.
+- **Upstream files are only touched in a few places**, with small insertions: route registration,
+  the token check in `lib/access.js`, a few lines in `nginx.js` and `access-list.js`.
+- **NPMultra's migrations are dated after upstream's** and are only ever added (never edited), so
+  upstream's apply in order.
 
-## Ce qu'on a mesuré (2026-11-30)
+## What was measured (2026-11-30)
 
-`develop` contient déjà tout l'amont (v2.17.1 et `develop` de l'amont) : rien à rattraper aujourd'hui.
+`develop` already contains all of upstream (v2.17.1 and upstream's `develop`): nothing to catch up
+today.
 
-Pour estimer les prochaines mises à jour, on a simulé avec `git merge-tree` la fusion d'écarts réels de
-l'historique de NPM avec les changements NPMultra :
+To estimate future updates, `git merge-tree` simulated merging real stretches of NPM's history with
+NPMultra's changes:
 
-| Écart simulé | Commits amont | Fichiers en conflit |
+| Simulated gap | Upstream commits | Conflicting files |
 |---|---|---|
-| v2.17.0 → v2.17.1 (une version mineure) | 27 | 2 |
-| v2.16.0 → v2.17.1 (deux mois) | 149 | 7 |
-| v2.15.0 → v2.17.1 (six mois) | 299 | 9 |
-| v2.13.6 → v2.17.1 (dix mois) | 659 | 12 |
+| v2.17.0 → v2.17.1 (one minor release) | 27 | 2 |
+| v2.16.0 → v2.17.1 (two months) | 149 | 7 |
+| v2.15.0 → v2.17.1 (six months) | 299 | 9 |
+| v2.13.6 → v2.17.1 (ten months) | 659 | 12 |
 
-Les conflits tombent toujours dans les mêmes fichiers :
+The conflicts always fall in the same files:
 
-| Fichier | Nature du conflit | Résolution |
+| File | Nature of the conflict | Resolution |
 |---|---|---|
-| `backend/package.json`, `backend/yarn.lock` | dépendances mises à jour par l'amont | prendre la version amont, remettre `@modelcontextprotocol/sdk`, `tar`, `zod` et le script `test`, puis `yarn install` pour régénérer le lock |
-| `frontend/src/locale/src/*.json` | clés ajoutées au même endroit de l'ordre alphabétique | garder les deux côtés |
-| `backend/routes/main.js` | routes ajoutées au même endroit | garder les deux côtés |
-| `backend/lib/config.js` | `NPM_KEYS_FILE` (tests) | garder la ligne NPMultra |
-| `backend/lib/access.js` | branche des jetons d'API dans `load()` et `can()` | garder les deux ; vérifier que tout nouveau droit de l'amont passe aussi par `hasApiScope` |
-| `backend/internal/nginx.js`, `backend/internal/access-list.js`, `backend/lib/nginx-values.js` | access lists préchargées et hash htpasswd conservés (import NPMplus) | garder les deux ; les tests de l'import vérifient le résultat |
+| `backend/package.json`, `backend/yarn.lock` | dependencies updated upstream | take upstream's version, add back `@modelcontextprotocol/sdk`, `tar`, `zod` and the `test` script, then `yarn install` to regenerate the lock |
+| `frontend/src/locale/src/*.json` | keys added at the same place in alphabetical order | keep both sides |
+| `backend/routes/main.js` | routes added at the same place | keep both sides |
+| `backend/lib/config.js` | `NPM_KEYS_FILE` (tests) | keep NPMultra's line |
+| `backend/lib/access.js` | API token branch in `load()` and `can()` | keep both; check that any new upstream permission also goes through `hasApiScope` |
+| `backend/internal/nginx.js`, `backend/internal/access-list.js`, `backend/lib/nginx-values.js` | preloaded access lists and kept htpasswd hashes (NPMplus import) | keep both; the import tests check the result |
 
-## Procédure
+## Procedure
 
 ```bash
-scripts/update-from-upstream          # dernière version vX.Y.Z publiée
-scripts/update-from-upstream v2.18.0  # ou une version précise
+scripts/update-from-upstream          # latest published vX.Y.Z release
+scripts/update-from-upstream v2.18.0  # or a given release
 ```
 
-Le script :
+The script:
 
-1. récupère l'amont, met `develop` à jour depuis `origin` ;
-2. crée la branche `upstream-sync/<version>` et y fusionne la version ;
-3. lance lint, tests et vérification du schéma côté backend, puis lint, tests et build côté frontend.
+1. fetches upstream and updates `develop` from `origin`;
+2. creates the `upstream-sync/<release>` branch and merges the release into it;
+3. runs lint, tests and the schema check on the backend, then lint, tests and build on the frontend.
 
-Il ne pousse rien et ne touche pas à `develop`. En cas de conflit, il liste les fichiers concernés.
-Une fois qu'ils sont résolus (voir le tableau ci-dessus) et commités, `scripts/update-from-upstream
---check` relance les vérifications.
+It never pushes and never touches `develop`. On conflict it lists the files involved. Once they are
+resolved (see the table above) and committed, `scripts/update-from-upstream --check` runs the checks
+again.
 
-Ensuite :
+Then:
 
-1. construire l'image et la tester (MCP activé et désactivé, un import de test) :
+1. build the image and test it (MCP on and off, a test import):
    ```bash
    cd frontend && yarn locale-compile && yarn build && cd ..
    docker build -f docker/Dockerfile -t npmultra:test .
    ```
-2. pousser la branche et ouvrir une PR vers `develop` sur le fork ;
-3. créer un tag de retour arrière avant de fusionner, par exemple `pre-sync-v2.18.0`.
+2. push the branch and open a PR to `develop` on the fork;
+3. create a rollback tag before merging, for example `pre-sync-v2.18.0`.
 
-Retour arrière après une fusion :
+Rollback after a merge:
 
 ```bash
-git push --force-with-lease origin pre-sync-<version>:develop
+git push --force-with-lease origin pre-sync-<release>:develop
 ```
 
-## Règles pour que ça reste simple
+## Rules that keep it simple
 
-- Ajouter du code NPMultra dans de **nouveaux fichiers** plutôt que dans ceux de l'amont.
-- Ne pas reformater ni réorganiser les fichiers de l'amont.
-- Ne jamais modifier une migration existante ; dater les nouvelles après la dernière de l'amont.
-- Ne pas mettre le nom NPMultra dans le code, l'interface ou l'image.
-- Mettre à jour les dépendances via l'amont (Dependabot), pas dans le fork.
+- Put NPMultra code in **new files** rather than in upstream's.
+- Do not reformat or reorganise upstream files.
+- Never edit an existing migration; date new ones after upstream's latest.
+- Update dependencies through upstream (Dependabot), not in the fork.
