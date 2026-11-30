@@ -1,0 +1,19 @@
+{
+	"name": "NPMultra",
+	"short_name": "NPMultra",
+	"icons": [
+		{
+			"src": "/images/npmultra/android-chrome-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/images/npmultra/android-chrome-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	],
+	"theme_color": "#0d0a0c",
+	"background_color": "#0d0a0c",
+	"display": "standalone"
+}

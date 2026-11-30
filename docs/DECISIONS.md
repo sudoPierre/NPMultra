@@ -147,8 +147,9 @@ Where a choice was debatable, the safest option was taken. Each entry gives the 
   stylesheet that overrides Tabler's variables and a few component styles (`theme.css`), so upstream's
   pages (lists, modals, forms) take the new look unchanged. The sidebar shell, the dashboard, the MCP
   Server page and the token modal are new files. Upstream files touched: `Router.tsx` (shell and
-  routes), `main.tsx` (one import), the login page (logo block), `EventFormatter.tsx` (one `export`)
-  and the fork's Settings layout. Upstream's header, menu and footer are no longer rendered but stay
+  routes), `main.tsx` (one import), `index.html` (title and icons), the login page (logo block),
+  `EventFormatter.tsx` (one `export`) and the fork's Settings layout. The NPMultra icons are new
+  files in `public/images/npmultra/`; upstream's `public/images/favicon/` is left as it is. Upstream's header, menu and footer are no longer rendered but stay
   in the tree, so their updates still merge cleanly.
 - **D44. Only real data is shown.** The design has "Calls · 24h", a per-client view and per-tool
   switches; the backend tracks none of these. The dashboard shows the time of the last MCP call

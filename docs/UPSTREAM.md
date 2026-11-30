@@ -38,6 +38,7 @@ The conflicts always fall in the same files:
 | `backend/lib/config.js` | `NPM_KEYS_FILE` (tests) | keep NPMultra's line |
 | `backend/lib/access.js` | API token branch in `load()` and `can()` | keep both; check that any new upstream permission also goes through `hasApiScope` |
 | `frontend/src/Router.tsx`, `frontend/src/main.tsx`, `frontend/src/pages/Login/index.tsx` | NPMultra shell, theme import and login logo (D43) | keep NPMultra's layout; add any new upstream route inside `<Shell>` and, if it needs a menu entry, in `src/npmultra/Sidebar.tsx` |
+| `frontend/index.html` | NPMultra title, description and icons (`public/images/npmultra/`) | keep NPMultra's `<title>` and icon links; take any other upstream change |
 | `frontend/src/pages/Nginx/*`, `Access`, `Certificates`, `Users`, `AuditLog`, `Logs`, `Settings` | not rendered: replaced by `src/npmultra/pages/` (D48) | merge upstream's version as is; if it adds a column, an action or a filter, add it to the matching NPMultra page |
 | `backend/internal/nginx.js`, `backend/internal/access-list.js`, `backend/lib/nginx-values.js` | preloaded access lists and kept htpasswd hashes (NPMplus import) | keep both; the import tests check the result |
 
