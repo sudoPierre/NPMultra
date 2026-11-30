@@ -1,74 +1,72 @@
-# Jetons API et serveur MCP : utilisation
+# API tokens and MCP server: usage
 
-## 1. Créer un jeton API
+## 1. Create an API token
 
-Interface web → menu utilisateur (en haut à droite) → **Jetons API** → **Créer un jeton API** :
+Web UI → user menu → **API Tokens** → **Create API Token**:
 
-- un nom (pour le reconnaître dans le journal d'audit) ;
-- une durée (7, 30, 90, 180 ou 365 jours) ;
-- les scopes : « Lire tout ce que je peux voir » (`read`), « Autoriser l'usage avec le serveur MCP »
-  (`mcp`), et pour chaque section aucun accès, lecture ou lecture et écriture.
+- a name (to recognise it in the audit log);
+- a duration (7, 30, 90, 180 or 365 days);
+- the scopes: "Read everything I can see" (`read`), "Allow use with the MCP server" (`mcp`), and for
+  each section no access, read, or read and write.
 
-Le jeton (`npmat_<préfixe>_<secret>`) n'est affiché **qu'une fois**. Seul son préfixe reste visible.
-Un jeton n'a jamais plus de droits que son utilisateur, jamais le rôle administrateur, et ne donne
-accès qu'aux hôtes, streams, access lists et certificats.
+The token (`npmat_<prefix>_<secret>`) is shown **once**. Only its prefix stays visible. A token never
+has more rights than its user, never has the administrator role, and only gives access to hosts,
+streams, access lists and certificates.
 
-Par l'API (depuis une session web) :
+Through the API (from a web session):
 
 ```bash
 curl -s -X POST http://npm.lan:81/api/api-tokens \
-  -H "Authorization: Bearer <JWT de session>" -H "Content-Type: application/json" \
-  -d '{"name":"Claude Code (lecture)","scopes":["read","mcp"],"expires_in_days":30}'
+  -H "Authorization: Bearer <session JWT>" -H "Content-Type: application/json" \
+  -d '{"name":"Claude Code (read)","scopes":["read","mcp"],"expires_in_days":30}'
 ```
 
-Révocation : bouton **Révoquer**, ou `DELETE /api/api-tokens/<id>`. Elle est immédiate. Changer son
-mot de passe invalide aussi tous ses jetons existants.
+Revocation: the **Revoke** button, or `DELETE /api/api-tokens/<id>`. It is immediate. Changing your
+password also invalidates all your existing tokens.
 
-Utilisation en REST :
+REST use:
 
 ```bash
 curl -s http://npm.lan:81/api/nginx/proxy-hosts -H "Authorization: Bearer npmat_…"
 ```
 
-## 2. Activer le serveur MCP
+## 2. Enable the MCP server
 
-Désactivé par défaut.
+Off by default.
 
-**Depuis l'interface** (administrateurs) : Paramètres → **Serveur MCP**. On y règle l'activation, la
-lecture seule, les adresses sur lesquelles le serveur répond (`MCP_ALLOWED_HOSTS`) et les cibles
-autorisées (`MCP_FORWARD_ALLOWLIST`). Le changement s'applique sans redémarrage et il est inscrit au
-journal d'audit.
+**From the UI** (administrators): Settings → **MCP Server**. It sets whether the server is on, read
+only mode, the addresses the server answers on (`MCP_ALLOWED_HOSTS`) and the allowed targets
+(`MCP_FORWARD_ALLOWLIST`). Changes apply without a restart and are written to the audit log.
 
-**Par variables d'environnement** : une variable définie l'emporte sur l'interface, qui affiche alors
-le champ en lecture seule avec le nom de la variable. Par exemple, `MCP_ENABLED: "false"` interdit
-d'activer MCP depuis l'interface. Dans le `compose.yaml` du fork :
+**With environment variables**: a set variable wins over the UI, which then shows the field read only
+with the variable's name. For example, `MCP_ENABLED: "false"` prevents turning MCP on from the UI. In
+the fork's `compose.yaml`:
 
 ```yaml
 environment:
   MCP_ENABLED: "true"
-  # Noms et IP sous lesquels vous joignez NPM (en-tête Host, sans le port)
+  # Names and IPs you reach NPMultra on (Host header, without the port)
   MCP_ALLOWED_HOSTS: "localhost,127.0.0.1,npm.lan,192.168.1.50"
-  # Cibles que l'agent a le droit de publier (vide = aucune écriture qui fixe une cible)
+  # Targets the agent may publish (empty = no write that sets a target)
   MCP_FORWARD_ALLOWLIST: "192.168.1.0/24,*.docker.lan"
-  # Optionnel
-  # MCP_READ_ONLY: "true"          # aucun outil d'écriture, quel que soit le jeton
-  # MCP_ALLOWED_ORIGINS: ""        # en-têtes Origin acceptés (navigateurs) ; vide = refusés
-  # MCP_RATE_LIMIT: "60"           # requêtes par minute et par jeton
-  # MCP_WRITE_RATE_LIMIT: "10"     # écritures par minute et par jeton
+  # Optional
+  # MCP_READ_ONLY: "true"          # no write tool, whatever the token
+  # MCP_ALLOWED_ORIGINS: ""        # accepted Origin headers (browsers); empty = refused
+  # MCP_RATE_LIMIT: "60"           # requests per minute per token
+  # MCP_WRITE_RATE_LIMIT: "10"     # writes per minute per token
 ```
 
-L'adresse de loopback, les adresses link-local (dont 169.254.169.254), `0.0.0.0` et le multicast sont
-toujours refusés comme cible, même s'ils figurent dans la liste.
+Loopback, link-local addresses (including 169.254.169.254), `0.0.0.0` and multicast are always refused
+as targets, even when listed.
 
-## 3. Brancher Claude Code
+## 3. Connect Claude Code
 
-Le plus simple : Paramètres → Serveur MCP → **Connecter un client**. Choisissez un nom, un accès
-(lecture seule, ou lecture et gestion des proxy hosts, redirections et certificats) et une durée.
-L'interface crée le jeton et affiche, une seule fois, la commande `claude mcp add` et la configuration
-JSON pour les autres clients. Elle prévient aussi si l'adresse de la page n'est pas dans la liste des
-adresses autorisées.
+The simplest way: Settings → MCP Server → **Connect a client**. Pick a name, an access level (read
+only, or read and manage proxy hosts, redirections and certificates) and a duration. The UI creates
+the token and shows, once, the `claude mcp add` command and the JSON config for other clients. It also
+warns when the page's address is not one of the allowed addresses.
 
-À la main : créez un jeton avec au moins `mcp`, plus `read` et, si besoin, `proxy_hosts:write`, puis :
+By hand: create a token with at least `mcp`, plus `read` and, if needed, `proxy_hosts:write`, then:
 
 ```bash
 claude mcp add --transport http npm http://npm.lan:81/api/mcp \
@@ -76,40 +74,38 @@ claude mcp add --transport http npm http://npm.lan:81/api/mcp \
 claude mcp list
 ```
 
-Dans Claude Code : « liste mes proxy hosts », « crée un proxy host app.example.com vers
-192.168.1.20:8080 ».
+In Claude Code: "list my proxy hosts", "create a proxy host app.example.com to 192.168.1.20:8080".
 
-## 4. Outils disponibles
+## 4. Available tools
 
-| Outil | Type | Permission nécessaire |
+| Tool | Type | Permission needed |
 |---|---|---|
-| `list_proxy_hosts`, `get_proxy_host`, `get_host_counts` | lecture | proxy hosts : view |
-| `list_redirection_hosts`, `get_redirection_host` | lecture | redirections : view |
-| `list_dead_hosts` | lecture | 404 hosts : view |
-| `list_streams` | lecture | streams : view |
-| `list_access_lists` | lecture | access lists : view (noms et compteurs, jamais de mot de passe) |
-| `list_certificates`, `get_certificate` | lecture | certificats : view (jamais de clé) |
-| `create_proxy_host`, `update_proxy_host`, `enable_proxy_host`, `disable_proxy_host` | écriture | proxy hosts : manage + `MCP_FORWARD_ALLOWLIST` |
-| `create_redirection_host`, `update_redirection_host`, `enable_redirection_host`, `disable_redirection_host` | écriture | redirections : manage |
-| `request_letsencrypt_certificate` | écriture | certificats : manage (défi HTTP uniquement) |
+| `list_proxy_hosts`, `get_proxy_host`, `get_host_counts` | read | proxy hosts: view |
+| `list_redirection_hosts`, `get_redirection_host` | read | redirections: view |
+| `list_dead_hosts` | read | 404 hosts: view |
+| `list_streams` | read | streams: view |
+| `list_access_lists` | read | access lists: view (names and counts, never a password) |
+| `list_certificates`, `get_certificate` | read | certificates: view (never a key) |
+| `create_proxy_host`, `update_proxy_host`, `enable_proxy_host`, `disable_proxy_host` | write | proxy hosts: manage + forward allowlist |
+| `create_redirection_host`, `update_redirection_host`, `enable_redirection_host`, `disable_redirection_host` | write | redirections: manage |
+| `request_letsencrypt_certificate` | write | certificates: manage (HTTP challenge only) |
 
-La permission effective est le minimum entre celle de l'utilisateur et le scope du jeton. Un outil
-non autorisé n'apparaît pas dans la liste. Il n'y a aucun outil de suppression, ni de gestion des
-utilisateurs, des réglages, de l'advanced config, des logs ou de l'import.
+The effective permission is the lower of the user's and the token's scope. A tool that is not allowed
+does not appear in the list. There is no tool to delete anything, or to manage users, settings,
+advanced config, logs or the import.
 
-## 5. Suivi
+## 5. Monitoring
 
-- **Journal d'audit** (admin) : chaque écriture faite par un jeton porte `api_token` (id, nom,
-  préfixe) et, pour MCP, `mcp_tool`.
-- **Jetons API** : colonnes « Dernière utilisation » et « État ». Les admins peuvent afficher les jetons
-  de tous les utilisateurs.
+- **Audit log** (admin): every write made with a token carries `api_token` (id, name, prefix) and, for
+  MCP, `mcp_tool`.
+- **API tokens**: "Last used" and "State" columns. Admins can show every user's tokens.
 
-## 6. Codes de réponse de `/api/mcp`
+## 6. `/api/mcp` response codes
 
 | Code | Cause |
 |---|---|
-| 404 | serveur MCP désactivé (Paramètres → Serveur MCP, ou `MCP_ENABLED`) |
-| 401 | pas de jeton API, jeton invalide, expiré, révoqué ou antérieur au dernier changement de mot de passe (un JWT de session est refusé) |
-| 403 | jeton sans scope `mcp`, `Host` absent des adresses autorisées, `Origin` absent de `MCP_ALLOWED_ORIGINS` |
-| 405 | `GET` ou `DELETE` (serveur sans état, `POST` uniquement) |
-| 429 | limite de débit atteinte |
+| 404 | MCP server off (Settings → MCP Server, or `MCP_ENABLED`) |
+| 401 | no API token, or a token that is invalid, expired, revoked or older than the last password change (a session JWT is refused) |
+| 403 | token without the `mcp` scope, `Host` not among the allowed addresses, `Origin` not in `MCP_ALLOWED_ORIGINS` |
+| 405 | `GET` or `DELETE` (stateless server, `POST` only) |
+| 429 | rate limit reached |

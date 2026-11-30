@@ -1,40 +1,39 @@
 # NPMultra
 
-NPMultra est un fork de [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
-qui suit ses versions et ajoute :
+NPMultra is a fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
+that follows its releases and adds:
 
-- **Jetons d'API** à portée limitée : secret affiché une seule fois, expiration obligatoire, jamais
-  plus de droits que leur utilisateur, révocables, et inscrits au journal d'audit.
-- **Serveur MCP** intégré, pour qu'un agent IA (Claude Code…) gère les hôtes avec un jeton. Il est
-  **désactivé par défaut** et s'active dans Paramètres → Serveur MCP ou par variables d'environnement.
-  Un agent ne peut publier que les cibles autorisées, et chaque écriture est inscrite au journal
-  d'audit.
-- **Import depuis NPMplus** : script d'export en lecture seule et simulation détaillée avant
-  l'import. Les certificats Let's Encrypt, les access lists et les utilisateurs sont repris, avec une
-  sauvegarde et un retour arrière complet en cas d'échec.
+- **Scoped API tokens**: the secret is shown once, expiry is mandatory, a token never has more rights
+  than its user, and tokens are revocable and recorded in the audit log.
+- **A built-in MCP server**, so an AI agent (Claude Code…) can manage hosts with a token. It is **off
+  by default** and is turned on in Settings → MCP Server or with environment variables. An agent can
+  only publish allowed targets, and every write is recorded in the audit log.
+- **Import from NPMplus**: a read-only export script and a detailed simulation before the import.
+  Let's Encrypt certificates, access lists and users are carried over, with a backup and a full
+  rollback on failure.
 
-Tout le reste est Nginx Proxy Manager, inchangé : interface, configuration nginx, image Docker.
+Everything else is Nginx Proxy Manager: nginx configuration, Docker image layout, API.
 
 ## Documentation
 
-| Sujet | Document |
+| Topic | Document |
 |---|---|
-| Jetons d'API et serveur MCP | [docs/mcp/USAGE.md](../docs/mcp/USAGE.md) |
-| Import depuis NPMplus | [docs/import/USAGE.md](../docs/import/USAGE.md) |
-| Mise à jour avec Nginx Proxy Manager | [docs/UPSTREAM.md](../docs/UPSTREAM.md) |
-| Choix de conception | [docs/DECISIONS.md](../docs/DECISIONS.md) |
-| Documentation de Nginx Proxy Manager | [README d'origine](../README.md) · [nginxproxymanager.com](https://nginxproxymanager.com) |
+| API tokens and MCP server | [docs/mcp/USAGE.md](../docs/mcp/USAGE.md) |
+| Import from NPMplus | [docs/import/USAGE.md](../docs/import/USAGE.md) |
+| Updating from Nginx Proxy Manager | [docs/UPSTREAM.md](../docs/UPSTREAM.md) |
+| Design decisions | [docs/DECISIONS.md](../docs/DECISIONS.md) |
+| Nginx Proxy Manager documentation | [Original README](../README.md) · [nginxproxymanager.com](https://nginxproxymanager.com) |
 
-## Construire l'image
+## Build the image
 
 ```bash
 cd frontend && yarn install --frozen-lockfile && yarn locale-compile && yarn build && cd ..
 docker build -f docker/Dockerfile -t npmultra:latest .
 ```
 
-L'image s'utilise comme celle de Nginx Proxy Manager. Elle a besoin des volumes `/data` et
-`/etc/letsencrypt`, et expose les ports 80, 443 et 81.
+The image is used like Nginx Proxy Manager's. It needs the `/data` and `/etc/letsencrypt` volumes and
+exposes ports 80, 443 and 81.
 
 ## Licence
 
-MIT, comme Nginx Proxy Manager. Voir [LICENSE](../LICENSE).
+MIT, like Nginx Proxy Manager. See [LICENSE](../LICENSE).

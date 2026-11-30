@@ -1,37 +1,37 @@
-# Rapport de simulation : votre configuration NPMplus
+# Simulation report: the real NPMplus configuration
 
-Simulation de l'export n°2 (2026-11-29, `scripts/export-npmplus.sh`) dans une instance jetable du fork,
-stratégie `skip`, sur une base vide. Le rapport a été produit par `/app/scripts/npmplus-import --report`
-et contrôlé (aucun motif de clé, de hash ni d'identifiant). Seuls l'e-mail de l'utilisateur et une adresse
-IP interne ont été masqués ici.
+Simulation of export no. 2 (2026-11-29, `scripts/export-npmplus.sh`) in a disposable instance of the
+fork, `skip` strategy, on an empty database. The report was produced by
+`/app/scripts/npmplus-import --report` and checked (no key, hash or credential pattern). Only the
+user's e-mail address and one internal IP address were masked here.
 
-## En bref
+## Summary
 
-- **Tout ce qui est actif s'importe** : 19 proxy hosts sur 19, 17 certificats sur 17 (15 Let's Encrypt,
-  2 Cloudflare Origin), 2 access lists, 1 utilisateur. **Aucun hôte n'est importé désactivé.**
-- **Non importé** : uniquement ce qui était supprimé dans NPMplus (13 proxy hosts, 7 certificats).
-- **Changements de comportement**, objet par objet ci-dessous :
-  - `X-Frame-Options: SAMEORIGIN` n'est plus ajouté automatiquement (19 hôtes) ;
-  - l'URI n'est plus normalisée pour 12 hôtes (le fork la transmet telle quelle, comme NPMplus avec
-    `disable_uri_sanitisation`) ;
-  - 5 `advanced_config` importées telles quelles (`set_real_ip_from`, `proxy_set_header`), à relire ;
-  - 1 hôte sans port dans NPMplus (`stage.admin.myval.fr`) : port 80, celui qu'utilisait nginx ;
-  - certificats Let's Encrypt : profil `shortlived` retiré, donc le prochain renouvellement (dans l'heure
-    après la migration) donnera des certificats de 90 jours ;
-  - les 2 certificats Cloudflare : NPMplus stockait `["CloudFlare,"]` comme domaines ; les vrais domaines
-    sont lus dans le certificat.
+- **Everything active is imported**: 19 of 19 proxy hosts, 17 of 17 certificates (15 Let's Encrypt,
+  2 Cloudflare Origin), 2 access lists, 1 user. **No host is imported disabled.**
+- **Not imported**: only what was deleted in NPMplus (13 proxy hosts, 7 certificates).
+- **Behaviour changes**, object by object below:
+  - `X-Frame-Options: SAMEORIGIN` is no longer added automatically (19 hosts);
+  - the URI is no longer normalised for 12 hosts (the fork passes it as received, like NPMplus with
+    `disable_uri_sanitisation`);
+  - 5 `advanced_config` values imported as is (`set_real_ip_from`, `proxy_set_header`), to review;
+  - 1 host without a port in NPMplus (`stage.admin.myval.fr`): port 80, the one nginx used;
+  - Let's Encrypt certificates: `shortlived` profile dropped, so the next renewal (within the hour
+    after the migration) gives 90-day certificates;
+  - the 2 Cloudflare certificates: NPMplus stored `["CloudFlare,"]` as their domains; the real domains
+    are read from the certificate.
 
-## Vérifications après l'import réel (instance jetable)
+## Checks after the real import (disposable instance)
 
-- import appliqué en 187 ms, sauvegarde créée ; `nginx -t` réussi ;
-- 19 proxy hosts actifs et en ligne ; relancer l'import ne crée rien (« already imported ») ;
-- `certbot certificates` : les 15 lignées Let's Encrypt sont reconnues et valides ; fichiers de
-  renouvellement sans profil, sans hook, sans chemin NPMplus ; compte ACME présent ;
-- `curl --resolve` : les 11 hôtes Let's Encrypt présentent un certificat public valide pour leur nom
-  (`ssl_verify_result = 0`) et leur backend répond ; les 7 hôtes Cloudflare présentent le bon
-  certificat Cloudflare Origin (non reconnu hors de Cloudflare, comme attendu). Certains backends
-  n'étaient pas joignables depuis la machine de test (délai dépassé après la poignée TLS), ce qui ne
-  dépend pas de l'import.
+- import applied in 187 ms, backup created; `nginx -t` passed;
+- 19 proxy hosts enabled and online; running the import again creates nothing ("already imported");
+- `certbot certificates`: all 15 Let's Encrypt lineages recognised and valid; renewal files without a
+  profile, hook or NPMplus path; ACME account present;
+- `curl --resolve`: the 11 Let's Encrypt hosts present a valid public certificate for their name
+  (`ssl_verify_result = 0`) and their backend answers; the 7 Cloudflare hosts present the right
+  Cloudflare Origin certificate (not trusted outside Cloudflare, as expected). Some backends were not
+  reachable from the test machine (timeout after the TLS handshake), which does not depend on the
+  import.
 
 ---
 
@@ -51,7 +51,7 @@ Strategy: `skip`
 
 | # | Name | Action | Reason | Changes |
 |---|---|---|---|---|
-| 1 | (e-mail de l'admin) | create |  | id_conflict: #1 is already used here by another object, a new id is given; administrator |
+| 1 | (admin e-mail) | create |  | id_conflict: #1 is already used here by another object, a new id is given; administrator |
 
 ## Access lists
 
@@ -101,7 +101,7 @@ Strategy: `skip`
 | 6 | wiki.devmates.fr | skip | deleted in NPMplus |  |
 | 7 | wiki.devmates.fr | skip | deleted in NPMplus |  |
 | 8 | glpi.devmates.fr | create |  | npmplus_x_frame_options (SAMEORIGIN): the X-Frame-Options header is no longer added |
-| 9 | (adresse interne) | skip | deleted in NPMplus |  |
+| 9 | (internal address) | skip | deleted in NPMplus |  |
 | 10 | sms.pierre-qui-roule.fr | create |  | npmplus_x_frame_options (SAMEORIGIN): the X-Frame-Options header is no longer added; npmplus_disable_uri_sanitisation (0): the request URI is passed as received, not normalised |
 | 11 | coolify.pierre-qui-roule.fr | create |  | npmplus_x_frame_options (SAMEORIGIN): the X-Frame-Options header is no longer added |
 | 12 | app.devmates.fr | create |  | npmplus_x_frame_options (SAMEORIGIN): the X-Frame-Options header is no longer added |
