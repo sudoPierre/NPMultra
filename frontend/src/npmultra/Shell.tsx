@@ -1,6 +1,7 @@
 import { IconMenu2 } from "@tabler/icons-react";
 import cn from "classnames";
 import { type ReactNode, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Brand } from "./Brand";
 import styles from "./Shell.module.css";
 import { Sidebar } from "./Sidebar";
@@ -11,6 +12,7 @@ interface Props {
 
 export function Shell({ children }: Props) {
 	const [open, setOpen] = useState(false);
+	const { pathname } = useLocation();
 
 	return (
 		<div className={cn(styles.shell, { [styles.open]: open })}>
@@ -24,7 +26,11 @@ export function Shell({ children }: Props) {
 			<aside className={styles.aside}>
 				<Sidebar onNavigate={() => setOpen(false)} />
 			</aside>
-			<main className={styles.main}>{children}</main>
+			<main className={styles.main}>
+				<div key={pathname} className="npmu-enter">
+					{children}
+				</div>
+			</main>
 		</div>
 	);
 }

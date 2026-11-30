@@ -28,7 +28,7 @@ export function CopyButton({ value, label, className }: { value: string; label?:
 	return (
 		<button
 			type="button"
-			className={cn("btn btn-sm", { "btn-icon": !label }, className)}
+			className={cn("btn btn-sm", { "btn-icon": !label, "npmu-copied": copied }, className)}
 			aria-label={text}
 			title={text}
 			onClick={async () => {

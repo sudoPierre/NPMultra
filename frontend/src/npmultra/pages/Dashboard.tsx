@@ -90,7 +90,7 @@ function McpCard() {
 			</div>
 			<div className={cn("card", styles.mcpCard)}>
 				<div className="d-flex align-items-center gap-2">
-					<span className={cn("npmu-dot", { "npmu-dot-off": !mcpState.enabled })} />
+					<span className={cn("npmu-dot", mcpState.enabled ? "npmu-dot-live" : "npmu-dot-off")} />
 					<span className="fw-semibold">
 						<T id={mcpState.enabled ? "npmultra.mcp.running" : "npmultra.mcp.stopped"} />
 					</span>
@@ -408,7 +408,7 @@ export default function Dashboard() {
 				</h1>
 				{can(PROXY_HOSTS, MANAGE) ? (
 					<button type="button" className="btn btn-primary ms-auto" onClick={() => showProxyHostModal("new")}>
-						<IconPlus size={16} className="me-1" />
+						<IconPlus size={16} />
 						<T id="object.add" tData={{ object: "proxy-host" }} />
 					</button>
 				) : null}

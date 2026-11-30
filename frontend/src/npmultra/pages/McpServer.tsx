@@ -96,7 +96,7 @@ function McpServerPage() {
 					<T id="npmultra.mcp-server" />
 				</h1>
 				<span className={cn("npmu-badge", state.enabled ? "npmu-badge-green" : "npmu-badge-grey")}>
-					<span className={cn("npmu-dot", { "npmu-dot-off": !state.enabled })} />
+					<span className={cn("npmu-dot", state.enabled ? "npmu-dot-live" : "npmu-dot-off")} />
 					<T id={state.enabled ? "npmultra.mcp.running" : "npmultra.mcp.stopped"} />
 				</span>
 				<div className="ms-auto d-flex align-items-center gap-3">
@@ -113,7 +113,7 @@ function McpServerPage() {
 						</span>
 					</label>
 					<button type="button" className="btn btn-primary" onClick={() => showMcpTokenModal(state.readOnly)}>
-						<IconPlus size={16} className="me-1" />
+						<IconPlus size={16} />
 						<T id="npmultra.mcp.create-token" />
 					</button>
 				</div>
@@ -304,7 +304,7 @@ function McpServerPage() {
 						className="btn align-self-start"
 						onClick={() => navigate("/settings#mcp")}
 					>
-						<IconSettings size={16} className="me-1" />
+						<IconSettings size={16} />
 						<T id="npmultra.mcp.advanced" />
 					</button>
 				</div>

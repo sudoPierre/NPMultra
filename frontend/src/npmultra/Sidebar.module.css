@@ -50,10 +50,37 @@
 	text-decoration: none;
 }
 
+.item {
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
 .item:hover {
 	color: var(--npmu-text);
 	text-decoration: none;
 	background: rgba(127, 110, 118, 0.08);
+}
+
+.item:hover :global(.npmu-tile-icon) {
+	transform: translateY(-1px);
+}
+
+.item:active :global(.npmu-tile-icon) {
+	transform: translateY(1px);
+}
+
+.item.active :global(.npmu-tile-icon) {
+	animation: npmu-tile-on 0.2s ease-out;
+}
+
+@keyframes npmu-tile-on {
+	from {
+		transform: scale(0.88);
+	}
+	to {
+		transform: scale(1);
+	}
 }
 
 .item.active {
@@ -101,9 +128,35 @@
 		inset 0 1px 0 var(--npmu-tile-highlight);
 }
 
+.user,
+.iconButton {
+	transition:
+		transform 0.12s ease,
+		background-color 0.15s ease;
+}
+
 .user:hover,
 .iconButton:hover {
 	background: var(--npmu-tile-border);
+	transform: translateY(-1px);
+}
+
+.user:active,
+.iconButton:active {
+	transform: translateY(1px);
+}
+
+.iconButton:hover img {
+	transform: rotate(20deg);
+}
+
+.iconButton img,
+.chevron {
+	transition: transform 0.2s ease;
+}
+
+.user[aria-expanded="true"] .chevron {
+	transform: rotate(180deg);
 }
 
 .user {

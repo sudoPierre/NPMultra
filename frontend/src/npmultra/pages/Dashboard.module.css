@@ -44,10 +44,27 @@
 	text-decoration: none;
 }
 
+.stat {
+	transition:
+		transform 0.15s ease,
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
 .stat:hover {
 	border-color: var(--npmu-tile-edge);
 	color: inherit;
 	text-decoration: none;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.stat:hover :global(.npmu-tile-icon) {
+	transform: scale(1.06);
+}
+
+.stat:active {
+	transform: translateY(0);
 }
 
 .statValue {
@@ -157,6 +174,14 @@ html[data-bs-theme="dark"] .miniStat {
 .logItem {
 	padding: 12px 16px;
 	border-bottom: 1px solid var(--npmu-row-border);
+}
+
+.logItem {
+	transition: background-color 0.15s ease;
+}
+
+.logItem:hover {
+	background: rgba(127, 110, 118, 0.05);
 }
 
 .logItem:last-child {
