@@ -6,6 +6,7 @@ import { useAuthState } from "src/context";
 import { useHealth } from "src/hooks";
 import { intl, T } from "src/locale";
 import { validateEmail, validateString } from "src/modules/Validations";
+import { Brand } from "src/npmultra";
 import styles from "./index.module.css";
 
 function TwoFactorForm() {
@@ -100,9 +101,6 @@ function LoginForm() {
 
 	return (
 		<>
-			<h2 className="h2 text-center mb-4">
-				<T id="login.title" />
-			</h2>
 			{formErr !== "" && <Alert variant="danger">{formErr}</Alert>}
 			<Formik
 				initialValues={
@@ -179,21 +177,22 @@ export default function Login() {
 	};
 
 	return (
-		<Page className="page page-center">
+		<Page className={`page page-center ${styles.page}`}>
 			<div className="container container-tight py-4">
-				<div className="d-flex justify-content-between align-items-center mb-4 ps-4 pe-3">
-					<img
-						className={styles.logo}
-						src="/images/logo-text-horizontal-grey.png"
-						alt="Nginx Proxy Manager"
-					/>
-					<div className="d-flex align-items-center gap-1">
-						<LocalePicker />
-						<ThemeSwitcher />
-					</div>
+				<div className="d-flex justify-content-end align-items-center gap-1 mb-3">
+					<LocalePicker />
+					<ThemeSwitcher />
 				</div>
-				<div className="card card-md">
-					<div className="card-body">{twoFactorChallenge ? <TwoFactorForm /> : <LoginForm />}</div>
+				<div className={`card card-md ${styles.card}`}>
+					<div className="card-body">
+						<div className="text-center mb-4">
+							<Brand size="lg" />
+							<p className="text-secondary mt-3 mb-0">
+								<T id="npmultra.login.subtitle" />
+							</p>
+						</div>
+						{twoFactorChallenge ? <TwoFactorForm /> : <LoginForm />}
+					</div>
 				</div>
 				<div className="text-center text-secondary mt-3">{getVersion()}</div>
 			</div>

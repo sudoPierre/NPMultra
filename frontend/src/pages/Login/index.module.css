@@ -1,3 +1,12 @@
-.logo {
-	width: 200px;
+.page {
+	min-height: 100vh;
+	background-attachment: fixed;
+	background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(194, 86, 31, 0.16) 0%, transparent 70%), var(--npmu-bg);
+}
+
+.card {
+	max-width: 420px;
+	margin: 0 auto;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }

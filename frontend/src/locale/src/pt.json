@@ -596,6 +596,141 @@
 	"npmplus-import.type.user": {
 		"defaultMessage": "Utilizador"
 	},
+	"npmultra.column.actions": {
+		"defaultMessage": "Ações"
+	},
+	"npmultra.column.host": {
+		"defaultMessage": "Host"
+	},
+	"npmultra.count-active": {
+		"defaultMessage": "{count} ativo(s)"
+	},
+	"npmultra.done": {
+		"defaultMessage": "Concluído"
+	},
+	"npmultra.enabled": {
+		"defaultMessage": "Ativado"
+	},
+	"npmultra.expires-in": {
+		"defaultMessage": "Expira em {days} d"
+	},
+	"npmultra.filter-hosts": {
+		"defaultMessage": "Filtrar hosts…"
+	},
+	"npmultra.login.subtitle": {
+		"defaultMessage": "Inicie sessão para gerir os seus proxy hosts"
+	},
+	"npmultra.mcp-server": {
+		"defaultMessage": "Servidor MCP"
+	},
+	"npmultra.mcp.access-tokens": {
+		"defaultMessage": "Tokens de acesso"
+	},
+	"npmultra.mcp.add-to-client": {
+		"defaultMessage": "Adicionar ao seu cliente"
+	},
+	"npmultra.mcp.addresses": {
+		"defaultMessage": "{count, plural, one {# endereço} other {# endereços}}"
+	},
+	"npmultra.mcp.advanced": {
+		"defaultMessage": "Endereços e destinos permitidos"
+	},
+	"npmultra.mcp.auth": {
+		"defaultMessage": "Autenticação"
+	},
+	"npmultra.mcp.bearer": {
+		"defaultMessage": "Token Bearer"
+	},
+	"npmultra.mcp.clients": {
+		"defaultMessage": "Clientes"
+	},
+	"npmultra.mcp.connected-clients": {
+		"defaultMessage": "Clientes ligados"
+	},
+	"npmultra.mcp.connection": {
+		"defaultMessage": "Ligação"
+	},
+	"npmultra.mcp.create-token": {
+		"defaultMessage": "Criar token"
+	},
+	"npmultra.mcp.exposed": {
+		"defaultMessage": "{count} expostos"
+	},
+	"npmultra.mcp.exposure": {
+		"defaultMessage": "Exposição"
+	},
+	"npmultra.mcp.last-call": {
+		"defaultMessage": "Última chamada"
+	},
+	"npmultra.mcp.local-only": {
+		"defaultMessage": "Apenas esta máquina"
+	},
+	"npmultra.mcp.manage-tokens": {
+		"defaultMessage": "Gerir tokens"
+	},
+	"npmultra.mcp.read": {
+		"defaultMessage": "Leitura"
+	},
+	"npmultra.mcp.read-only": {
+		"defaultMessage": "Só leitura"
+	},
+	"npmultra.mcp.read-write": {
+		"defaultMessage": "Leitura e escrita"
+	},
+	"npmultra.mcp.running": {
+		"defaultMessage": "Em execução"
+	},
+	"npmultra.mcp.snippet-help": {
+		"defaultMessage": "Substitua {token} por um token de acesso criado aqui. Execute o comando no terminal e depois /mcp no Claude Code para verificar a ligação."
+	},
+	"npmultra.mcp.stopped": {
+		"defaultMessage": "Parado"
+	},
+	"npmultra.mcp.token": {
+		"defaultMessage": "Token"
+	},
+	"npmultra.mcp.token-created": {
+		"defaultMessage": "Token criado"
+	},
+	"npmultra.mcp.token-of": {
+		"defaultMessage": "Token · {name}"
+	},
+	"npmultra.mcp.tool": {
+		"defaultMessage": "Ferramenta"
+	},
+	"npmultra.mcp.tools": {
+		"defaultMessage": "Ferramentas"
+	},
+	"npmultra.mcp.tools-help": {
+		"defaultMessage": "As ferramentas de escrita só são expostas a tokens com permissão de escrita, e nunca em modo só leitura. Um cliente só vê as ferramentas que o seu token permite."
+	},
+	"npmultra.mcp.transport": {
+		"defaultMessage": "Transporte"
+	},
+	"npmultra.mcp.view-tools": {
+		"defaultMessage": "Ver ferramentas"
+	},
+	"npmultra.mcp.write": {
+		"defaultMessage": "Escrita"
+	},
+	"npmultra.nav.manage": {
+		"defaultMessage": "Gestão"
+	},
+	"npmultra.nav.security": {
+		"defaultMessage": "Segurança"
+	},
+	"npmultra.new": {
+		"defaultMessage": "Novo"
+	},
+	"npmultra.no-events": {
+		"defaultMessage": "Ainda sem eventos"
+	},
+	"npmultra.no-hosts": {
+		"defaultMessage": "Nenhum proxy host"
+	},
+	"npmultra.overview": {
+		"defaultMessage": "Visão geral"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},

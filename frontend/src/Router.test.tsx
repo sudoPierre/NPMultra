@@ -10,17 +10,15 @@ vi.mock("src/context", () => ({ useAuthState: () => authState }));
 vi.mock("src/hooks", () => ({
 	useHealth: () => ({ data: { status: "OK", setup: true }, isLoading: false, isError: false }),
 }));
+vi.mock("src/npmultra", () => ({
+	Shell: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock("src/components", () => ({
-	Page: ({ children }: { children: ReactNode }) => children,
-	SiteContainer: ({ children }: { children: ReactNode }) => children,
-	SiteHeader: () => null,
-	SiteMenu: () => null,
-	SiteFooter: () => null,
 	LoadingPage: () => <div>Loading</div>,
 	Unhealthy: () => <div>Unhealthy</div>,
 	ErrorNotFound: () => <h1>Not found</h1>,
 }));
-vi.mock("src/pages/Dashboard", () => ({ default: () => <h1>Dashboard</h1> }));
+vi.mock("src/npmultra/pages/Dashboard", () => ({ default: () => <h1>Dashboard</h1> }));
 vi.mock("src/pages/Login", () => ({ default: () => <h1>Login</h1> }));
 vi.mock("src/pages/Nginx/ProxyHosts", () => ({ default: () => <h1>Proxy hosts</h1> }));
 

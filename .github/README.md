@@ -12,6 +12,8 @@ that follows its releases and adds:
   Let's Encrypt certificates, access lists and users are carried over, with a backup and a full
   rollback on failure.
 
+The web UI has its own look (dark theme, sidebar, dashboard, MCP Server page), drawn in Figma.
+
 Everything else is Nginx Proxy Manager: nginx configuration, Docker image layout, API.
 
 ## Documentation

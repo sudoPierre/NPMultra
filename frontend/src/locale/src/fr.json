@@ -752,6 +752,141 @@
 	"npmplus-import.type.user": {
 		"defaultMessage": "Utilisateur"
 	},
+	"npmultra.column.actions": {
+		"defaultMessage": "Actions"
+	},
+	"npmultra.column.host": {
+		"defaultMessage": "Hôte"
+	},
+	"npmultra.count-active": {
+		"defaultMessage": "{count} actif(s)"
+	},
+	"npmultra.done": {
+		"defaultMessage": "Terminé"
+	},
+	"npmultra.enabled": {
+		"defaultMessage": "Activé"
+	},
+	"npmultra.expires-in": {
+		"defaultMessage": "Expire dans {days} j"
+	},
+	"npmultra.filter-hosts": {
+		"defaultMessage": "Filtrer les hôtes…"
+	},
+	"npmultra.login.subtitle": {
+		"defaultMessage": "Connectez-vous pour gérer vos proxy hosts"
+	},
+	"npmultra.mcp-server": {
+		"defaultMessage": "Serveur MCP"
+	},
+	"npmultra.mcp.access-tokens": {
+		"defaultMessage": "Jetons d'accès"
+	},
+	"npmultra.mcp.add-to-client": {
+		"defaultMessage": "Ajouter à votre client"
+	},
+	"npmultra.mcp.addresses": {
+		"defaultMessage": "{count, plural, one {# adresse} other {# adresses}}"
+	},
+	"npmultra.mcp.advanced": {
+		"defaultMessage": "Adresses et cibles autorisées"
+	},
+	"npmultra.mcp.auth": {
+		"defaultMessage": "Authentification"
+	},
+	"npmultra.mcp.bearer": {
+		"defaultMessage": "Jeton Bearer"
+	},
+	"npmultra.mcp.clients": {
+		"defaultMessage": "Clients"
+	},
+	"npmultra.mcp.connected-clients": {
+		"defaultMessage": "Clients connectés"
+	},
+	"npmultra.mcp.connection": {
+		"defaultMessage": "Connexion"
+	},
+	"npmultra.mcp.create-token": {
+		"defaultMessage": "Créer un jeton"
+	},
+	"npmultra.mcp.exposed": {
+		"defaultMessage": "{count} exposé(s)"
+	},
+	"npmultra.mcp.exposure": {
+		"defaultMessage": "Exposition"
+	},
+	"npmultra.mcp.last-call": {
+		"defaultMessage": "Dernier appel"
+	},
+	"npmultra.mcp.local-only": {
+		"defaultMessage": "Cette machine uniquement"
+	},
+	"npmultra.mcp.manage-tokens": {
+		"defaultMessage": "Gérer les jetons"
+	},
+	"npmultra.mcp.read": {
+		"defaultMessage": "Lecture"
+	},
+	"npmultra.mcp.read-only": {
+		"defaultMessage": "Lecture seule"
+	},
+	"npmultra.mcp.read-write": {
+		"defaultMessage": "Lecture et écriture"
+	},
+	"npmultra.mcp.running": {
+		"defaultMessage": "En marche"
+	},
+	"npmultra.mcp.snippet-help": {
+		"defaultMessage": "Remplacez {token} par un jeton d'accès créé ici. Lancez la commande dans votre terminal, puis /mcp dans Claude Code pour vérifier la connexion."
+	},
+	"npmultra.mcp.stopped": {
+		"defaultMessage": "Arrêté"
+	},
+	"npmultra.mcp.token": {
+		"defaultMessage": "Jeton"
+	},
+	"npmultra.mcp.token-created": {
+		"defaultMessage": "Jeton créé"
+	},
+	"npmultra.mcp.token-of": {
+		"defaultMessage": "Jeton · {name}"
+	},
+	"npmultra.mcp.tool": {
+		"defaultMessage": "Outil"
+	},
+	"npmultra.mcp.tools": {
+		"defaultMessage": "Outils"
+	},
+	"npmultra.mcp.tools-help": {
+		"defaultMessage": "Les outils d'écriture ne sont exposés qu'aux jetons autorisés à écrire, et jamais en lecture seule. Un client ne voit que les outils permis par son jeton."
+	},
+	"npmultra.mcp.transport": {
+		"defaultMessage": "Transport"
+	},
+	"npmultra.mcp.view-tools": {
+		"defaultMessage": "Voir les outils"
+	},
+	"npmultra.mcp.write": {
+		"defaultMessage": "Écriture"
+	},
+	"npmultra.nav.manage": {
+		"defaultMessage": "Gestion"
+	},
+	"npmultra.nav.security": {
+		"defaultMessage": "Sécurité"
+	},
+	"npmultra.new": {
+		"defaultMessage": "Nouveau"
+	},
+	"npmultra.no-events": {
+		"defaultMessage": "Aucun événement pour l'instant"
+	},
+	"npmultra.no-hosts": {
+		"defaultMessage": "Aucun proxy host"
+	},
+	"npmultra.overview": {
+		"defaultMessage": "Vue d'ensemble"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},

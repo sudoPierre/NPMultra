@@ -5,6 +5,7 @@ import { getLocale, isRTLLocale } from "src/locale";
 
 import "@tabler/core/dist/js/tabler.min.js";
 import "./App.css";
+import "./npmultra/theme.css";
 
 const renderApp = () => {
 	ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(

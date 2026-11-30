@@ -15,7 +15,7 @@ import type { AuditLog } from "src/api/backend";
 import { useLocaleState } from "src/context";
 import { formatDateTime, T } from "src/locale";
 
-const getEventValue = (event: AuditLog) => {
+export const getEventValue = (event: AuditLog) => {
 	switch (event.objectType) {
 		case "access-list":
 		case "user":

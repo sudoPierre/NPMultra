@@ -755,6 +755,141 @@
 	"npmplus-import.type.user": {
 		"defaultMessage": "Người dùng"
 	},
+	"npmultra.column.actions": {
+		"defaultMessage": "Hành động"
+	},
+	"npmultra.column.host": {
+		"defaultMessage": "Máy chủ"
+	},
+	"npmultra.count-active": {
+		"defaultMessage": "{count} đang hoạt động"
+	},
+	"npmultra.done": {
+		"defaultMessage": "Xong"
+	},
+	"npmultra.enabled": {
+		"defaultMessage": "Đã bật"
+	},
+	"npmultra.expires-in": {
+		"defaultMessage": "Hết hạn sau {days} ngày"
+	},
+	"npmultra.filter-hosts": {
+		"defaultMessage": "Lọc máy chủ…"
+	},
+	"npmultra.login.subtitle": {
+		"defaultMessage": "Đăng nhập để quản lý proxy host của bạn"
+	},
+	"npmultra.mcp-server": {
+		"defaultMessage": "Máy chủ MCP"
+	},
+	"npmultra.mcp.access-tokens": {
+		"defaultMessage": "Token truy cập"
+	},
+	"npmultra.mcp.add-to-client": {
+		"defaultMessage": "Thêm vào ứng dụng của bạn"
+	},
+	"npmultra.mcp.addresses": {
+		"defaultMessage": "{count} địa chỉ"
+	},
+	"npmultra.mcp.advanced": {
+		"defaultMessage": "Địa chỉ và đích được phép"
+	},
+	"npmultra.mcp.auth": {
+		"defaultMessage": "Xác thực"
+	},
+	"npmultra.mcp.bearer": {
+		"defaultMessage": "Token Bearer"
+	},
+	"npmultra.mcp.clients": {
+		"defaultMessage": "Ứng dụng"
+	},
+	"npmultra.mcp.connected-clients": {
+		"defaultMessage": "Ứng dụng đã kết nối"
+	},
+	"npmultra.mcp.connection": {
+		"defaultMessage": "Kết nối"
+	},
+	"npmultra.mcp.create-token": {
+		"defaultMessage": "Tạo token"
+	},
+	"npmultra.mcp.exposed": {
+		"defaultMessage": "{count} được mở"
+	},
+	"npmultra.mcp.exposure": {
+		"defaultMessage": "Phạm vi"
+	},
+	"npmultra.mcp.last-call": {
+		"defaultMessage": "Lần gọi cuối"
+	},
+	"npmultra.mcp.local-only": {
+		"defaultMessage": "Chỉ máy này"
+	},
+	"npmultra.mcp.manage-tokens": {
+		"defaultMessage": "Quản lý token"
+	},
+	"npmultra.mcp.read": {
+		"defaultMessage": "Đọc"
+	},
+	"npmultra.mcp.read-only": {
+		"defaultMessage": "Chỉ đọc"
+	},
+	"npmultra.mcp.read-write": {
+		"defaultMessage": "Đọc và ghi"
+	},
+	"npmultra.mcp.running": {
+		"defaultMessage": "Đang chạy"
+	},
+	"npmultra.mcp.snippet-help": {
+		"defaultMessage": "Thay {token} bằng token truy cập được tạo tại đây. Chạy lệnh trong terminal, sau đó gõ /mcp trong Claude Code để kiểm tra kết nối."
+	},
+	"npmultra.mcp.stopped": {
+		"defaultMessage": "Đã dừng"
+	},
+	"npmultra.mcp.token": {
+		"defaultMessage": "Mã thông báo"
+	},
+	"npmultra.mcp.token-created": {
+		"defaultMessage": "Đã tạo token"
+	},
+	"npmultra.mcp.token-of": {
+		"defaultMessage": "Mã thông báo · {name}"
+	},
+	"npmultra.mcp.tool": {
+		"defaultMessage": "Công cụ"
+	},
+	"npmultra.mcp.tools": {
+		"defaultMessage": "Công cụ"
+	},
+	"npmultra.mcp.tools-help": {
+		"defaultMessage": "Công cụ ghi chỉ hiển thị cho token được phép ghi, và không bao giờ ở chế độ chỉ đọc. Mỗi ứng dụng chỉ thấy các công cụ mà token của nó cho phép."
+	},
+	"npmultra.mcp.transport": {
+		"defaultMessage": "Giao thức"
+	},
+	"npmultra.mcp.view-tools": {
+		"defaultMessage": "Xem công cụ"
+	},
+	"npmultra.mcp.write": {
+		"defaultMessage": "Ghi"
+	},
+	"npmultra.nav.manage": {
+		"defaultMessage": "Quản lý"
+	},
+	"npmultra.nav.security": {
+		"defaultMessage": "Bảo mật"
+	},
+	"npmultra.new": {
+		"defaultMessage": "Mới"
+	},
+	"npmultra.no-events": {
+		"defaultMessage": "Chưa có sự kiện nào"
+	},
+	"npmultra.no-hosts": {
+		"defaultMessage": "Không có proxy host"
+	},
+	"npmultra.overview": {
+		"defaultMessage": "Tổng quan"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},

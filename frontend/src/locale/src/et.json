@@ -755,6 +755,141 @@
 	"npmplus-import.type.user": {
 		"defaultMessage": "Kasutaja"
 	},
+	"npmultra.column.actions": {
+		"defaultMessage": "Toimingud"
+	},
+	"npmultra.column.host": {
+		"defaultMessage": "Domeen"
+	},
+	"npmultra.count-active": {
+		"defaultMessage": "{count} aktiivset"
+	},
+	"npmultra.done": {
+		"defaultMessage": "Valmis"
+	},
+	"npmultra.enabled": {
+		"defaultMessage": "Lubatud"
+	},
+	"npmultra.expires-in": {
+		"defaultMessage": "Aegub {days} p pärast"
+	},
+	"npmultra.filter-hosts": {
+		"defaultMessage": "Filtreeri hoste…"
+	},
+	"npmultra.login.subtitle": {
+		"defaultMessage": "Logi sisse, et hallata oma proksihoste"
+	},
+	"npmultra.mcp-server": {
+		"defaultMessage": "MCP-server"
+	},
+	"npmultra.mcp.access-tokens": {
+		"defaultMessage": "Juurdepääsulubad"
+	},
+	"npmultra.mcp.add-to-client": {
+		"defaultMessage": "Lisa oma klienti"
+	},
+	"npmultra.mcp.addresses": {
+		"defaultMessage": "{count, plural, one {# aadress} other {# aadressi}}"
+	},
+	"npmultra.mcp.advanced": {
+		"defaultMessage": "Lubatud aadressid ja sihtmärgid"
+	},
+	"npmultra.mcp.auth": {
+		"defaultMessage": "Autentimine"
+	},
+	"npmultra.mcp.bearer": {
+		"defaultMessage": "Bearer-luba"
+	},
+	"npmultra.mcp.clients": {
+		"defaultMessage": "Kliendid"
+	},
+	"npmultra.mcp.connected-clients": {
+		"defaultMessage": "Ühendatud kliendid"
+	},
+	"npmultra.mcp.connection": {
+		"defaultMessage": "Ühendus"
+	},
+	"npmultra.mcp.create-token": {
+		"defaultMessage": "Loo luba"
+	},
+	"npmultra.mcp.exposed": {
+		"defaultMessage": "{count} avatud"
+	},
+	"npmultra.mcp.exposure": {
+		"defaultMessage": "Nähtavus"
+	},
+	"npmultra.mcp.last-call": {
+		"defaultMessage": "Viimane päring"
+	},
+	"npmultra.mcp.local-only": {
+		"defaultMessage": "Ainult see masin"
+	},
+	"npmultra.mcp.manage-tokens": {
+		"defaultMessage": "Halda lubasid"
+	},
+	"npmultra.mcp.read": {
+		"defaultMessage": "Lugemine"
+	},
+	"npmultra.mcp.read-only": {
+		"defaultMessage": "Ainult lugemine"
+	},
+	"npmultra.mcp.read-write": {
+		"defaultMessage": "Lugemine ja kirjutamine"
+	},
+	"npmultra.mcp.running": {
+		"defaultMessage": "Töötab"
+	},
+	"npmultra.mcp.snippet-help": {
+		"defaultMessage": "Asenda {token} siin loodud juurdepääsuloaga. Käivita käsk terminalis ja seejärel /mcp Claude Code'is, et ühendust kontrollida."
+	},
+	"npmultra.mcp.stopped": {
+		"defaultMessage": "Peatatud"
+	},
+	"npmultra.mcp.token": {
+		"defaultMessage": "Luba"
+	},
+	"npmultra.mcp.token-created": {
+		"defaultMessage": "Luba loodud"
+	},
+	"npmultra.mcp.token-of": {
+		"defaultMessage": "Luba · {name}"
+	},
+	"npmultra.mcp.tool": {
+		"defaultMessage": "Tööriist"
+	},
+	"npmultra.mcp.tools": {
+		"defaultMessage": "Tööriistad"
+	},
+	"npmultra.mcp.tools-help": {
+		"defaultMessage": "Kirjutustööriistad on nähtavad ainult kirjutusõigusega lubadele ja mitte kunagi kirjutuskaitstud režiimis. Klient näeb ainult oma loa lubatud tööriistu."
+	},
+	"npmultra.mcp.transport": {
+		"defaultMessage": "Ühendusviis"
+	},
+	"npmultra.mcp.view-tools": {
+		"defaultMessage": "Vaata tööriistu"
+	},
+	"npmultra.mcp.write": {
+		"defaultMessage": "Kirjutamine"
+	},
+	"npmultra.nav.manage": {
+		"defaultMessage": "Haldus"
+	},
+	"npmultra.nav.security": {
+		"defaultMessage": "Turvalisus"
+	},
+	"npmultra.new": {
+		"defaultMessage": "Uus"
+	},
+	"npmultra.no-events": {
+		"defaultMessage": "Sündmusi veel pole"
+	},
+	"npmultra.no-hosts": {
+		"defaultMessage": "Proksihoste pole"
+	},
+	"npmultra.overview": {
+		"defaultMessage": "Ülevaade"
+	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
 	},

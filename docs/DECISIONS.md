@@ -127,11 +127,11 @@ Where a choice was debatable, the safest option was taken. Each entry gives the 
 
 ## The NPMultra name and following upstream
 
-- **D40. "NPMultra" is the repository's name, not the code's.** The GitHub repository, its
-  description and its front page carry the name; the UI, the Docker image, the `package.json` files
-  and upstream's `README.md` keep theirs. Renaming inside the code would make every NPM update
-  conflict, and following upstream is a requirement. The front page is `.github/README.md`, which
-  GitHub shows before the root `README.md` and which upstream does not have.
+- **D40. "NPMultra" is the repository's name and the UI's, not the code's.** The GitHub repository,
+  its description, its front page and, since the redesign (D43), the web UI carry the name. The Docker
+  image, the `package.json` files and upstream's `README.md` keep theirs: renaming them would make
+  every NPM update conflict. The front page is `.github/README.md`, which GitHub shows before the root
+  `README.md` and which upstream does not have.
 - **D41. Updates by merging published releases,** on an `upstream-sync/<version>` branch checked by
   `scripts/update-from-upstream`, then a PR to `develop` with a rollback tag. No rebase: the history of
   `develop` is published, and a merge records each release.
@@ -140,3 +140,27 @@ Where a choice was debatable, the safest option was taken. Each entry gives the 
   upstream directly. NPM release tags are kept (they are the update references), and so is
   `pre-mcp-20261129`. The `stale` workflow inherited from upstream is disabled on the fork from GitHub,
   without changing the file, to avoid a conflict.
+
+## Redesign (Figma "NPMultra")
+
+- **D43. The redesign lives in `frontend/src/npmultra/`, not in upstream's components.** The theme is a
+  stylesheet that overrides Tabler's variables and a few component styles (`theme.css`), so upstream's
+  pages (lists, modals, forms) take the new look unchanged. The sidebar shell, the dashboard, the MCP
+  Server page and the token modal are new files. Upstream files touched: `Router.tsx` (shell and two
+  routes), `main.tsx` (one import), the login page (logo block), `EventFormatter.tsx` (one `export`)
+  and the fork's Settings layout (`#mcp` opens its tab). Upstream's header, menu and footer are no
+  longer rendered but stay in the tree, so their updates still merge cleanly.
+- **D44. Only real data is shown.** The design has "Calls · 24h", a per-client view and per-tool
+  switches; the backend tracks none of these. The dashboard shows the time of the last MCP call
+  instead (the latest `last_used_on` among MCP tokens), "clients" are active tokens with the `mcp`
+  scope, and the tool list shows which tools are exposed (write tools disappear in read-only mode)
+  without switches that would do nothing. The rest of the design (per-section pages such as Users or
+  Audit Logs) gets the theme but keeps upstream's layout.
+- **D45. No web font is downloaded.** Inter and Roboto Mono are listed first in the font stacks and
+  used when installed; otherwise the system font applies. Loading them from Google Fonts would make
+  every admin page call a third party, and bundling them would add files and a dependency.
+- **D46. A light theme is kept.** The design is dark only; the sun button already switched themes
+  upstream, so the light theme uses the same warm palette, inverted, rather than removing the choice.
+- **D47. Claude Desktop goes through `mcp-remote`.** Claude Desktop's config only starts local
+  servers; the generated snippet runs `npx mcp-remote <url>` with the token in an environment variable
+  (`--allow-http` when the page is served over HTTP).

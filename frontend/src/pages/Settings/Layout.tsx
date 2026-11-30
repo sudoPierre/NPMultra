@@ -14,7 +14,11 @@ const tabs = [
 export default function Layout() {
 	// Taken from https://preview.tabler.io/settings.html
 	// Refer to that when updating this content
-	const [tab, setTab] = useState(tabs[0].id);
+	// "/settings#mcp" opens a given tab
+	const [tab, setTab] = useState(() => {
+		const hash = window.location.hash.slice(1);
+		return tabs.some((t) => t.id === hash) ? hash : tabs[0].id;
+	});
 	const Current = (tabs.find((t) => t.id === tab) || tabs[0]).Component;
 
 	return (

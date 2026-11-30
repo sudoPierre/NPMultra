@@ -1,0 +1,420 @@
+/*
+ * NPMultra theme. Overrides Tabler's variables and a few component styles so the upstream pages
+ * take the NPMultra look without being edited (see docs/UPSTREAM.md). The "html" prefix makes these
+ * rules win over Tabler's, which is loaded after this file.
+ */
+
+html {
+	--npmu-accent: #c2561f;
+	--npmu-accent-border: #96401a;
+	--npmu-accent-edge: #e07c45;
+	--npmu-accent-text: #fb923c;
+	--npmu-gradient: linear-gradient(90deg, #fb923c 0%, #f43f5e 50%, #c084fc 100%);
+	--npmu-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--npmu-radius: 12px;
+
+	/* Light theme: the same warm greys, inverted */
+	--npmu-bg: #f7f4f5;
+	--npmu-sidebar-from: #ffffff;
+	--npmu-sidebar-to: #f3eff1;
+	--npmu-sidebar-border: #e6dfe2;
+	--npmu-surface: #ffffff;
+	--npmu-surface-2: #faf7f8;
+	--npmu-border: #e6dfe2;
+	--npmu-row-border: #efe9ec;
+	--npmu-tile: #f6f2f4;
+	--npmu-tile-border: #e2dadf;
+	--npmu-tile-edge: #d6ccd1;
+	--npmu-tile-highlight: rgba(255, 255, 255, 0.8);
+	--npmu-input: #ffffff;
+	--npmu-code: #f6f2f4;
+	--npmu-text: #1a1618;
+	--npmu-text-2: #5b5056;
+	--npmu-muted: #857980;
+	--npmu-label: #8a8085;
+	--npmu-nav-text: #2a2427;
+	--npmu-icon-filter: invert(0.75);
+	--npmu-shadow: 0 3px 3px rgba(40, 20, 30, 0.12);
+
+	--tblr-font-sans-serif: Inter, "Inter Var", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--tblr-primary: var(--npmu-accent);
+	--tblr-primary-rgb: 194, 86, 31;
+	--tblr-primary-fg: #ffffff;
+	--tblr-primary-darken: #a9491a;
+	--tblr-primary-lt: rgba(194, 86, 31, 0.1);
+	--tblr-link-color: var(--npmu-accent);
+	--tblr-link-color-rgb: 194, 86, 31;
+	--tblr-link-hover-color: var(--npmu-accent-border);
+	--tblr-border-radius: 8px;
+	--tblr-border-radius-lg: var(--npmu-radius);
+	--tblr-body-bg: var(--npmu-bg);
+	--tblr-bg-surface: var(--npmu-surface);
+	--tblr-bg-surface-secondary: var(--npmu-surface-2);
+	--tblr-bg-surface-tertiary: var(--npmu-tile);
+	--tblr-bg-forms: var(--npmu-input);
+	--tblr-border-color: var(--npmu-border);
+	--tblr-border-color-translucent: var(--npmu-border);
+	--tblr-body-color: var(--npmu-text);
+	--tblr-secondary: var(--npmu-text-2);
+	--tblr-secondary-color: var(--npmu-text-2);
+	--tblr-muted: var(--npmu-muted);
+	--tblr-code-bg: var(--npmu-code);
+	--tblr-active-bg: var(--npmu-tile);
+	--tblr-hover-bg: var(--npmu-tile);
+}
+
+html[data-bs-theme="dark"] {
+	--npmu-bg: #0d0a0c;
+	--npmu-sidebar-from: #1a1618;
+	--npmu-sidebar-to: #110e10;
+	--npmu-sidebar-border: #262123;
+	--npmu-surface: #151113;
+	--npmu-surface-2: #181316;
+	--npmu-border: #272024;
+	--npmu-row-border: #1f191c;
+	--npmu-tile: #221d20;
+	--npmu-tile-border: #2f282c;
+	--npmu-tile-edge: #3e363a;
+	--npmu-tile-highlight: rgba(255, 255, 255, 0.07);
+	--npmu-input: #110d0f;
+	--npmu-code: #0f0b0d;
+	--npmu-text: #f7f4f5;
+	--npmu-text-2: #b3a8ad;
+	--npmu-muted: #7c7076;
+	--npmu-label: #8a8085;
+	--npmu-nav-text: #e9e1e5;
+	--npmu-icon-filter: none;
+	--npmu-shadow: 0 3px 3px rgba(0, 0, 0, 0.5);
+
+	--tblr-body-bg: var(--npmu-bg);
+	--tblr-bg-surface: var(--npmu-surface);
+	--tblr-bg-surface-secondary: var(--npmu-surface-2);
+	--tblr-bg-surface-tertiary: var(--npmu-tile);
+	--tblr-bg-forms: var(--npmu-input);
+	--tblr-border-color: var(--npmu-border);
+	--tblr-border-color-translucent: var(--npmu-border);
+	--tblr-body-color: var(--npmu-text);
+	--tblr-secondary: var(--npmu-text-2);
+	--tblr-secondary-color: var(--npmu-text-2);
+	--tblr-muted: var(--npmu-muted);
+	--tblr-code-bg: var(--npmu-code);
+	--tblr-active-bg: var(--npmu-tile);
+	--tblr-hover-bg: var(--npmu-tile);
+	--tblr-dark-mode-border-color: var(--npmu-border);
+}
+
+html body {
+	background: var(--npmu-bg);
+	color: var(--npmu-text);
+	font-family: var(--tblr-font-sans-serif);
+}
+
+/* Cards and tables */
+html .card {
+	--tblr-card-bg: var(--npmu-surface);
+	--tblr-card-border-color: var(--npmu-border);
+	--tblr-card-border-radius: var(--npmu-radius);
+	--tblr-card-inner-border-radius: calc(var(--npmu-radius) - 1px);
+	--tblr-card-cap-bg: transparent;
+	box-shadow: none;
+}
+html .card-status-top {
+	display: none;
+}
+html .card-header h2,
+html .card-header .h2 {
+	font-size: 20px;
+	font-weight: 600;
+}
+html .table {
+	--tblr-table-bg: transparent;
+	--tblr-table-border-color: var(--npmu-row-border);
+	color: var(--npmu-text);
+}
+html .table thead th {
+	background: var(--npmu-surface-2);
+	color: var(--npmu-text-2);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: normal;
+	text-transform: none;
+}
+html .table > :not(caption) > * > * {
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+html .domain-name,
+html code {
+	font-family: var(--npmu-mono);
+}
+
+/* Buttons: accent for primary actions, tiles for the rest */
+html .btn {
+	--tblr-btn-border-radius: 8px;
+	font-weight: 600;
+}
+html .btn-primary,
+html .btn-lime,
+html .btn-yellow,
+html .btn-blue,
+html .btn-azure,
+html .btn-teal,
+html .btn-cyan,
+html .btn-green,
+html .btn-orange,
+html .btn.bg-teal,
+html .btn.bg-lime,
+html .btn.bg-orange {
+	--tblr-btn-color: #ffffff;
+	--tblr-btn-bg: var(--npmu-accent);
+	--tblr-btn-border-color: var(--npmu-accent-border);
+	--tblr-btn-hover-color: #ffffff;
+	--tblr-btn-hover-bg: #cf6127;
+	--tblr-btn-hover-border-color: var(--npmu-accent-border);
+	--tblr-btn-active-bg: var(--npmu-accent-border);
+	--tblr-btn-disabled-bg: var(--npmu-accent);
+	--tblr-btn-disabled-border-color: var(--npmu-accent-border);
+	background: var(--tblr-btn-bg) !important;
+	color: #ffffff;
+	box-shadow:
+		0 3px 3px rgba(0, 0, 0, 0.5),
+		0 2px 0 var(--npmu-accent-edge),
+		inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+html .btn-primary:hover,
+html .btn-lime:hover,
+html .btn-yellow:hover,
+html .btn-blue:hover,
+html .btn-azure:hover,
+html .btn-teal:hover,
+html .btn-orange:hover {
+	background: var(--tblr-btn-hover-bg) !important;
+}
+html .btn:not([class*="btn-"]),
+html .btn-secondary,
+html .btn-light,
+html .btn-outline-secondary {
+	--tblr-btn-bg: var(--npmu-tile);
+	--tblr-btn-border-color: var(--npmu-tile-border);
+	--tblr-btn-color: var(--npmu-text);
+	--tblr-btn-hover-bg: var(--npmu-tile-border);
+	--tblr-btn-hover-border-color: var(--npmu-tile-edge);
+	--tblr-btn-hover-color: var(--npmu-text);
+	box-shadow:
+		var(--npmu-shadow),
+		0 2px 0 var(--npmu-tile-edge),
+		inset 0 1px 0 var(--npmu-tile-highlight);
+}
+html .btn-red,
+html .btn-danger {
+	box-shadow:
+		0 3px 3px rgba(0, 0, 0, 0.5),
+		0 2px 0 #f87171,
+		inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+html .btn-action,
+html .btn-ghost-secondary {
+	background: var(--npmu-tile);
+	border: 1px solid var(--npmu-tile-border);
+	border-radius: 8px;
+}
+
+/* Forms */
+html .form-control,
+html .form-select,
+html .input-group-text,
+html .react-select-container .react-select__control {
+	background-color: var(--npmu-input);
+	border-color: var(--npmu-border);
+	border-radius: 8px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+html .input-group-flat .input-group-text {
+	box-shadow: none;
+}
+html body .form-control:focus,
+html body .form-select:focus {
+	border-color: var(--npmu-accent);
+	box-shadow: 0 0 0 3px rgba(194, 86, 31, 0.2);
+}
+html .form-check-input:checked {
+	background-color: var(--npmu-accent);
+	border-color: var(--npmu-accent-border);
+}
+html .form-label {
+	font-weight: 500;
+}
+
+/* Tabs, badges, dropdowns */
+html .nav-tabs {
+	--tblr-nav-tabs-link-active-color: var(--npmu-text);
+	--tblr-nav-tabs-link-active-border-color: var(--npmu-accent);
+}
+html .nav-tabs .nav-link.active {
+	box-shadow: inset 0 -2px 0 var(--npmu-accent);
+}
+html .badge {
+	border-radius: 999px;
+	font-weight: 600;
+}
+html .dropdown-menu {
+	--tblr-dropdown-bg: var(--npmu-surface);
+	--tblr-dropdown-border-color: var(--npmu-border);
+	--tblr-dropdown-link-hover-bg: var(--npmu-tile);
+	--tblr-dropdown-link-active-bg: var(--npmu-tile);
+	--tblr-dropdown-link-active-color: var(--npmu-text);
+	border-radius: 10px;
+	padding: 4px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+html .dropdown-item {
+	border-radius: 6px;
+}
+
+/* Modals */
+html .modal-content {
+	--tblr-modal-bg: var(--npmu-surface);
+	--tblr-modal-border-color: var(--npmu-border);
+	--tblr-modal-border-radius: 14px;
+	--tblr-modal-header-border-color: var(--npmu-border);
+	--tblr-modal-footer-border-color: var(--npmu-border);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+html .modal-title {
+	font-weight: 600;
+}
+
+/* Page header used by NPMultra pages */
+.npmu-page-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+.npmu-page-header h1 {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 600;
+}
+.npmu-section-label {
+	color: var(--npmu-label);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 1.54px;
+	text-transform: uppercase;
+}
+.npmu-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.npmu-badge-orange {
+	background: rgba(251, 146, 60, 0.14);
+	color: #ea7c2c;
+}
+html[data-bs-theme="dark"] .npmu-badge-orange {
+	color: #fdba74;
+}
+.npmu-badge-yellow {
+	background: rgba(250, 204, 21, 0.14);
+	color: #b58900;
+}
+html[data-bs-theme="dark"] .npmu-badge-yellow {
+	color: #facc15;
+}
+.npmu-badge-green {
+	background: rgba(34, 197, 94, 0.14);
+	color: #16a34a;
+}
+html[data-bs-theme="dark"] .npmu-badge-green {
+	color: #4ade80;
+}
+.npmu-badge-grey {
+	background: var(--npmu-tile);
+	color: var(--npmu-text-2);
+}
+.npmu-dot {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #22c55e;
+}
+.npmu-dot-off {
+	background: var(--npmu-muted);
+}
+.npmu-dot-warn {
+	background: #facc15;
+}
+.npmu-mono {
+	font-family: var(--npmu-mono);
+	font-size: 12.5px;
+}
+.npmu-code {
+	background: var(--npmu-code);
+	border: 1px solid var(--npmu-border);
+	border-radius: 10px;
+	padding: 12px 14px;
+	font-family: var(--npmu-mono);
+	font-size: 12.5px;
+	white-space: pre-wrap;
+	word-break: break-all;
+	color: var(--npmu-text);
+}
+.npmu-tile-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 9px;
+	background: var(--npmu-tile);
+	border: 1px solid var(--npmu-tile-border);
+	box-shadow:
+		var(--npmu-shadow),
+		0 2px 0 var(--npmu-tile-edge),
+		inset 0 1px 0 var(--npmu-tile-highlight);
+}
+.npmu-tile-icon img {
+	filter: var(--npmu-icon-filter);
+}
+.npmu-tile-icon.npmu-active {
+	background: var(--npmu-accent);
+	border-color: var(--npmu-accent-border);
+	box-shadow:
+		0 3px 3px rgba(0, 0, 0, 0.5),
+		0 2px 0 var(--npmu-accent-edge),
+		inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.npmu-tile-icon.npmu-active img {
+	filter: brightness(0) invert(1);
+}
+
+/* Modal tabs: an underline, as in the design, instead of framed tabs */
+html .modal .card-header,
+html .modal .nav-tabs {
+	background: transparent;
+}
+html .nav-tabs .nav-link {
+	border: 0;
+	background: transparent;
+	color: var(--npmu-text-2);
+}
+html .nav-tabs .nav-link:hover {
+	color: var(--npmu-text);
+}
+html .nav-tabs .nav-link.active {
+	background: transparent;
+	color: var(--npmu-text);
+}
+
+html body .btn:focus-visible {
+	box-shadow: 0 0 0 3px rgba(194, 86, 31, 0.35);
+}

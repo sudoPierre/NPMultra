@@ -37,6 +37,7 @@ The conflicts always fall in the same files:
 | `backend/routes/main.js` | routes added at the same place | keep both sides |
 | `backend/lib/config.js` | `NPM_KEYS_FILE` (tests) | keep NPMultra's line |
 | `backend/lib/access.js` | API token branch in `load()` and `can()` | keep both; check that any new upstream permission also goes through `hasApiScope` |
+| `frontend/src/Router.tsx`, `frontend/src/main.tsx`, `frontend/src/pages/Login/index.tsx` | NPMultra shell, theme import and login logo (D43) | keep NPMultra's layout; add any new upstream route inside `<Shell>` and, if it needs a menu entry, in `src/npmultra/Sidebar.tsx` |
 | `backend/internal/nginx.js`, `backend/internal/access-list.js`, `backend/lib/nginx-values.js` | preloaded access lists and kept htpasswd hashes (NPMplus import) | keep both; the import tests check the result |
 
 ## Procedure
@@ -74,7 +75,10 @@ git push --force-with-lease origin pre-sync-<release>:develop
 
 ## Rules that keep it simple
 
-- Put NPMultra code in **new files** rather than in upstream's.
+- Put NPMultra code in **new files** rather than in upstream's. UI code goes in `frontend/src/npmultra/`,
+  and styling changes go in `theme.css` rather than in upstream components.
+- After an update, open the UI: a new upstream page or style may need a rule in `theme.css`, and a new
+  menu entry in upstream's `SiteMenu.tsx` must be added to the NPMultra sidebar.
 - Do not reformat or reorganise upstream files.
 - Never edit an existing migration; date new ones after upstream's latest.
 - Update dependencies through upstream (Dependabot), not in the fork.
