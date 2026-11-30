@@ -2,10 +2,12 @@ import cn from "classnames";
 import { useState } from "react";
 import { T } from "src/locale";
 import DefaultSite from "./DefaultSite";
+import Mcp from "./Mcp";
 import NpmplusImport from "./NpmplusImport";
 
 const tabs = [
 	{ id: "default-site", label: "settings.default-site", Component: DefaultSite },
+	{ id: "mcp", label: "settings.mcp", Component: Mcp },
 	{ id: "npmplus-import", label: "npmplus-import.title", Component: NpmplusImport },
 ];
 

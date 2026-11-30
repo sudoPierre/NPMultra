@@ -1,7 +1,48 @@
 import fs from "node:fs";
 import errs from "../lib/error.js";
+import {
+	isValidAllowedHost,
+	isValidForwardEntry,
+	mcpEnvironment,
+	setStoredMcpSettings,
+} from "../lib/mcp/config.js";
 import settingModel from "../models/setting.js";
+import internalAuditLog from "./audit-log.js";
 import internalNginx from "./nginx.js";
+
+const VALUES = {
+	"default-site": ["congratulations", "404", "444", "redirect", "html"],
+	mcp: ["enabled", "disabled"],
+};
+
+/**
+ * The "mcp" setting, checked and with every meta key set: it decides who can reach the MCP server
+ * and where it may point hosts, so nothing unchecked is stored
+ *
+ * @param   {Object} data
+ * @param   {Object} current
+ * @returns {Object}
+ */
+const normaliseMcp = (data, current) => {
+	const meta = { ...(current.meta || {}), ...(data.meta || {}) };
+	const hosts = [...new Set((meta.allowed_hosts || []).map((h) => String(h).trim().toLowerCase()).filter(Boolean))];
+	const targets = [
+		...new Set((meta.forward_allowlist || []).map((e) => String(e).trim().toLowerCase()).filter(Boolean)),
+	];
+	const badHost = hosts.find((h) => !isValidAllowedHost(h));
+	if (badHost) {
+		throw new errs.ValidationError(`Not a host name or IP address: ${badHost.slice(0, 100)}`);
+	}
+	const badTarget = targets.find((e) => !isValidForwardEntry(e));
+	if (badTarget) {
+		throw new errs.ValidationError(`Not an IP, CIDR range, host name or *.domain: ${badTarget.slice(0, 100)}`);
+	}
+	return {
+		id: data.id,
+		value: data.value || current.value,
+		meta: { read_only: meta.read_only === true, allowed_hosts: hosts, forward_allowlist: targets },
+	};
+};
 
 const internalSetting = {
 	/**
@@ -24,14 +65,31 @@ const internalSetting = {
 					);
 				}
 
-				return settingModel.query().where({ id: data.id }).patch(data);
+				if (typeof data.value !== "undefined" && !(VALUES[data.id] || []).includes(data.value)) {
+					throw new errs.ValidationError(`Invalid value for ${data.id}`);
+				}
+				let patch = data;
+				if (data.id === "mcp") {
+					const { environment, ...currentMeta } = row.meta || {};
+					patch = normaliseMcp(data, { ...row, meta: currentMeta });
+				}
+				return settingModel.query().where({ id: data.id }).patch(patch);
 			})
 			.then(() => {
 				return internalSetting.get(access, {
 					id: data.id,
 				});
 			})
-			.then((row) => {
+			.then(async (row) => {
+				if (row.id === "mcp") {
+					setStoredMcpSettings(row);
+					await internalAuditLog.add(access, {
+						action: "updated",
+						object_type: "setting",
+						object_id: 0,
+						meta: { id: row.id, value: row.value, ...row.meta, environment: undefined },
+					});
+				}
 				if (row.id === "default-site") {
 					// write the html if we need to
 					if (row.value === "html") {
@@ -85,6 +143,10 @@ const internalSetting = {
 				return settingModel.query().where("id", data.id).first();
 			})
 			.then((row) => {
+				if (row?.id === "mcp") {
+					// What the environment fixes, so the UI can show it read only
+					return { ...row, meta: { ...row.meta, environment: mcpEnvironment() } };
+				}
 				if (row) {
 					return row;
 				}

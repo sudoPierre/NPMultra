@@ -6,6 +6,7 @@ import {
 	IconFileImport,
 	IconKey,
 	IconLock,
+	IconSettings,
 	IconShield,
 	IconUser,
 } from "@tabler/icons-react";
@@ -28,6 +29,8 @@ const getEventValue = (event: AuditLog) => {
 			return event.meta?.incomingPort || "N/A";
 		case "certificate":
 			return event.meta?.domainNames?.join(", ") || event.meta?.niceName || "N/A";
+		case "setting":
+			return `${event.meta?.id}: ${event.meta?.value}`;
 		case "npmplus-import":
 			return `${event.meta?.imported ?? 0} / ${(event.meta?.imported ?? 0) + (event.meta?.skipped ?? 0)}`;
 		default:
@@ -78,6 +81,9 @@ const getIcon = (row: AuditLog) => {
 			break;
 		case "npmplus-import":
 			ico = <IconFileImport size={16} className={c} />;
+			break;
+		case "setting":
+			ico = <IconSettings size={16} className={c} />;
 			break;
 	}
 
