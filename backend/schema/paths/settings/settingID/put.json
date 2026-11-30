@@ -14,7 +14,7 @@
 			"schema": {
 				"type": "string",
 				"minLength": 1,
-				"enum": ["default-site"]
+				"enum": ["default-site", "mcp"]
 			},
 			"required": true,
 			"description": "Setting ID",
@@ -34,7 +34,7 @@
 						"value": {
 							"type": "string",
 							"minLength": 1,
-							"enum": ["congratulations", "404", "444", "redirect", "html"],
+							"enum": ["congratulations", "404", "444", "redirect", "html", "enabled", "disabled"],
 							"example": "html"
 						},
 						"meta": {
@@ -46,6 +46,30 @@
 								},
 								"html": {
 									"type": "string"
+								},
+								"read_only": {
+									"type": "boolean",
+									"description": "mcp: no write tool"
+								},
+								"allowed_hosts": {
+									"type": "array",
+									"description": "mcp: Host header values the endpoint answers to",
+									"maxItems": 50,
+									"items": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 255
+									}
+								},
+								"forward_allowlist": {
+									"type": "array",
+									"description": "mcp: targets MCP clients may point hosts at (IP, CIDR, host name, *.domain)",
+									"maxItems": 100,
+									"items": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 255
+									}
 								}
 							},
 							"example": {

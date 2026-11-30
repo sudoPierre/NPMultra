@@ -932,6 +932,66 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirecionar"
 	},
+	"settings.mcp": {
+		"defaultMessage": "Servidor MCP"
+	},
+	"settings.mcp.allowed-hosts": {
+		"defaultMessage": "Endereços em que o servidor responde"
+	},
+	"settings.mcp.allowed-hosts.help": {
+		"defaultMessage": "Um por linha: o nome do host ou o endereço IP que os clientes usam para acessar esta página, sem porta. Vazio: somente localhost."
+	},
+	"settings.mcp.connect": {
+		"defaultMessage": "Conectar um cliente"
+	},
+	"settings.mcp.connect.access": {
+		"defaultMessage": "Acesso"
+	},
+	"settings.mcp.connect.access.read": {
+		"defaultMessage": "Somente leitura"
+	},
+	"settings.mcp.connect.access.write": {
+		"defaultMessage": "Leitura, e gerenciamento de proxy hosts, redirecionamentos e certificados"
+	},
+	"settings.mcp.connect.claude-code": {
+		"defaultMessage": "Comando para o Claude Code"
+	},
+	"settings.mcp.connect.create": {
+		"defaultMessage": "Criar token"
+	},
+	"settings.mcp.connect.description": {
+		"defaultMessage": "Cria um token de API com o escopo mcp para sua conta e mostra a configuração para colar. Um cliente nunca tem mais direitos do que você."
+	},
+	"settings.mcp.connect.disabled": {
+		"defaultMessage": "Ative o servidor MCP e salve para conectar um cliente."
+	},
+	"settings.mcp.connect.json": {
+		"defaultMessage": "Configuração para outros clientes (JSON)"
+	},
+	"settings.mcp.description": {
+		"defaultMessage": "Permite que agentes de IA (Claude Code e outros) gerenciem seus hosts pelo Model Context Protocol, com um token de API. Desativado por padrão."
+	},
+	"settings.mcp.enabled": {
+		"defaultMessage": "Ativar o servidor MCP"
+	},
+	"settings.mcp.environment": {
+		"defaultMessage": "Definido pela variável de ambiente {name}"
+	},
+	"settings.mcp.forward-allowlist": {
+		"defaultMessage": "Destinos para onde os clientes MCP podem apontar hosts"
+	},
+	"settings.mcp.forward-allowlist.help": {
+		"defaultMessage": "Um por linha: IP, faixa CIDR (192.168.1.0/24), nome do host ou *.domínio. Vazio: os clientes não podem criar nem redirecionar hosts. Endereços de loopback e link-local são sempre recusados."
+	},
+	"settings.mcp.host-warning": {
+		"defaultMessage": "Esta página está aberta em {host}, que não está na lista acima: um cliente que use este endereço será recusado."
+	},
+	"settings.mcp.read-only": {
+		"defaultMessage": "Somente leitura: nenhuma ferramenta pode criar ou alterar nada"
+	},
+	"settings.mcp.url": {
+		"defaultMessage": "URL do servidor"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Para começar, crie sua conta de administrador."
 	},

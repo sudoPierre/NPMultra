@@ -111,3 +111,18 @@ la justification.
 - **D36. `express-fileupload` sans limite** (comportement upstream existant) : l'import refuse au-delà
   de 100 Mo, mais le corps est déjà en mémoire. Non modifié ici pour ne pas changer les autres envois ;
   signalé comme point ouvert.
+
+## Réglages MCP dans l'interface
+
+- **D37. L'environnement l'emporte sur l'interface.** Chaque réglage (activation, lecture seule,
+  adresses, cibles) vient de sa variable si elle est définie, sinon du réglage `mcp` enregistré, sinon
+  de la valeur sûre par défaut (désactivé, aucune cible). Un administrateur qui fixe
+  `MCP_ENABLED=false` garde donc la garantie que personne ne peut activer MCP depuis l'interface.
+  Les limites de débit et `MCP_ALLOWED_ORIGINS` restent réservés à l'environnement.
+- **D38. Réglage contrôlé côté serveur.** Les adresses et les cibles sont validées (nom d'hôte, IP,
+  CIDR, `*.domaine`), dédoublonnées et réécrites entièrement ; une valeur d'un autre réglage est
+  refusée. Réservé aux administrateurs (comme les autres réglages), et chaque modification est
+  inscrite au journal d'audit.
+- **D39. « Connecter un client » crée un jeton du compte courant**, limité aux portées `read` et
+  `mcp`, plus l'écriture sur les proxy hosts, redirections et certificats si on la demande. Le jeton
+  n'est affiché qu'une fois, dans la commande et la configuration à copier, jamais enregistré ailleurs.

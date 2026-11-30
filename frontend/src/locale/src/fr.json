@@ -920,6 +920,66 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirection"
 	},
+	"settings.mcp": {
+		"defaultMessage": "Serveur MCP"
+	},
+	"settings.mcp.allowed-hosts": {
+		"defaultMessage": "Adresses sur lesquelles le serveur répond"
+	},
+	"settings.mcp.allowed-hosts.help": {
+		"defaultMessage": "Une par ligne : le nom d'hôte ou l'adresse IP que les clients utilisent pour joindre cette page, sans port. Vide : localhost uniquement."
+	},
+	"settings.mcp.connect": {
+		"defaultMessage": "Connecter un client"
+	},
+	"settings.mcp.connect.access": {
+		"defaultMessage": "Accès"
+	},
+	"settings.mcp.connect.access.read": {
+		"defaultMessage": "Lecture seule"
+	},
+	"settings.mcp.connect.access.write": {
+		"defaultMessage": "Lecture, et gestion des proxy hosts, redirections et certificats"
+	},
+	"settings.mcp.connect.claude-code": {
+		"defaultMessage": "Commande pour Claude Code"
+	},
+	"settings.mcp.connect.create": {
+		"defaultMessage": "Créer le jeton"
+	},
+	"settings.mcp.connect.description": {
+		"defaultMessage": "Crée un jeton d'API avec la portée mcp pour votre compte et affiche la configuration à coller. Un client n'a jamais plus de droits que vous."
+	},
+	"settings.mcp.connect.disabled": {
+		"defaultMessage": "Activez le serveur MCP et enregistrez pour connecter un client."
+	},
+	"settings.mcp.connect.json": {
+		"defaultMessage": "Configuration pour les autres clients (JSON)"
+	},
+	"settings.mcp.description": {
+		"defaultMessage": "Permet à des agents IA (Claude Code et autres) de gérer vos hôtes via le Model Context Protocol, avec un jeton d'API. Désactivé par défaut."
+	},
+	"settings.mcp.enabled": {
+		"defaultMessage": "Activer le serveur MCP"
+	},
+	"settings.mcp.environment": {
+		"defaultMessage": "Fixé par la variable d'environnement {name}"
+	},
+	"settings.mcp.forward-allowlist": {
+		"defaultMessage": "Cibles vers lesquelles les clients MCP peuvent diriger des hôtes"
+	},
+	"settings.mcp.forward-allowlist.help": {
+		"defaultMessage": "Une par ligne : IP, plage CIDR (192.168.1.0/24), nom d'hôte ou *.domaine. Vide : les clients ne peuvent ni créer ni rediriger d'hôte. Les adresses de bouclage et link-local sont toujours refusées."
+	},
+	"settings.mcp.host-warning": {
+		"defaultMessage": "Cette page est ouverte sur {host}, qui n'est pas dans la liste ci-dessus : un client utilisant cette adresse sera refusé."
+	},
+	"settings.mcp.read-only": {
+		"defaultMessage": "Lecture seule : aucun outil ne peut créer ni modifier quoi que ce soit"
+	},
+	"settings.mcp.url": {
+		"defaultMessage": "URL du serveur"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Commencez par créer votre compte administrateur."
 	},

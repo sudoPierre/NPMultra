@@ -14,6 +14,7 @@ const { default: app } = await import("../app.js");
 const { getCompiledSchema } = await import("../schema/index.js");
 const { default: Access } = await import("../lib/access.js");
 const { assertForwardHostAllowed } = await import("../lib/mcp/forward-policy.js");
+const { setStoredMcpSettings } = await import("../lib/mcp/config.js");
 const { tools } = await import("../internal/mcp-tools.js");
 const { default: internalApiToken } = await import("../internal/api-token.js");
 const { default: internalNginx } = await import("../internal/nginx.js");
@@ -379,6 +380,73 @@ describe("MCP tools", () => {
 			assert.ok(!all.includes(secret), `response contains ${secret}`);
 		}
 		assert.ok(certs.some((c) => c.dns_provider === "cloudflare"));
+	});
+});
+
+describe("MCP setting (Settings → MCP)", () => {
+	const jwtFor = async (user) =>
+		(await TokenModel().create({ iss: "api", scope: ["user"], attrs: { id: user.id } })).token;
+	const put = async (user, body) => {
+		const res = await fetch(`${baseUrl}/settings/mcp`, {
+			method: "PUT",
+			headers: { authorization: `Bearer ${await jwtFor(user)}`, "content-type": "application/json" },
+			body: JSON.stringify(body),
+		});
+		return { status: res.status, data: await res.json() };
+	};
+	const get = async () =>
+		(await fetch(`${baseUrl}/settings/mcp`, { headers: { authorization: `Bearer ${await jwtFor(admin)}` } })).json();
+
+	before(async () => {
+		await knex("setting").insert({
+			id: "mcp",
+			name: "MCP server",
+			description: "test",
+			value: "disabled",
+			meta: JSON.stringify({ read_only: false, allowed_hosts: [], forward_allowlist: [] }),
+		});
+	});
+
+	beforeEach(() => {
+		delete process.env.MCP_ENABLED;
+		delete process.env.MCP_FORWARD_ALLOWLIST;
+	});
+
+	after(() => setStoredMcpSettings(null));
+
+	it("turns the server on and off without a restart", async () => {
+		assert.equal((await raw("/mcp", { body: initBody })).status, 404);
+		const on = await put(admin, { value: "enabled", meta: { forward_allowlist: ["10.0.0.0/8", "*.lan.example"] } });
+		assert.equal(on.status, 200);
+		assert.deepEqual(on.data.meta.forward_allowlist, ["10.0.0.0/8", "*.lan.example"]);
+		assert.equal((await raw("/mcp", { body: initBody })).status, 401, "on: asks for a token");
+		assert.equal(await assertForwardHostAllowed("10.2.3.4").then(() => true), true, "saved allowlist applies");
+
+		const audit = await knex("audit_log").where({ object_type: "setting", action: "updated" }).first();
+		assert.equal(JSON.parse(audit.meta).value, "enabled");
+
+		assert.equal((await put(admin, { value: "disabled" })).status, 200);
+		assert.equal((await raw("/mcp", { body: initBody })).status, 404);
+	});
+
+	it("lets environment variables win, and says so", async () => {
+		await put(admin, { value: "enabled" });
+		process.env.MCP_ENABLED = "false";
+		assert.equal((await raw("/mcp", { body: initBody })).status, 404);
+		const row = await get();
+		assert.equal(row.value, "enabled");
+		assert.deepEqual(row.meta.environment, { enabled: false });
+		await put(admin, { value: "disabled" });
+	});
+
+	it("refuses invalid entries, values of another setting, and non-admins", async () => {
+		assert.equal((await put(admin, { meta: { forward_allowlist: ["10.0.0.0/33"] } })).status, 400);
+		assert.equal((await put(admin, { meta: { forward_allowlist: ["a b"] } })).status, 400);
+		assert.equal((await put(admin, { meta: { allowed_hosts: ["evil.example:81"] } })).status, 400);
+		assert.equal((await put(admin, { meta: { environment: { enabled: true } } })).status, 400);
+		assert.equal((await put(admin, { value: "html" })).status, 400);
+		assert.equal((await put(createdOnly, { value: "enabled" })).status, 403);
+		assert.equal((await get()).value, "disabled");
 	});
 });
 

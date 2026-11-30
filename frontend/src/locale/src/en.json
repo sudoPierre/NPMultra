@@ -932,6 +932,66 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirect"
 	},
+	"settings.mcp": {
+		"defaultMessage": "MCP server"
+	},
+	"settings.mcp.allowed-hosts": {
+		"defaultMessage": "Addresses the server answers on"
+	},
+	"settings.mcp.allowed-hosts.help": {
+		"defaultMessage": "One per line: the host name or IP address clients use to reach this page, without port. Empty: localhost only."
+	},
+	"settings.mcp.connect": {
+		"defaultMessage": "Connect a client"
+	},
+	"settings.mcp.connect.access": {
+		"defaultMessage": "Access"
+	},
+	"settings.mcp.connect.access.read": {
+		"defaultMessage": "Read only"
+	},
+	"settings.mcp.connect.access.write": {
+		"defaultMessage": "Read, and manage proxy hosts, redirections and certificates"
+	},
+	"settings.mcp.connect.claude-code": {
+		"defaultMessage": "Command for Claude Code"
+	},
+	"settings.mcp.connect.create": {
+		"defaultMessage": "Create token"
+	},
+	"settings.mcp.connect.description": {
+		"defaultMessage": "Creates an API token with the mcp scope for your account, and shows the configuration to paste. A client never has more rights than you."
+	},
+	"settings.mcp.connect.disabled": {
+		"defaultMessage": "Enable the MCP server and save to connect a client."
+	},
+	"settings.mcp.connect.json": {
+		"defaultMessage": "Configuration for other clients (JSON)"
+	},
+	"settings.mcp.description": {
+		"defaultMessage": "Lets AI agents (Claude Code and others) manage your hosts through the Model Context Protocol, with an API token. Off by default."
+	},
+	"settings.mcp.enabled": {
+		"defaultMessage": "Enable the MCP server"
+	},
+	"settings.mcp.environment": {
+		"defaultMessage": "Set by the {name} environment variable"
+	},
+	"settings.mcp.forward-allowlist": {
+		"defaultMessage": "Targets MCP clients may point hosts at"
+	},
+	"settings.mcp.forward-allowlist.help": {
+		"defaultMessage": "One per line: IP, CIDR range (192.168.1.0/24), host name or *.domain. Empty: clients cannot create or redirect hosts. Loopback and link-local addresses are always refused."
+	},
+	"settings.mcp.host-warning": {
+		"defaultMessage": "This page is open on {host}, which is not in the list above: a client using this address will be refused."
+	},
+	"settings.mcp.read-only": {
+		"defaultMessage": "Read only: no tool can create or change anything"
+	},
+	"settings.mcp.url": {
+		"defaultMessage": "Server URL"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Get started by creating your admin account."
 	},

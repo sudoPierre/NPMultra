@@ -1,4 +1,5 @@
 import { installPlugins } from "./lib/certbot.js";
+import { setStoredMcpSettings } from "./lib/mcp/config.js";
 import utils from "./lib/utils.js";
 import { setup as logger } from "./logger.js";
 import authModel from "./models/auth.js";
@@ -86,6 +87,18 @@ const setupDefaultSettings = async () => {
 		});
 		logger.info("Default settings added");
 	}
+
+	// MCP: off until an admin turns it on (or MCP_ENABLED=true)
+	if (!(await settingModel.query().select("id").where({ id: "mcp" }).first())) {
+		await settingModel.query().insert({
+			id: "mcp",
+			name: "MCP server",
+			description: "Lets AI agents manage hosts with an API token",
+			value: "disabled",
+			meta: { read_only: false, allowed_hosts: [], forward_allowlist: [] },
+		});
+	}
+	setStoredMcpSettings(await settingModel.query().where({ id: "mcp" }).first());
 };
 
 /**

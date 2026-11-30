@@ -32,7 +32,16 @@ curl -s http://npm.lan:81/api/nginx/proxy-hosts -H "Authorization: Bearer npmat_
 
 ## 2. Activer le serveur MCP
 
-Désactivé par défaut. Dans le `compose.yaml` du fork :
+Désactivé par défaut.
+
+**Depuis l'interface** (administrateurs) : Paramètres → **Serveur MCP**. On y règle l'activation, la
+lecture seule, les adresses sur lesquelles le serveur répond (`MCP_ALLOWED_HOSTS`) et les cibles
+autorisées (`MCP_FORWARD_ALLOWLIST`). Le changement s'applique sans redémarrage et il est inscrit au
+journal d'audit.
+
+**Par variables d'environnement** : une variable définie l'emporte sur l'interface, qui affiche alors
+le champ en lecture seule avec le nom de la variable. Par exemple, `MCP_ENABLED: "false"` interdit
+d'activer MCP depuis l'interface. Dans le `compose.yaml` du fork :
 
 ```yaml
 environment:
@@ -53,7 +62,13 @@ toujours refusés comme cible, même s'ils figurent dans la liste.
 
 ## 3. Brancher Claude Code
 
-Créez un jeton avec au moins `mcp`, plus `read` et, si besoin, `proxy_hosts:write`, puis :
+Le plus simple : Paramètres → Serveur MCP → **Connecter un client**. Choisissez un nom, un accès
+(lecture seule, ou lecture et gestion des proxy hosts, redirections et certificats) et une durée.
+L'interface crée le jeton et affiche, une seule fois, la commande `claude mcp add` et la configuration
+JSON pour les autres clients. Elle prévient aussi si l'adresse de la page n'est pas dans la liste des
+adresses autorisées.
+
+À la main : créez un jeton avec au moins `mcp`, plus `read` et, si besoin, `proxy_hosts:write`, puis :
 
 ```bash
 claude mcp add --transport http npm http://npm.lan:81/api/mcp \
@@ -93,8 +108,8 @@ utilisateurs, des réglages, de l'advanced config, des logs ou de l'import.
 
 | Code | Cause |
 |---|---|
-| 404 | `MCP_ENABLED` n'est pas à `true` |
+| 404 | serveur MCP désactivé (Paramètres → Serveur MCP, ou `MCP_ENABLED`) |
 | 401 | pas de jeton API, jeton invalide, expiré, révoqué ou antérieur au dernier changement de mot de passe (un JWT de session est refusé) |
-| 403 | jeton sans scope `mcp`, `Host` absent de `MCP_ALLOWED_HOSTS`, `Origin` absent de `MCP_ALLOWED_ORIGINS` |
+| 403 | jeton sans scope `mcp`, `Host` absent des adresses autorisées, `Origin` absent de `MCP_ALLOWED_ORIGINS` |
 | 405 | `GET` ou `DELETE` (serveur sans état, `POST` uniquement) |
 | 429 | limite de débit atteinte |

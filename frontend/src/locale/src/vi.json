@@ -932,6 +932,66 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Chuyển hướng"
 	},
+	"settings.mcp": {
+		"defaultMessage": "Máy chủ MCP"
+	},
+	"settings.mcp.allowed-hosts": {
+		"defaultMessage": "Các địa chỉ máy chủ phản hồi"
+	},
+	"settings.mcp.allowed-hosts.help": {
+		"defaultMessage": "Mỗi dòng một mục: tên máy hoặc địa chỉ IP mà máy khách dùng để truy cập trang này, không kèm cổng. Để trống: chỉ localhost."
+	},
+	"settings.mcp.connect": {
+		"defaultMessage": "Kết nối máy khách"
+	},
+	"settings.mcp.connect.access": {
+		"defaultMessage": "Quyền truy cập"
+	},
+	"settings.mcp.connect.access.read": {
+		"defaultMessage": "Chỉ đọc"
+	},
+	"settings.mcp.connect.access.write": {
+		"defaultMessage": "Đọc, và quản lý máy chủ proxy, chuyển hướng và chứng chỉ"
+	},
+	"settings.mcp.connect.claude-code": {
+		"defaultMessage": "Lệnh cho Claude Code"
+	},
+	"settings.mcp.connect.create": {
+		"defaultMessage": "Tạo mã"
+	},
+	"settings.mcp.connect.description": {
+		"defaultMessage": "Tạo mã API có phạm vi mcp cho tài khoản của bạn và hiển thị cấu hình để dán. Máy khách không bao giờ có nhiều quyền hơn bạn."
+	},
+	"settings.mcp.connect.disabled": {
+		"defaultMessage": "Bật máy chủ MCP và lưu để kết nối máy khách."
+	},
+	"settings.mcp.connect.json": {
+		"defaultMessage": "Cấu hình cho các máy khách khác (JSON)"
+	},
+	"settings.mcp.description": {
+		"defaultMessage": "Cho phép các tác tử AI (Claude Code và các công cụ khác) quản lý máy chủ của bạn qua Model Context Protocol bằng mã API. Tắt theo mặc định."
+	},
+	"settings.mcp.enabled": {
+		"defaultMessage": "Bật máy chủ MCP"
+	},
+	"settings.mcp.environment": {
+		"defaultMessage": "Được đặt bởi biến môi trường {name}"
+	},
+	"settings.mcp.forward-allowlist": {
+		"defaultMessage": "Các đích mà máy khách MCP được phép trỏ máy chủ tới"
+	},
+	"settings.mcp.forward-allowlist.help": {
+		"defaultMessage": "Mỗi dòng một mục: IP, dải CIDR (192.168.1.0/24), tên máy hoặc *.tên-miền. Để trống: máy khách không thể tạo hoặc chuyển hướng máy chủ. Địa chỉ loopback và link-local luôn bị từ chối."
+	},
+	"settings.mcp.host-warning": {
+		"defaultMessage": "Trang này đang mở trên {host}, không có trong danh sách trên: máy khách dùng địa chỉ này sẽ bị từ chối."
+	},
+	"settings.mcp.read-only": {
+		"defaultMessage": "Chỉ đọc: không công cụ nào có thể tạo hoặc thay đổi gì"
+	},
+	"settings.mcp.url": {
+		"defaultMessage": "URL máy chủ"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Bắt đầu bằng cách tạo tài khoản quản trị viên."
 	},

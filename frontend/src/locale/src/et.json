@@ -932,6 +932,66 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Ümbersuunamine"
 	},
+	"settings.mcp": {
+		"defaultMessage": "MCP-server"
+	},
+	"settings.mcp.allowed-hosts": {
+		"defaultMessage": "Aadressid, millel server vastab"
+	},
+	"settings.mcp.allowed-hosts.help": {
+		"defaultMessage": "Üks rea kohta: hostinimi või IP-aadress, millega kliendid selle lehe poole pöörduvad, ilma pordita. Tühi: ainult localhost."
+	},
+	"settings.mcp.connect": {
+		"defaultMessage": "Ühenda klient"
+	},
+	"settings.mcp.connect.access": {
+		"defaultMessage": "Juurdepääs"
+	},
+	"settings.mcp.connect.access.read": {
+		"defaultMessage": "Ainult lugemine"
+	},
+	"settings.mcp.connect.access.write": {
+		"defaultMessage": "Lugemine ning proksihostide, ümbersuunamiste ja sertifikaatide haldamine"
+	},
+	"settings.mcp.connect.claude-code": {
+		"defaultMessage": "Käsk Claude Code'i jaoks"
+	},
+	"settings.mcp.connect.create": {
+		"defaultMessage": "Loo token"
+	},
+	"settings.mcp.connect.description": {
+		"defaultMessage": "Loob teie kontole mcp-ulatusega API-tokeni ja näitab kleebitavat seadistust. Kliendil pole kunagi rohkem õigusi kui teil."
+	},
+	"settings.mcp.connect.disabled": {
+		"defaultMessage": "Kliendi ühendamiseks lülitage MCP-server sisse ja salvestage."
+	},
+	"settings.mcp.connect.json": {
+		"defaultMessage": "Seadistus teistele klientidele (JSON)"
+	},
+	"settings.mcp.description": {
+		"defaultMessage": "Lubab tehisintellekti agentidel (Claude Code jt) hallata teie hoste Model Context Protocoli kaudu API-tokeniga. Vaikimisi välja lülitatud."
+	},
+	"settings.mcp.enabled": {
+		"defaultMessage": "Lülita MCP-server sisse"
+	},
+	"settings.mcp.environment": {
+		"defaultMessage": "Määratud keskkonnamuutujaga {name}"
+	},
+	"settings.mcp.forward-allowlist": {
+		"defaultMessage": "Sihtkohad, kuhu MCP-kliendid võivad hoste suunata"
+	},
+	"settings.mcp.forward-allowlist.help": {
+		"defaultMessage": "Üks rea kohta: IP, CIDR-vahemik (192.168.1.0/24), hostinimi või *.domeen. Tühi: kliendid ei saa hoste luua ega ümber suunata. Tagasisilmuse ja link-local aadressid keelatakse alati."
+	},
+	"settings.mcp.host-warning": {
+		"defaultMessage": "See leht on avatud aadressil {host}, mida ülaltoodud loendis pole: seda aadressi kasutav klient lükatakse tagasi."
+	},
+	"settings.mcp.read-only": {
+		"defaultMessage": "Ainult lugemiseks: ükski tööriist ei saa midagi luua ega muuta"
+	},
+	"settings.mcp.url": {
+		"defaultMessage": "Serveri URL"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Alustuseks loo endale administraatori konto."
 	},
