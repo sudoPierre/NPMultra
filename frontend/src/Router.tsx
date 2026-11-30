@@ -9,17 +9,17 @@ const Setup = lazy(() => import("src/pages/Setup"));
 const Login = lazy(() => import("src/pages/Login"));
 const Dashboard = lazy(() => import("src/npmultra/pages/Dashboard"));
 const McpServer = lazy(() => import("src/npmultra/pages/McpServer"));
-const Settings = lazy(() => import("src/pages/Settings"));
-const Certificates = lazy(() => import("src/pages/Certificates"));
-const Access = lazy(() => import("src/pages/Access"));
+const Settings = lazy(() => import("src/npmultra/pages/Settings"));
+const Certificates = lazy(() => import("src/npmultra/pages/Certificates"));
+const Access = lazy(() => import("src/npmultra/pages/AccessLists"));
 const ApiTokens = lazy(() => import("src/pages/ApiTokens"));
-const AuditLog = lazy(() => import("src/pages/AuditLog"));
-const Logs = lazy(() => import("src/pages/Logs"));
-const Users = lazy(() => import("src/pages/Users"));
-const ProxyHosts = lazy(() => import("src/pages/Nginx/ProxyHosts"));
-const RedirectionHosts = lazy(() => import("src/pages/Nginx/RedirectionHosts"));
-const DeadHosts = lazy(() => import("src/pages/Nginx/DeadHosts"));
-const Streams = lazy(() => import("src/pages/Nginx/Streams"));
+const AuditLog = lazy(() => import("src/npmultra/pages/AuditLog"));
+const Logs = lazy(() => import("src/npmultra/pages/Logs"));
+const Users = lazy(() => import("src/npmultra/pages/Users"));
+const ProxyHosts = lazy(() => import("src/npmultra/pages/ProxyHosts"));
+const RedirectionHosts = lazy(() => import("src/npmultra/pages/Redirections"));
+const DeadHosts = lazy(() => import("src/npmultra/pages/DeadHosts"));
+const Streams = lazy(() => import("src/npmultra/pages/Streams"));
 
 function Router() {
 	const health = useHealth();

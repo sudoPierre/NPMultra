@@ -1,9 +1,8 @@
-import { IconCode, IconDotsVertical, IconPlus, IconServer, IconSettings, IconTrash } from "@tabler/icons-react";
+import { IconCode, IconDotsVertical, IconPlus, IconServer, IconTrash } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import cn from "classnames";
 import { useEffect, useState } from "react";
 import { Alert } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
 import { revokeApiToken, updateSetting } from "src/api/backend";
 import { HasPermission, Loading } from "src/components";
 import { useLocaleState } from "src/context";
@@ -13,6 +12,7 @@ import { showDeleteConfirmModal } from "src/modals";
 import { ADMIN, VIEW } from "src/modules/Permissions";
 import { showObjectSuccess } from "src/notifications";
 import { effectiveMcp, mcpUrl, timeAgo } from "../helpers";
+import { McpSecurity } from "../McpSecurity";
 import { type ClientKind, clientSnippet, showMcpTokenModal } from "../McpTokenModal";
 import { MCP_TOOLS } from "../mcpTools";
 import { CopyButton } from "../ui";
@@ -28,7 +28,6 @@ const DEFAULT_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
 
 function McpServerPage() {
 	const queryClient = useQueryClient();
-	const navigate = useNavigate();
 	const { locale } = useLocaleState();
 	const { data: setting, isLoading, error } = useSetting("mcp");
 	const { data: tokens } = useApiTokens(true);
@@ -37,8 +36,9 @@ function McpServerPage() {
 	const [saveError, setSaveError] = useState<string | null>(null);
 
 	useEffect(() => {
-		if (window.location.hash === "#tools") {
-			document.getElementById("tools")?.scrollIntoView();
+		const id = window.location.hash.slice(1);
+		if (id === "tools" || id === "security") {
+			document.getElementById(id)?.scrollIntoView();
 		}
 	}, []);
 
@@ -100,7 +100,10 @@ function McpServerPage() {
 					<T id={state.enabled ? "npmultra.mcp.running" : "npmultra.mcp.stopped"} />
 				</span>
 				<div className="ms-auto d-flex align-items-center gap-3">
-					<label className="form-check form-switch mb-0" title={"enabled" in state.env ? "MCP_ENABLED" : undefined}>
+					<label
+						className="form-check form-switch mb-0"
+						title={"enabled" in state.env ? "MCP_ENABLED" : undefined}
+					>
 						<input
 							type="checkbox"
 							className="form-check-input"
@@ -183,14 +186,13 @@ function McpServerPage() {
 									<IconCode size={16} />
 									<T id="npmultra.mcp.add-to-client" />
 								</span>
-								<div className={cn("ms-auto", styles.segmented)} role="tablist">
+								<div className="ms-auto npmu-segmented" role="tablist">
 									{CLIENTS.map((c) => (
 										<button
 											key={c.id}
 											type="button"
 											role="tab"
 											aria-selected={client === c.id}
-											className={cn({ [styles.selected]: client === c.id })}
 											onClick={() => setClient(c.id)}
 										>
 											{c.label}
@@ -203,7 +205,10 @@ function McpServerPage() {
 									{client === "claude-code" ? <span className="text-orange">$ </span> : null}
 									{snippet}
 								</span>
-								<CopyButton value={client === "claude-code" ? snippet.replace(/\\\n\s+/g, "") : snippet} label />
+								<CopyButton
+									value={client === "claude-code" ? snippet.replace(/\\\n\s+/g, "") : snippet}
+									label
+								/>
 							</div>
 							<p className="text-secondary small mt-2 mb-0">
 								<T id="npmultra.mcp.snippet-help" data={{ token: "<token>" }} />
@@ -256,11 +261,21 @@ function McpServerPage() {
 																canWrite ? "npmu-badge-orange" : "npmu-badge-grey",
 															)}
 														>
-															<T id={canWrite ? "npmultra.mcp.read-write" : "npmultra.mcp.read-only"} />
+															<T
+																id={
+																	canWrite
+																		? "npmultra.mcp.read-write"
+																		: "npmultra.mcp.read-only"
+																}
+															/>
 														</span>
 													</td>
 													<td className="text-secondary">
-														{t.lastUsedOn ? timeAgo(t.lastUsedOn, locale) : <T id="api-token.never" />}
+														{t.lastUsedOn ? (
+															timeAgo(t.lastUsedOn, locale)
+														) : (
+															<T id="api-token.never" />
+														)}
 													</td>
 													<td>
 														<div className="dropdown">
@@ -268,7 +283,9 @@ function McpServerPage() {
 																type="button"
 																className="btn btn-sm btn-icon"
 																data-bs-toggle="dropdown"
-																aria-label={intl.formatMessage({ id: "npmultra.column.actions" })}
+																aria-label={intl.formatMessage({
+																	id: "npmultra.column.actions",
+																})}
 															>
 																<IconDotsVertical size={16} />
 															</button>
@@ -299,14 +316,7 @@ function McpServerPage() {
 						</div>
 					</div>
 
-					<button
-						type="button"
-						className="btn align-self-start"
-						onClick={() => navigate("/settings#mcp")}
-					>
-						<IconSettings size={16} className="me-1" />
-						<T id="npmultra.mcp.advanced" />
-					</button>
+					<McpSecurity setting={setting} />
 				</div>
 
 				<div className="card" id="tools">

@@ -1,0 +1,55 @@
+.box {
+	height: calc(100vh - 220px);
+	min-height: 320px;
+	overflow-y: auto;
+	margin: 0;
+	padding: 14px 16px;
+	background: transparent;
+	color: var(--npmu-text);
+	font-family: var(--npmu-mono);
+	font-size: 12px;
+	line-height: 1.9;
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.line {
+	display: block;
+}
+
+.footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 12px;
+	color: var(--npmu-muted);
+	font-family: var(--npmu-mono);
+	font-size: 12px;
+}
+
+.live {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
+
+.select {
+	width: auto;
+	max-width: 260px;
+}
+
+.footer select,
+.footer input {
+	width: auto;
+	height: 28px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	font-family: var(--tblr-font-sans-serif);
+	font-size: 12px;
+}

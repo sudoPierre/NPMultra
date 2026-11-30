@@ -12,7 +12,7 @@ import { MCP_SERVER_NAME } from "./mcpTools";
 import { CopyButton } from "./ui";
 
 const EXPIRY_DAYS = [7, 30, 90, 180, 365];
-// Same scopes as Settings → MCP Server → Connect a client (D39)
+// Write access a token may get (D39)
 const WRITE_SCOPES = ["proxy_hosts:write", "redirection_hosts:write", "certificates:write"];
 
 export type ClientKind = "claude-code" | "claude-desktop" | "json";

@@ -758,8 +758,23 @@
 	"npmultra.column.actions": {
 		"defaultMessage": "Actions"
 	},
+	"npmultra.column.created": {
+		"defaultMessage": "Created"
+	},
+	"npmultra.column.date": {
+		"defaultMessage": "Date"
+	},
 	"npmultra.column.host": {
 		"defaultMessage": "Host"
+	},
+	"npmultra.column.object": {
+		"defaultMessage": "Object"
+	},
+	"npmultra.column.source": {
+		"defaultMessage": "Source"
+	},
+	"npmultra.column.value": {
+		"defaultMessage": "Value"
 	},
 	"npmultra.count-active": {
 		"defaultMessage": "{count} active"
@@ -776,8 +791,20 @@
 	"npmultra.filter-hosts": {
 		"defaultMessage": "Filter hosts…"
 	},
+	"npmultra.import": {
+		"defaultMessage": "Import"
+	},
+	"npmultra.in-days": {
+		"defaultMessage": "in {days} d"
+	},
 	"npmultra.login.subtitle": {
 		"defaultMessage": "Sign in to manage your proxy hosts"
+	},
+	"npmultra.logs.lines": {
+		"defaultMessage": "Lines"
+	},
+	"npmultra.logs.source": {
+		"defaultMessage": "Log file"
 	},
 	"npmultra.mcp-server": {
 		"defaultMessage": "MCP Server"
@@ -790,9 +817,6 @@
 	},
 	"npmultra.mcp.addresses": {
 		"defaultMessage": "{count, plural, one {# address} other {# addresses}}"
-	},
-	"npmultra.mcp.advanced": {
-		"defaultMessage": "Allowed addresses and targets"
 	},
 	"npmultra.mcp.auth": {
 		"defaultMessage": "Auth"
@@ -838,6 +862,9 @@
 	},
 	"npmultra.mcp.running": {
 		"defaultMessage": "Running"
+	},
+	"npmultra.mcp.security": {
+		"defaultMessage": "Access and limits"
 	},
 	"npmultra.mcp.snippet-help": {
 		"defaultMessage": "Replace {token} with an access token created here. Run the command in your terminal, then /mcp in Claude Code to check the connection."
@@ -887,8 +914,23 @@
 	"npmultra.no-hosts": {
 		"defaultMessage": "No proxy host"
 	},
+	"npmultra.none": {
+		"defaultMessage": "None"
+	},
 	"npmultra.overview": {
 		"defaultMessage": "Overview"
+	},
+	"npmultra.search": {
+		"defaultMessage": "Search {objects}…"
+	},
+	"npmultra.search-events": {
+		"defaultMessage": "Search events…"
+	},
+	"npmultra.settings.import-description": {
+		"defaultMessage": "Import proxy hosts, redirections, streams, 404 hosts, access lists, certificates and users from NPMplus"
+	},
+	"npmultra.source.web": {
+		"defaultMessage": "Web UI"
 	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
@@ -1067,17 +1109,11 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirect"
 	},
-	"settings.mcp": {
-		"defaultMessage": "MCP server"
-	},
 	"settings.mcp.allowed-hosts": {
 		"defaultMessage": "Addresses the server answers on"
 	},
 	"settings.mcp.allowed-hosts.help": {
 		"defaultMessage": "One per line: the host name or IP address clients use to reach this page, without port. Empty: localhost only."
-	},
-	"settings.mcp.connect": {
-		"defaultMessage": "Connect a client"
 	},
 	"settings.mcp.connect.access": {
 		"defaultMessage": "Access"
@@ -1090,24 +1126,6 @@
 	},
 	"settings.mcp.connect.claude-code": {
 		"defaultMessage": "Command for Claude Code"
-	},
-	"settings.mcp.connect.create": {
-		"defaultMessage": "Create token"
-	},
-	"settings.mcp.connect.description": {
-		"defaultMessage": "Creates an API token with the mcp scope for your account, and shows the configuration to paste. A client never has more rights than you."
-	},
-	"settings.mcp.connect.disabled": {
-		"defaultMessage": "Enable the MCP server and save to connect a client."
-	},
-	"settings.mcp.connect.json": {
-		"defaultMessage": "Configuration for other clients (JSON)"
-	},
-	"settings.mcp.description": {
-		"defaultMessage": "Lets AI agents (Claude Code and others) manage your hosts through the Model Context Protocol, with an API token. Off by default."
-	},
-	"settings.mcp.enabled": {
-		"defaultMessage": "Enable the MCP server"
 	},
 	"settings.mcp.environment": {
 		"defaultMessage": "Set by the {name} environment variable"
@@ -1123,9 +1141,6 @@
 	},
 	"settings.mcp.read-only": {
 		"defaultMessage": "Read only: no tool can create or change anything"
-	},
-	"settings.mcp.url": {
-		"defaultMessage": "Server URL"
 	},
 	"setup.preamble": {
 		"defaultMessage": "Get started by creating your admin account."

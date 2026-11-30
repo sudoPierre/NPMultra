@@ -755,8 +755,23 @@
 	"npmultra.column.actions": {
 		"defaultMessage": "Actions"
 	},
+	"npmultra.column.created": {
+		"defaultMessage": "Créé le"
+	},
+	"npmultra.column.date": {
+		"defaultMessage": "Date"
+	},
 	"npmultra.column.host": {
 		"defaultMessage": "Hôte"
+	},
+	"npmultra.column.object": {
+		"defaultMessage": "Objet"
+	},
+	"npmultra.column.source": {
+		"defaultMessage": "Source"
+	},
+	"npmultra.column.value": {
+		"defaultMessage": "Valeur"
 	},
 	"npmultra.count-active": {
 		"defaultMessage": "{count} actif(s)"
@@ -773,8 +788,20 @@
 	"npmultra.filter-hosts": {
 		"defaultMessage": "Filtrer les hôtes…"
 	},
+	"npmultra.import": {
+		"defaultMessage": "Importer"
+	},
+	"npmultra.in-days": {
+		"defaultMessage": "dans {days} j"
+	},
 	"npmultra.login.subtitle": {
 		"defaultMessage": "Connectez-vous pour gérer vos proxy hosts"
+	},
+	"npmultra.logs.lines": {
+		"defaultMessage": "Lignes"
+	},
+	"npmultra.logs.source": {
+		"defaultMessage": "Fichier journal"
 	},
 	"npmultra.mcp-server": {
 		"defaultMessage": "Serveur MCP"
@@ -787,9 +814,6 @@
 	},
 	"npmultra.mcp.addresses": {
 		"defaultMessage": "{count, plural, one {# adresse} other {# adresses}}"
-	},
-	"npmultra.mcp.advanced": {
-		"defaultMessage": "Adresses et cibles autorisées"
 	},
 	"npmultra.mcp.auth": {
 		"defaultMessage": "Authentification"
@@ -835,6 +859,9 @@
 	},
 	"npmultra.mcp.running": {
 		"defaultMessage": "En marche"
+	},
+	"npmultra.mcp.security": {
+		"defaultMessage": "Accès et limites"
 	},
 	"npmultra.mcp.snippet-help": {
 		"defaultMessage": "Remplacez {token} par un jeton d'accès créé ici. Lancez la commande dans votre terminal, puis /mcp dans Claude Code pour vérifier la connexion."
@@ -884,8 +911,23 @@
 	"npmultra.no-hosts": {
 		"defaultMessage": "Aucun proxy host"
 	},
+	"npmultra.none": {
+		"defaultMessage": "Aucun"
+	},
 	"npmultra.overview": {
 		"defaultMessage": "Vue d'ensemble"
+	},
+	"npmultra.search": {
+		"defaultMessage": "Rechercher : {objects}…"
+	},
+	"npmultra.search-events": {
+		"defaultMessage": "Rechercher un événement…"
+	},
+	"npmultra.settings.import-description": {
+		"defaultMessage": "Importer hôtes proxy, redirections, flux, hôtes 404, listes d’accès, certificats et utilisateurs depuis NPMplus"
+	},
+	"npmultra.source.web": {
+		"defaultMessage": "Interface web"
 	},
 	"object.actions-title": {
 		"defaultMessage": "{object} #{id}"
@@ -1055,17 +1097,11 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirection"
 	},
-	"settings.mcp": {
-		"defaultMessage": "Serveur MCP"
-	},
 	"settings.mcp.allowed-hosts": {
 		"defaultMessage": "Adresses sur lesquelles le serveur répond"
 	},
 	"settings.mcp.allowed-hosts.help": {
 		"defaultMessage": "Une par ligne : le nom d'hôte ou l'adresse IP que les clients utilisent pour joindre cette page, sans port. Vide : localhost uniquement."
-	},
-	"settings.mcp.connect": {
-		"defaultMessage": "Connecter un client"
 	},
 	"settings.mcp.connect.access": {
 		"defaultMessage": "Accès"
@@ -1078,24 +1114,6 @@
 	},
 	"settings.mcp.connect.claude-code": {
 		"defaultMessage": "Commande pour Claude Code"
-	},
-	"settings.mcp.connect.create": {
-		"defaultMessage": "Créer le jeton"
-	},
-	"settings.mcp.connect.description": {
-		"defaultMessage": "Crée un jeton d'API avec la portée mcp pour votre compte et affiche la configuration à coller. Un client n'a jamais plus de droits que vous."
-	},
-	"settings.mcp.connect.disabled": {
-		"defaultMessage": "Activez le serveur MCP et enregistrez pour connecter un client."
-	},
-	"settings.mcp.connect.json": {
-		"defaultMessage": "Configuration pour les autres clients (JSON)"
-	},
-	"settings.mcp.description": {
-		"defaultMessage": "Permet à des agents IA (Claude Code et autres) de gérer vos hôtes via le Model Context Protocol, avec un jeton d'API. Désactivé par défaut."
-	},
-	"settings.mcp.enabled": {
-		"defaultMessage": "Activer le serveur MCP"
 	},
 	"settings.mcp.environment": {
 		"defaultMessage": "Fixé par la variable d'environnement {name}"
@@ -1111,9 +1129,6 @@
 	},
 	"settings.mcp.read-only": {
 		"defaultMessage": "Lecture seule : aucun outil ne peut créer ni modifier quoi que ce soit"
-	},
-	"settings.mcp.url": {
-		"defaultMessage": "URL du serveur"
 	},
 	"setup.preamble": {
 		"defaultMessage": "Commencez par créer votre compte administrateur."

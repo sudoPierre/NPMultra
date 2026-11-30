@@ -118,7 +118,7 @@ confirmation. Strings in `frontend/src/locale/src/en.json` (and `fr.json`).
 | `MCP_WRITE_RATE_LIMIT` | `10` | write tool calls per minute per token |
 | `MCP_FORWARD_ALLOWLIST` | empty | targets (`forward_host`) allowed for MCP writes: IP, CIDR, exact name or `*.domain`. **Empty = every write that sets a target is refused.** |
 
-All but the rate limits and `MCP_ALLOWED_ORIGINS` can also be set in Settings → MCP Server; a set
+All but the rate limits and `MCP_ALLOWED_ORIGINS` can also be set on the MCP Server page; a set
 variable wins (see D37).
 
 ### Request check chain

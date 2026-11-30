@@ -20,7 +20,7 @@ vi.mock("src/components", () => ({
 }));
 vi.mock("src/npmultra/pages/Dashboard", () => ({ default: () => <h1>Dashboard</h1> }));
 vi.mock("src/pages/Login", () => ({ default: () => <h1>Login</h1> }));
-vi.mock("src/pages/Nginx/ProxyHosts", () => ({ default: () => <h1>Proxy hosts</h1> }));
+vi.mock("src/npmultra/pages/ProxyHosts", () => ({ default: () => <h1>Proxy hosts</h1> }));
 
 describe("Router", () => {
 	beforeEach(() => {
