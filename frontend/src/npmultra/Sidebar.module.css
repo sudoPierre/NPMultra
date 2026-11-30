@@ -195,13 +195,9 @@
 	height: 22px;
 	border-radius: 6px;
 	background: var(--npmu-accent);
-	border: 1px solid var(--npmu-accent-border);
 	color: #ffffff;
 	font-size: 12px;
 	font-weight: 700;
-	box-shadow:
-		0 2px 0 var(--npmu-accent-edge),
-		inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .userName {
