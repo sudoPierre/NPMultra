@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+#
+# Brings NPMultra up to date with a Nginx Proxy Manager release, on a new local branch.
+#
+# Usage: scripts/update-from-upstream [ref]
+#   ref   upstream tag or branch to merge (default: the latest vX.Y.Z release tag)
+#
+# It never pushes and never touches develop: it creates upstream-sync/<ref> from develop, merges
+# the release there, then runs lint, tests, the schema check and the frontend build. Push the
+# branch and open a PR once you are happy with it (see docs/UPSTREAM.md).
+
+set -euo pipefail
+
+UPSTREAM_URL="https://github.com/NginxProxyManager/nginx-proxy-manager.git"
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+check() {
+	echo "Checking backend..."
+	(cd backend && yarn install --frozen-lockfile && yarn lint && yarn test && yarn validate-schema)
+	echo "Checking frontend..."
+	(cd frontend && yarn install --frozen-lockfile && yarn lint && yarn locale-compile && yarn test --run && yarn build)
+	echo
+	echo "All checks passed on $(git branch --show-current). Next: build the image, test it, then"
+	echo "  git push -u origin $(git branch --show-current) and open a PR to develop."
+}
+
+if [ "${1:-}" = "--check" ]; then
+	check
+	exit 0
+fi
+
+die() {
+	echo "update-from-upstream: $*" >&2
+	exit 1
+}
+
+[ -z "$(git status --porcelain)" ] || die "the working tree has changes, commit or stash them first"
+
+if ! git remote get-url upstream >/dev/null 2>&1; then
+	git remote add upstream "$UPSTREAM_URL"
+fi
+git fetch --quiet upstream --tags
+git fetch --quiet origin
+
+REF="${1:-$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -1)}"
+[[ "$REF" =~ ^[A-Za-z0-9._/-]+$ ]] || die "invalid ref: $REF"
+TARGET="$REF"
+git rev-parse --verify --quiet "$TARGET^{commit}" >/dev/null || TARGET="upstream/$REF"
+git rev-parse --verify --quiet "$TARGET^{commit}" >/dev/null || die "unknown upstream ref: $REF"
+
+git checkout --quiet develop
+git merge --quiet --ff-only origin/develop
+
+if git merge-base --is-ancestor "$TARGET" develop; then
+	echo "develop already contains $REF: nothing to do."
+	exit 0
+fi
+
+BRANCH="upstream-sync/${REF//\//-}"
+git rev-parse --verify --quiet "refs/heads/$BRANCH" >/dev/null && die "branch $BRANCH already exists"
+git checkout --quiet -b "$BRANCH"
+echo "Merging $REF ($(git rev-list --count "develop..$TARGET") upstream commits) into $BRANCH..."
+
+if ! git merge --no-ff --no-edit -m "Merge upstream release $REF" "$TARGET"; then
+	echo
+	echo "Conflicts to resolve (see docs/UPSTREAM.md for each file):"
+	git diff --name-only --diff-filter=U | sed 's/^/  /'
+	echo
+	echo "Resolve, 'git add' them, 'git commit', then run this script's checks again with:"
+	echo "  scripts/update-from-upstream --check"
+	exit 2
+fi
+
+check
