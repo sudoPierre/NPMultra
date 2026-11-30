@@ -1,7 +1,8 @@
 # Updating NPMultra from Nginx Proxy Manager
 
 NPMultra is a fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
-(NPM). It follows upstream: every published NPM release can be merged into `develop`.
+(NPM). It follows upstream: every published NPM release can be merged into `develop`, then `main`
+is moved forward to it once tested (D50).
 
 ## Why this stays possible
 

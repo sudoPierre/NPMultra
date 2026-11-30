@@ -140,6 +140,11 @@ Where a choice was debatable, the safest option was taken. Each entry gives the 
   upstream directly. NPM release tags are kept (they are the update references), and so is
   `pre-mcp-20261129`. The `stale` workflow inherited from upstream is disabled on the fork from GitHub,
   without changing the file, to avoid a conflict.
+- **D50. `main` is the release branch.** Installs (the Proxmox script in
+  [homelab-scripts](https://github.com/sudoPierre/homelab-scripts)) build from `main`; work and
+  upstream syncs still go to `develop`, which stays the default branch, and `main` is moved forward to
+  a tested state of `develop`. Not `master`: upstream's `master` is stock NPM, and the fork's copy of
+  it was deleted (D42) to avoid that confusion.
 
 ## Redesign (Figma "NPMultra")
 
