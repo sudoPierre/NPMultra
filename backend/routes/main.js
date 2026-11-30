@@ -66,7 +66,7 @@ router.use("/nginx/streams", streamsRoutes);
 router.use("/nginx/access-lists", accessListsRoutes);
 router.use("/nginx/certificates", certificatesHostsRoutes);
 router.use("/import", importRoutes);
-// Answers only when MCP_ENABLED=true, otherwise falls through to the 404 below
+// Answers only when MCP is enabled (Settings or MCP_ENABLED), otherwise falls through to the 404 below
 router.use("/mcp", mcpRoutes);
 
 // Only include CI routes if we're in a CI environment
