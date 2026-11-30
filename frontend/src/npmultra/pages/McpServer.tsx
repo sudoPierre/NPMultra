@@ -113,7 +113,7 @@ function McpServerPage() {
 						</span>
 					</label>
 					<button type="button" className="btn btn-primary" onClick={() => showMcpTokenModal(state.readOnly)}>
-						<IconPlus size={16} />
+						<IconPlus size={16} className="me-1" />
 						<T id="npmultra.mcp.create-token" />
 					</button>
 				</div>
@@ -304,7 +304,7 @@ function McpServerPage() {
 						className="btn align-self-start"
 						onClick={() => navigate("/settings#mcp")}
 					>
-						<IconSettings size={16} />
+						<IconSettings size={16} className="me-1" />
 						<T id="npmultra.mcp.advanced" />
 					</button>
 				</div>

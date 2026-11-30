@@ -152,7 +152,7 @@ export function Sidebar({ onNavigate }: Props) {
 									}}
 								>
 									<span className={cn("npmu-tile-icon", { "npmu-active": isActive(item.to) })}>
-										<img src={item.icon} width={18} height={18} alt="" />
+										<img src={item.icon} width={16} height={16} alt="" />
 									</span>
 									<span className={styles.label}>
 										<T id={item.label} />
@@ -251,7 +251,7 @@ export function Sidebar({ onNavigate }: Props) {
 						aria-expanded="false"
 						aria-label="Language"
 					>
-						<img src={globe} width={18} height={18} alt="" />
+						<img src={globe} width={16} height={16} alt="" />
 					</button>
 					<div className={cn("dropdown-menu dropdown-menu-end", styles.localeMenu)}>
 						{localeOptions.map((item: any) => (
@@ -278,7 +278,7 @@ export function Sidebar({ onNavigate }: Props) {
 					onClick={toggleTheme}
 					aria-label={theme === "dark" ? "Enable light mode" : "Enable dark mode"}
 				>
-					<img src={sun} width={18} height={18} alt="" />
+					<img src={sun} width={16} height={16} alt="" />
 				</button>
 			</div>
 		</nav>

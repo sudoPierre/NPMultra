@@ -408,7 +408,7 @@ export default function Dashboard() {
 				</h1>
 				{can(PROXY_HOSTS, MANAGE) ? (
 					<button type="button" className="btn btn-primary ms-auto" onClick={() => showProxyHostModal("new")}>
-						<IconPlus size={16} />
+						<IconPlus size={16} className="me-1" />
 						<T id="object.add" tData={{ object: "proxy-host" }} />
 					</button>
 				) : null}
