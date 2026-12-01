@@ -8,7 +8,7 @@ import { showDeadHostModal, showDeleteConfirmModal } from "src/modals";
 import { DEAD_HOSTS, MANAGE } from "src/modules/Permissions";
 import { showObjectSuccess } from "src/notifications";
 import ban from "../assets/ban.svg";
-import { CertCell, Tile, useCan, useFormatDate } from "../components/cells";
+import { CertCell, DomainLink, DomainLinks, Tile, useCan, useFormatDate } from "../components/cells";
 import { DataTable, Empty, ListHeader, NameCell, type RowAction, Status } from "../components/List";
 
 export default function DeadHosts() {
@@ -101,10 +101,10 @@ export default function DeadHosts() {
 						cell: (h) => (
 							<NameCell
 								icon={<Tile src={ban} />}
-								primary={h.domainNames[0]}
+								primary={<DomainLink domain={h.domainNames[0]} https={h.certificateId > 0} />}
 								secondary={
 									h.domainNames.length > 1 ? (
-										h.domainNames.slice(1).join(", ")
+										<DomainLinks domains={h.domainNames.slice(1)} https={h.certificateId > 0} />
 									) : (
 										<T id="created-on" data={{ date: formatDate(h.createdOn) }} />
 									)

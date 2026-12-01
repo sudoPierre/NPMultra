@@ -8,7 +8,7 @@ import { showDeleteConfirmModal, showRedirectionHostModal } from "src/modals";
 import { MANAGE, REDIRECTION_HOSTS } from "src/modules/Permissions";
 import { showObjectSuccess } from "src/notifications";
 import shuffle from "../assets/shuffle.svg";
-import { CertCell, Tile, useCan } from "../components/cells";
+import { CertCell, DomainLink, DomainLinks, Tile, useCan } from "../components/cells";
 import { DataTable, Empty, ListHeader, NameCell, type RowAction, Status } from "../components/List";
 
 export default function Redirections() {
@@ -105,8 +105,12 @@ export default function Redirections() {
 						cell: (h) => (
 							<NameCell
 								icon={<Tile src={shuffle} />}
-								primary={h.domainNames[0]}
-								secondary={h.domainNames.length > 1 ? h.domainNames.slice(1).join(", ") : undefined}
+								primary={<DomainLink domain={h.domainNames[0]} https={h.certificateId > 0} />}
+								secondary={
+									h.domainNames.length > 1 ? (
+										<DomainLinks domains={h.domainNames.slice(1)} https={h.certificateId > 0} />
+									) : undefined
+								}
 							/>
 						),
 					},

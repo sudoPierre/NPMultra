@@ -49,6 +49,42 @@ export function CertCell({ certificate, none = "http-only" }: { certificate?: Ce
 	);
 }
 
+/**
+ * A host's domain, opened in a new tab: https when the host has a certificate.
+ * A wildcard domain has no single address, so it stays plain text.
+ */
+export function DomainLink({ domain, https }: { domain: string; https?: boolean }) {
+	if (!domain || domain.includes("*")) {
+		return <span>{domain}</span>;
+	}
+	return (
+		<a
+			className="npmu-link"
+			href={`${https ? "https" : "http"}://${domain}`}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			{domain}
+		</a>
+	);
+}
+
+/**
+ * The other domains of a host, each one a link
+ */
+export function DomainLinks({ domains, https }: { domains: string[]; https?: boolean }) {
+	return (
+		<>
+			{domains.map((d, i) => (
+				<span key={d}>
+					{i ? ", " : null}
+					<DomainLink domain={d} https={https} />
+				</span>
+			))}
+		</>
+	);
+}
+
 export function useCan() {
 	const { data: me } = useUser("me");
 	return (section: Section, perm: typeof VIEW | typeof MANAGE) =>

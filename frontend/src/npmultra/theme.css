@@ -379,6 +379,18 @@ html[data-bs-theme="dark"] .npmu-badge-green {
 	word-break: break-all;
 	color: var(--npmu-text);
 }
+/* A link inside a table cell: the text colour, the accent on hover */
+.npmu-link {
+	color: inherit;
+	text-decoration: none;
+}
+.npmu-link:hover,
+.npmu-link:focus-visible {
+	color: var(--npmu-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 /* Two or three options side by side (Access | Error, client snippets) */
 .npmu-segmented {
 	display: inline-flex;
